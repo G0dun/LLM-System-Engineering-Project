@@ -1,0 +1,76 @@
+{
+  "task_id": "T13",
+  "mode": "feedback",
+  "config_hash": "27ebb44887605b96979d72141e924263bb246a5f96cf2e236b37d4c20856249b",
+  "dataset_hash": "69fd48b5a1fefa9813bfecff006c7aa6ff72c190db4e0483f9af73a296fac76b",
+  "attempts": [
+    {
+      "run_id": "20261213_172550_9eef20",
+      "at": "2026-12-13T14:45:05.950810+00:00",
+      "task_id": "T13",
+      "split": "development",
+      "difficulty": "medium",
+      "provider": "ollama",
+      "model": "qwen3.5:9b",
+      "mode": "feedback",
+      "attempt_no": 1,
+      "seed": 20273214,
+      "temperature": 0.2,
+      "top_p": 0.95,
+      "top_k": 20,
+      "num_predict": 2048,
+      "prompt_version": "code-only-v1",
+      "dataset_version": "audited-v2",
+      "prompt_tokens": 211,
+      "completion_tokens": 155,
+      "provider_latency_ms": 2512.25,
+      "model_total_duration_ns": 2509411208,
+      "model_load_duration_ns": 1162083,
+      "execution_latency_ms": 1079.66,
+      "public_execution_latency_ms": 443.45,
+      "hidden_execution_latency_ms": 634.8,
+      "public_peak_rss_kb": 18620,
+      "hidden_peak_rss_kb": 18612,
+      "candidate_valid": true,
+      "validation_error": null,
+      "public_evaluated": true,
+      "hidden_evaluated": true,
+      "public_pass": true,
+      "public_passed_count": 4,
+      "public_total_count": 4,
+      "public_failed_cases": [],
+      "hidden_pass": true,
+      "hidden_passed_count": 8,
+      "hidden_total_count": 8,
+      "hidden_failed_case_ids": [],
+      "hidden_status": "evaluated",
+      "api_cost_usd": 0,
+      "raw_response": "def max_subarray_sum(nums: list[int]) -> int:\n    \"\"\"\n    Находит максимальную сумму непустого непрерывного подмассива.\n    Использует алгоритм Кадане (O(n) времени, O(1) памяти).\n    \"\"\"\n    max_sum = nums[0]\n    current_sum = nums[0]\n\n    for i in range(1, len(nums)):\n        # Либо продолжаем текущий подмассив, либо начинаем новый с текущего элемента\n        current_sum = max(nums[i], current_sum + nums[i])\n        # Обновляем максимальную сумму, если текущая сумма больше\n        max_sum = max(max_sum, current_sum)\n\n    return max_sum",
+      "candidate_code": "def max_subarray_sum(nums: list[int]) -> int:\n    \"\"\"\n    Находит максимальную сумму непустого непрерывного подмассива.\n    Использует алгоритм Кадане (O(n) времени, O(1) памяти).\n    \"\"\"\n    max_sum = nums[0]\n    current_sum = nums[0]\n\n    for i in range(1, len(nums)):\n        # Либо продолжаем текущий подмассив, либо начинаем новый с текущего элемента\n        current_sum = max(nums[i], current_sum + nums[i])\n        # Обновляем максимальную сумму, если текущая сумма больше\n        max_sum = max(max_sum, current_sum)\n\n    return max_sum\n"
+    }
+  ],
+  "feedback_history": [
+    "Попытка 1: все публичные тесты пройдены. Результаты скрытых тестов не раскрываются. Публичная проверка завершена успешно."
+  ],
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are an expert Python 3.12 programmer participating in a code-generation evaluation.\nReturn only a complete Python implementation of the requested function.\nDo not return Markdown fences, explanations, tests, sample calls, or a main block.\nUse exactly the function name and arguments required by the task.\nFollow every stated input constraint and edge case. Do not read stdin or files.\nYou may use Python standard-library imports when needed."
+    },
+    {
+      "role": "user",
+      "content": "Реализуйте функцию Python 3.12 max_subarray_sum(nums). Найдите максимальную сумму непустого непрерывного подмассива. Входной список непустой. Ограничения: 1≤n≤200000; элементы — целые [-10^9,10^9]; подмассив непустой и непрерывный. Формат результата: Целая максимальная сумма. Верните только код функции без тестов и пояснений."
+    },
+    {
+      "role": "assistant",
+      "content": "def max_subarray_sum(nums: list[int]) -> int:\n    \"\"\"\n    Находит максимальную сумму непустого непрерывного подмассива.\n    Использует алгоритм Кадане (O(n) времени, O(1) памяти).\n    \"\"\"\n    max_sum = nums[0]\n    current_sum = nums[0]\n\n    for i in range(1, len(nums)):\n        # Либо продолжаем текущий подмассив, либо начинаем новый с текущего элемента\n        current_sum = max(nums[i], current_sum + nums[i])\n        # Обновляем максимальную сумму, если текущая сумма больше\n        max_sum = max(max_sum, current_sum)\n\n    return max_sum"
+    },
+    {
+      "role": "user",
+      "content": "Попытка 1: все публичные тесты пройдены. Результаты скрытых тестов не раскрываются. Публичная проверка завершена успешно."
+    }
+  ],
+  "created_at": "2026-12-13T14:45:02.356863+00:00",
+  "stopped_early": true,
+  "stop_reason": "public_tests_passed"
+}

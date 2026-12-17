@@ -1,0 +1,5 @@
+attempts_completed,completion_tokens_total,difficulty,execution_latency_ms_total,first_hidden_pass_attempt,first_public_pass_attempt,hidden_pass_count@1,hidden_pass_count@2,mode,prompt_tokens_total,provider_latency_ms_total,public_solve@1,public_solve@2,repeat_no,run_id,solve@1,solve@2,split,stop_reason,stopped_early,task_e2e_latency_ms,task_id,task_span_id,tool_errors,trace_id
+2,46,easy,3217.56,1,1,1,2,independent,402,4309.7,True,True,1,20261214_175506_e6a262,True,True,development,,False,7538.01,T01,5d76287d8eb1cfc6,0,aadd77db805c57dd0d7a788157d80aeb
+2,86,easy,1911.28,1,1,1,2,independent,456,1541.48,True,True,1,20261214_175506_e6a262,True,True,development,,False,3460.96,T02,503ce430af9bdb1e,0,352668bfa2668b7616477155220732c7
+2,46,easy,1872.65,1,1,1,2,feedback,471,883.55,True,True,1,20261214_175506_e6a262,True,True,development,,False,2765.59,T01,ec6a8b2ea0b9ea3e,0,1a19593dc4e4ec9d82f0d7cdd043dcec
+2,94,easy,1898.67,1,1,1,2,feedback,549,1497.03,True,True,1,20261214_175506_e6a262,True,True,development,,False,3405.3,T02,26b96e2f698a4284,0,729069ed621ea84c9b5e08cc2648a6b6

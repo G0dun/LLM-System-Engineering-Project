@@ -1,0 +1,63 @@
+{
+  "tasks_completed": 60,
+  "by_mode": {
+    "feedback": {
+      "tasks": 30,
+      "by_difficulty": {
+        "easy": {
+          "tasks": 10,
+          "solve@1_rate": 1.0,
+          "solve@5_rate": 1.0,
+          "solve@10_rate": 1.0
+        },
+        "hard": {
+          "tasks": 6,
+          "solve@1_rate": 0.6667,
+          "solve@5_rate": 0.6667,
+          "solve@10_rate": 0.6667
+        },
+        "medium": {
+          "tasks": 14,
+          "solve@1_rate": 0.6429,
+          "solve@5_rate": 0.7143,
+          "solve@10_rate": 0.7143
+        }
+      },
+      "solve@1_rate": 0.7667,
+      "public_solve@1_rate": 0.8667,
+      "solve@5_rate": 0.8,
+      "public_solve@5_rate": 0.9,
+      "solve@10_rate": 0.8,
+      "public_solve@10_rate": 0.9
+    },
+    "independent": {
+      "tasks": 30,
+      "by_difficulty": {
+        "easy": {
+          "tasks": 10,
+          "solve@1_rate": 1.0,
+          "solve@5_rate": 1.0,
+          "solve@10_rate": 1.0
+        },
+        "hard": {
+          "tasks": 6,
+          "solve@1_rate": 0.6667,
+          "solve@5_rate": 0.6667,
+          "solve@10_rate": 0.6667
+        },
+        "medium": {
+          "tasks": 14,
+          "solve@1_rate": 0.6429,
+          "solve@5_rate": 0.7143,
+          "solve@10_rate": 0.7857
+        }
+      },
+      "solve@1_rate": 0.7667,
+      "public_solve@1_rate": 0.9,
+      "solve@5_rate": 0.8,
+      "public_solve@5_rate": 0.9,
+      "solve@10_rate": 0.8333,
+      "public_solve@10_rate": 0.9
+    }
+  }
+}

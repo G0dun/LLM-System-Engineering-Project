@@ -1,0 +1,1011 @@
+{
+  "task_id": "T45",
+  "mode": "independent",
+  "config_hash": "27ebb44887605b96979d72141e924263bb246a5f96cf2e236b37d4c20856249b",
+  "dataset_hash": "69fd48b5a1fefa9813bfecff006c7aa6ff72c190db4e0483f9af73a296fac76b",
+  "attempts": [
+    {
+      "run_id": "20261213_172550_9eef20",
+      "at": "2026-12-13T14:40:49.152235+00:00",
+      "task_id": "T45",
+      "split": "development",
+      "difficulty": "hard",
+      "provider": "ollama",
+      "model": "qwen3.5:9b",
+      "mode": "independent",
+      "attempt_no": 1,
+      "seed": 20290214,
+      "temperature": 0.2,
+      "top_p": 0.95,
+      "top_k": 20,
+      "num_predict": 2048,
+      "prompt_version": "code-only-v1",
+      "dataset_version": "audited-v2",
+      "prompt_tokens": 253,
+      "completion_tokens": 373,
+      "provider_latency_ms": 6298.5,
+      "model_total_duration_ns": 6295599750,
+      "model_load_duration_ns": 1456000,
+      "execution_latency_ms": 1332.59,
+      "public_execution_latency_ms": 445.01,
+      "hidden_execution_latency_ms": 886.21,
+      "public_peak_rss_kb": 18684,
+      "hidden_peak_rss_kb": 18680,
+      "candidate_valid": true,
+      "validation_error": null,
+      "public_evaluated": true,
+      "hidden_evaluated": true,
+      "public_pass": false,
+      "public_passed_count": 0,
+      "public_total_count": 4,
+      "public_failed_cases": [
+        {
+          "case_id": "public_01",
+          "status": "wrong_answer",
+          "args": [
+            "3[a2[c]]"
+          ],
+          "expected": "accaccacc",
+          "actual": "3222",
+          "error_type": null,
+          "error": null
+        },
+        {
+          "case_id": "public_02",
+          "status": "wrong_answer",
+          "args": [
+            "2[abc]3[cd]ef"
+          ],
+          "expected": "abcabccdcdcdef",
+          "actual": "2bcbc3dddef",
+          "error_type": null,
+          "error": null
+        },
+        {
+          "case_id": "public_03",
+          "status": "wrong_answer",
+          "args": [
+            "3[a]2[bc]"
+          ],
+          "expected": "aaabcbc",
+          "actual": "32cc",
+          "error_type": null,
+          "error": null
+        },
+        {
+          "case_id": "public_04",
+          "status": "wrong_answer",
+          "args": [
+            "2[abc]3[cd]ef"
+          ],
+          "expected": "abcabccdcdcdef",
+          "actual": "2bcbc3dddef",
+          "error_type": null,
+          "error": null
+        }
+      ],
+      "hidden_pass": false,
+      "hidden_passed_count": 0,
+      "hidden_total_count": 12,
+      "hidden_failed_case_ids": [
+        "hidden_01",
+        "hidden_02",
+        "hidden_03",
+        "hidden_04",
+        "hidden_05",
+        "hidden_06",
+        "hidden_07",
+        "hidden_08",
+        "hidden_09",
+        "hidden_10",
+        "hidden_11",
+        "hidden_12"
+      ],
+      "hidden_status": "evaluated",
+      "api_cost_usd": 0,
+      "raw_response": "def decode_string(s: str) -> str:\n    result = []\n    stack = []\n    i = 0\n    n = len(s)\n    \n    while i < n:\n        char = s[i]\n        \n        if char == '[':\n            # Find the number before the bracket\n            num_start = i - 1\n            while num_start >= 0 and s[num_start].isdigit():\n                num_start -= 1\n            num_str = s[num_start + 1:i]\n            if not num_str:\n                raise ValueError(\"Expected a positive integer before '['\")\n            k = int(num_str)\n            if k <= 0:\n                raise ValueError(\"Integer k must be positive\")\n            \n            i += 1  # skip '['\n            \n            # Find the string inside brackets\n            string_start = i\n            i += 1  # skip opening bracket\n            string_chars = []\n            depth = 1\n            \n            while i < n and depth > 0:\n                if s[i] == '[':\n                    depth += 1\n                elif s[i] == ']':\n                    depth -= 1\n                if depth > 0:\n                    string_chars.append(s[i])\n                i += 1\n            \n            if depth != 0:\n                raise ValueError(\"Unmatched brackets\")\n            \n            decoded_string = ''.join(string_chars)\n            \n            # Recursively decode the string inside brackets\n            decoded_string = decode_string(decoded_string)\n            \n            # Repeat k times\n            result.append(decoded_string * k)\n            \n        elif char == ']':\n            raise ValueError(\"Unexpected ']'\")\n        else:\n            result.append(char)\n            i += 1\n    \n    return ''.join(result)",
+      "candidate_code": "def decode_string(s: str) -> str:\n    result = []\n    stack = []\n    i = 0\n    n = len(s)\n    \n    while i < n:\n        char = s[i]\n        \n        if char == '[':\n            # Find the number before the bracket\n            num_start = i - 1\n            while num_start >= 0 and s[num_start].isdigit():\n                num_start -= 1\n            num_str = s[num_start + 1:i]\n            if not num_str:\n                raise ValueError(\"Expected a positive integer before '['\")\n            k = int(num_str)\n            if k <= 0:\n                raise ValueError(\"Integer k must be positive\")\n            \n            i += 1  # skip '['\n            \n            # Find the string inside brackets\n            string_start = i\n            i += 1  # skip opening bracket\n            string_chars = []\n            depth = 1\n            \n            while i < n and depth > 0:\n                if s[i] == '[':\n                    depth += 1\n                elif s[i] == ']':\n                    depth -= 1\n                if depth > 0:\n                    string_chars.append(s[i])\n                i += 1\n            \n            if depth != 0:\n                raise ValueError(\"Unmatched brackets\")\n            \n            decoded_string = ''.join(string_chars)\n            \n            # Recursively decode the string inside brackets\n            decoded_string = decode_string(decoded_string)\n            \n            # Repeat k times\n            result.append(decoded_string * k)\n            \n        elif char == ']':\n            raise ValueError(\"Unexpected ']'\")\n        else:\n            result.append(char)\n            i += 1\n    \n    return ''.join(result)\n"
+    },
+    {
+      "run_id": "20261213_172550_9eef20",
+      "at": "2026-12-13T14:40:56.390265+00:00",
+      "task_id": "T45",
+      "split": "development",
+      "difficulty": "hard",
+      "provider": "ollama",
+      "model": "qwen3.5:9b",
+      "mode": "independent",
+      "attempt_no": 2,
+      "seed": 20290215,
+      "temperature": 0.2,
+      "top_p": 0.95,
+      "top_k": 20,
+      "num_predict": 2048,
+      "prompt_version": "code-only-v1",
+      "dataset_version": "audited-v2",
+      "prompt_tokens": 253,
+      "completion_tokens": 344,
+      "provider_latency_ms": 5918.54,
+      "model_total_duration_ns": 5915768083,
+      "model_load_duration_ns": 1043917,
+      "execution_latency_ms": 1316.18,
+      "public_execution_latency_ms": 445.32,
+      "hidden_execution_latency_ms": 869.41,
+      "public_peak_rss_kb": 18668,
+      "hidden_peak_rss_kb": 18680,
+      "candidate_valid": true,
+      "validation_error": null,
+      "public_evaluated": true,
+      "hidden_evaluated": true,
+      "public_pass": false,
+      "public_passed_count": 1,
+      "public_total_count": 4,
+      "public_failed_cases": [
+        {
+          "case_id": "public_02",
+          "status": "wrong_answer",
+          "args": [
+            "2[abc]3[cd]ef"
+          ],
+          "expected": "abcabccdcdcdef",
+          "actual": "abcabccdef",
+          "error_type": null,
+          "error": null
+        },
+        {
+          "case_id": "public_03",
+          "status": "wrong_answer",
+          "args": [
+            "3[a]2[bc]"
+          ],
+          "expected": "aaabcbc",
+          "actual": "aaabc",
+          "error_type": null,
+          "error": null
+        },
+        {
+          "case_id": "public_04",
+          "status": "wrong_answer",
+          "args": [
+            "2[abc]3[cd]ef"
+          ],
+          "expected": "abcabccdcdcdef",
+          "actual": "abcabccdef",
+          "error_type": null,
+          "error": null
+        }
+      ],
+      "hidden_pass": false,
+      "hidden_passed_count": 9,
+      "hidden_total_count": 12,
+      "hidden_failed_case_ids": [
+        "hidden_02",
+        "hidden_09",
+        "hidden_12"
+      ],
+      "hidden_status": "evaluated",
+      "api_cost_usd": 0,
+      "raw_response": "def decode_string(s: str) -> str:\n    result = []\n    stack = []\n    i = 0\n    n = len(s)\n    \n    while i < n:\n        char = s[i]\n        \n        if char.isdigit():\n            # Parse the number k\n            num_start = i\n            while i < n and s[i].isdigit():\n                i += 1\n            k = int(s[num_start:i])\n            # The next character must be '['\n            i += 1  # skip '['\n            \n            # Parse the string inside brackets\n            string_start = i\n            bracket_depth = 1\n            while i < n and bracket_depth > 0:\n                if s[i] == '[':\n                    bracket_depth += 1\n                elif s[i] == ']':\n                    bracket_depth -= 1\n                i += 1\n            \n            inner_string = s[string_start:i-1]\n            \n            # Recursively decode the inner string\n            decoded_inner = decode_string(inner_string)\n            \n            # Append the decoded string k times\n            result.append(decoded_inner * k)\n        \n        elif char == '[':\n            # This case should not be reached if the grammar is strictly followed\n            # because digits are parsed before '['\n            pass\n        \n        elif char == ']':\n            # This case should not be reached in the top-level loop logic\n            # as we handle closing brackets by returning from recursion\n            pass\n        \n        else:\n            # It's a literal ASCII character\n            result.append(char)\n        \n        i += 1\n    \n    return ''.join(result)",
+      "candidate_code": "def decode_string(s: str) -> str:\n    result = []\n    stack = []\n    i = 0\n    n = len(s)\n    \n    while i < n:\n        char = s[i]\n        \n        if char.isdigit():\n            # Parse the number k\n            num_start = i\n            while i < n and s[i].isdigit():\n                i += 1\n            k = int(s[num_start:i])\n            # The next character must be '['\n            i += 1  # skip '['\n            \n            # Parse the string inside brackets\n            string_start = i\n            bracket_depth = 1\n            while i < n and bracket_depth > 0:\n                if s[i] == '[':\n                    bracket_depth += 1\n                elif s[i] == ']':\n                    bracket_depth -= 1\n                i += 1\n            \n            inner_string = s[string_start:i-1]\n            \n            # Recursively decode the inner string\n            decoded_inner = decode_string(inner_string)\n            \n            # Append the decoded string k times\n            result.append(decoded_inner * k)\n        \n        elif char == '[':\n            # This case should not be reached if the grammar is strictly followed\n            # because digits are parsed before '['\n            pass\n        \n        elif char == ']':\n            # This case should not be reached in the top-level loop logic\n            # as we handle closing brackets by returning from recursion\n            pass\n        \n        else:\n            # It's a literal ASCII character\n            result.append(char)\n        \n        i += 1\n    \n    return ''.join(result)\n"
+    },
+    {
+      "run_id": "20261213_172550_9eef20",
+      "at": "2026-12-13T14:41:54.473223+00:00",
+      "task_id": "T45",
+      "split": "development",
+      "difficulty": "hard",
+      "provider": "ollama",
+      "model": "qwen3.5:9b",
+      "mode": "independent",
+      "attempt_no": 3,
+      "seed": 20290216,
+      "temperature": 0.2,
+      "top_p": 0.95,
+      "top_k": 20,
+      "num_predict": 2048,
+      "prompt_version": "code-only-v1",
+      "dataset_version": "audited-v2",
+      "prompt_tokens": 253,
+      "completion_tokens": 554,
+      "provider_latency_ms": 9555.51,
+      "model_total_duration_ns": 9552221292,
+      "model_load_duration_ns": 963084,
+      "execution_latency_ms": 48522.16,
+      "public_execution_latency_ms": 12266.36,
+      "hidden_execution_latency_ms": 36254.48,
+      "public_peak_rss_kb": 0,
+      "hidden_peak_rss_kb": 0,
+      "candidate_valid": true,
+      "validation_error": null,
+      "public_evaluated": true,
+      "hidden_evaluated": true,
+      "public_pass": false,
+      "public_passed_count": 0,
+      "public_total_count": 4,
+      "public_failed_cases": [
+        {
+          "case_id": "public_01",
+          "status": "timeout",
+          "args": [
+            "3[a2[c]]"
+          ],
+          "expected": "accaccacc",
+          "actual": null,
+          "error_type": null,
+          "error": null
+        },
+        {
+          "case_id": "public_02",
+          "status": "timeout",
+          "args": [
+            "2[abc]3[cd]ef"
+          ],
+          "expected": "abcabccdcdcdef",
+          "actual": null,
+          "error_type": null,
+          "error": null
+        },
+        {
+          "case_id": "public_03",
+          "status": "timeout",
+          "args": [
+            "3[a]2[bc]"
+          ],
+          "expected": "aaabcbc",
+          "actual": null,
+          "error_type": null,
+          "error": null
+        },
+        {
+          "case_id": "public_04",
+          "status": "worker_error",
+          "args": [
+            "2[abc]3[cd]ef"
+          ],
+          "expected": "abcabccdcdcdef",
+          "actual": null,
+          "error_type": null,
+          "error": "worker returned no JSON"
+        }
+      ],
+      "hidden_pass": false,
+      "hidden_passed_count": 0,
+      "hidden_total_count": 12,
+      "hidden_failed_case_ids": [
+        "hidden_01",
+        "hidden_02",
+        "hidden_03",
+        "hidden_04",
+        "hidden_05",
+        "hidden_06",
+        "hidden_07",
+        "hidden_08",
+        "hidden_09",
+        "hidden_10",
+        "hidden_11",
+        "hidden_12"
+      ],
+      "hidden_status": "evaluated",
+      "api_cost_usd": 0,
+      "raw_response": "def decode_string(s: str) -> str:\n    result = []\n    stack = []\n    i = 0\n    n = len(s)\n    \n    while i < n:\n        char = s[i]\n        \n        if char == '[':\n            # Start of a new block\n            stack.append(''.join(result))\n            result = []\n            i += 1\n        elif char == ']':\n            # End of a block\n            if not stack:\n                raise ValueError(\"Unmatched closing bracket\")\n            \n            prev_result = stack.pop()\n            if not result:\n                raise ValueError(\"Empty block without repetition count\")\n            \n            # Parse the repetition count from the previous result\n            # The last element in result should be the number string\n            if not result:\n                raise ValueError(\"Empty block without repetition count\")\n            \n            num_str = result[-1]\n            if not num_str.isdigit():\n                raise ValueError(\"Invalid repetition count\")\n            \n            k = int(num_str)\n            decoded_block = result[1:] if len(result) > 1 else []\n            decoded_block = ''.join(decoded_block) * k\n            \n            result = [prev_result + decoded_block]\n            i += 1\n        elif char.isdigit():\n            # Accumulate digits for the repetition count\n            if result and result[-1] != num_str:\n                # This shouldn't happen in valid input, but we handle accumulation\n                pass\n            # We need to handle multi-digit numbers properly\n            # Actually, the number is built up before the '['\n            # Let's refactor the approach to build the number before seeing '['\n            # But since we process left to right, we need to accumulate digits\n            # until we hit '['\n            # The current approach assumes the number is already in result[-1]\n            # which is not correct for the first digit.\n            # Let's fix this by building the number as we go.\n            pass\n        else:\n            # It's a literal character\n            result.append(char)\n            i += 1\n    \n    # Handle the case where we have accumulated digits but no '[' yet\n    # This should not happen in valid input, but let's handle it\n    if result and result[-1].isdigit():\n        # This means we have a number at the end without a following '['\n        # which is invalid according to the grammar k[string]\n        # But if the input is just a number, it's not valid\n        # Let's assume valid input as per the problem statement\n        pass\n    \n    return ''.join(result)",
+      "candidate_code": "def decode_string(s: str) -> str:\n    result = []\n    stack = []\n    i = 0\n    n = len(s)\n    \n    while i < n:\n        char = s[i]\n        \n        if char == '[':\n            # Start of a new block\n            stack.append(''.join(result))\n            result = []\n            i += 1\n        elif char == ']':\n            # End of a block\n            if not stack:\n                raise ValueError(\"Unmatched closing bracket\")\n            \n            prev_result = stack.pop()\n            if not result:\n                raise ValueError(\"Empty block without repetition count\")\n            \n            # Parse the repetition count from the previous result\n            # The last element in result should be the number string\n            if not result:\n                raise ValueError(\"Empty block without repetition count\")\n            \n            num_str = result[-1]\n            if not num_str.isdigit():\n                raise ValueError(\"Invalid repetition count\")\n            \n            k = int(num_str)\n            decoded_block = result[1:] if len(result) > 1 else []\n            decoded_block = ''.join(decoded_block) * k\n            \n            result = [prev_result + decoded_block]\n            i += 1\n        elif char.isdigit():\n            # Accumulate digits for the repetition count\n            if result and result[-1] != num_str:\n                # This shouldn't happen in valid input, but we handle accumulation\n                pass\n            # We need to handle multi-digit numbers properly\n            # Actually, the number is built up before the '['\n            # Let's refactor the approach to build the number before seeing '['\n            # But since we process left to right, we need to accumulate digits\n            # until we hit '['\n            # The current approach assumes the number is already in result[-1]\n            # which is not correct for the first digit.\n            # Let's fix this by building the number as we go.\n            pass\n        else:\n            # It's a literal character\n            result.append(char)\n            i += 1\n    \n    # Handle the case where we have accumulated digits but no '[' yet\n    # This should not happen in valid input, but let's handle it\n    if result and result[-1].isdigit():\n        # This means we have a number at the end without a following '['\n        # which is invalid according to the grammar k[string]\n        # But if the input is just a number, it's not valid\n        # Let's assume valid input as per the problem statement\n        pass\n    \n    return ''.join(result)\n"
+    },
+    {
+      "run_id": "20261213_172550_9eef20",
+      "at": "2026-12-13T14:42:01.075085+00:00",
+      "task_id": "T45",
+      "split": "development",
+      "difficulty": "hard",
+      "provider": "ollama",
+      "model": "qwen3.5:9b",
+      "mode": "independent",
+      "attempt_no": 4,
+      "seed": 20290217,
+      "temperature": 0.2,
+      "top_p": 0.95,
+      "top_k": 20,
+      "num_predict": 2048,
+      "prompt_version": "code-only-v1",
+      "dataset_version": "audited-v2",
+      "prompt_tokens": 253,
+      "completion_tokens": 307,
+      "provider_latency_ms": 5142.24,
+      "model_total_duration_ns": 5139542459,
+      "model_load_duration_ns": 1378625,
+      "execution_latency_ms": 1456.88,
+      "public_execution_latency_ms": 505.99,
+      "hidden_execution_latency_ms": 950.28,
+      "public_peak_rss_kb": 0,
+      "hidden_peak_rss_kb": 0,
+      "candidate_valid": true,
+      "validation_error": null,
+      "public_evaluated": true,
+      "hidden_evaluated": true,
+      "public_pass": false,
+      "public_passed_count": 0,
+      "public_total_count": 4,
+      "public_failed_cases": [
+        {
+          "case_id": "public_01",
+          "status": "exception",
+          "args": [
+            "3[a2[c]]"
+          ],
+          "expected": "accaccacc",
+          "actual": null,
+          "error_type": "RecursionError",
+          "error": "maximum recursion depth exceeded"
+        },
+        {
+          "case_id": "public_02",
+          "status": "exception",
+          "args": [
+            "2[abc]3[cd]ef"
+          ],
+          "expected": "abcabccdcdcdef",
+          "actual": null,
+          "error_type": "RecursionError",
+          "error": "maximum recursion depth exceeded"
+        },
+        {
+          "case_id": "public_03",
+          "status": "exception",
+          "args": [
+            "3[a]2[bc]"
+          ],
+          "expected": "aaabcbc",
+          "actual": null,
+          "error_type": "RecursionError",
+          "error": "maximum recursion depth exceeded"
+        },
+        {
+          "case_id": "public_04",
+          "status": "exception",
+          "args": [
+            "2[abc]3[cd]ef"
+          ],
+          "expected": "abcabccdcdcdef",
+          "actual": null,
+          "error_type": "RecursionError",
+          "error": "maximum recursion depth exceeded"
+        }
+      ],
+      "hidden_pass": false,
+      "hidden_passed_count": 0,
+      "hidden_total_count": 12,
+      "hidden_failed_case_ids": [
+        "hidden_01",
+        "hidden_02",
+        "hidden_03",
+        "hidden_04",
+        "hidden_05",
+        "hidden_06",
+        "hidden_07",
+        "hidden_08",
+        "hidden_09",
+        "hidden_10",
+        "hidden_11",
+        "hidden_12"
+      ],
+      "hidden_status": "evaluated",
+      "api_cost_usd": 0,
+      "raw_response": "def decode_string(s: str) -> str:\n    def parse(index: list) -> tuple[str, int]:\n        result = []\n        i = index[0]\n        while i < len(s) and s[i] != ']':\n            if s[i].isdigit():\n                j = i\n                while j < len(s) and s[j].isdigit():\n                    j += 1\n                k = int(s[i:j])\n                i = j\n                if i < len(s) and s[i] == '[':\n                    i += 1\n                    sub, i = parse(index)\n                    result.append(sub * k)\n                else:\n                    raise ValueError(f\"Expected '[' after number at index {i}\")\n            elif s[i] == '[':\n                i += 1\n                sub, i = parse(index)\n                if i < len(s) and s[i] == ']':\n                    i += 1\n                    result.append(sub)\n                else:\n                    raise ValueError(f\"Expected ']' after block at index {i}\")\n            else:\n                j = i\n                while j < len(s) and not s[j].isdigit() and s[j] not in '[]':\n                    j += 1\n                result.append(s[i:j])\n                i = j\n        return ''.join(result), i\n\n    index = [0]\n    decoded, _ = parse(index)\n    return decoded",
+      "candidate_code": "def decode_string(s: str) -> str:\n    def parse(index: list) -> tuple[str, int]:\n        result = []\n        i = index[0]\n        while i < len(s) and s[i] != ']':\n            if s[i].isdigit():\n                j = i\n                while j < len(s) and s[j].isdigit():\n                    j += 1\n                k = int(s[i:j])\n                i = j\n                if i < len(s) and s[i] == '[':\n                    i += 1\n                    sub, i = parse(index)\n                    result.append(sub * k)\n                else:\n                    raise ValueError(f\"Expected '[' after number at index {i}\")\n            elif s[i] == '[':\n                i += 1\n                sub, i = parse(index)\n                if i < len(s) and s[i] == ']':\n                    i += 1\n                    result.append(sub)\n                else:\n                    raise ValueError(f\"Expected ']' after block at index {i}\")\n            else:\n                j = i\n                while j < len(s) and not s[j].isdigit() and s[j] not in '[]':\n                    j += 1\n                result.append(s[i:j])\n                i = j\n        return ''.join(result), i\n\n    index = [0]\n    decoded, _ = parse(index)\n    return decoded\n"
+    },
+    {
+      "run_id": "20261213_172550_9eef20",
+      "at": "2026-12-13T14:42:07.848279+00:00",
+      "task_id": "T45",
+      "split": "development",
+      "difficulty": "hard",
+      "provider": "ollama",
+      "model": "qwen3.5:9b",
+      "mode": "independent",
+      "attempt_no": 5,
+      "seed": 20290218,
+      "temperature": 0.2,
+      "top_p": 0.95,
+      "top_k": 20,
+      "num_predict": 2048,
+      "prompt_version": "code-only-v1",
+      "dataset_version": "audited-v2",
+      "prompt_tokens": 253,
+      "completion_tokens": 308,
+      "provider_latency_ms": 5304.11,
+      "model_total_duration_ns": 5301136208,
+      "model_load_duration_ns": 4081625,
+      "execution_latency_ms": 1465.33,
+      "public_execution_latency_ms": 502.09,
+      "hidden_execution_latency_ms": 962.35,
+      "public_peak_rss_kb": 18684,
+      "hidden_peak_rss_kb": 18676,
+      "candidate_valid": true,
+      "validation_error": null,
+      "public_evaluated": true,
+      "hidden_evaluated": true,
+      "public_pass": false,
+      "public_passed_count": 0,
+      "public_total_count": 4,
+      "public_failed_cases": [
+        {
+          "case_id": "public_01",
+          "status": "exception",
+          "args": [
+            "3[a2[c]]"
+          ],
+          "expected": "accaccacc",
+          "actual": null,
+          "error_type": "ValueError",
+          "error": "Invalid format: missing closing bracket ']'"
+        },
+        {
+          "case_id": "public_02",
+          "status": "wrong_answer",
+          "args": [
+            "2[abc]3[cd]ef"
+          ],
+          "expected": "abcabccdcdcdef",
+          "actual": "2abcabc3cdcdcdef",
+          "error_type": null,
+          "error": null
+        },
+        {
+          "case_id": "public_03",
+          "status": "wrong_answer",
+          "args": [
+            "3[a]2[bc]"
+          ],
+          "expected": "aaabcbc",
+          "actual": "3aaa2bcbc",
+          "error_type": null,
+          "error": null
+        },
+        {
+          "case_id": "public_04",
+          "status": "wrong_answer",
+          "args": [
+            "2[abc]3[cd]ef"
+          ],
+          "expected": "abcabccdcdcdef",
+          "actual": "2abcabc3cdcdcdef",
+          "error_type": null,
+          "error": null
+        }
+      ],
+      "hidden_pass": false,
+      "hidden_passed_count": 0,
+      "hidden_total_count": 12,
+      "hidden_failed_case_ids": [
+        "hidden_01",
+        "hidden_02",
+        "hidden_03",
+        "hidden_04",
+        "hidden_05",
+        "hidden_06",
+        "hidden_07",
+        "hidden_08",
+        "hidden_09",
+        "hidden_10",
+        "hidden_11",
+        "hidden_12"
+      ],
+      "hidden_status": "evaluated",
+      "api_cost_usd": 0,
+      "raw_response": "def decode_string(s: str) -> str:\n    result = []\n    stack = []\n    i = 0\n    n = len(s)\n    \n    while i < n:\n        char = s[i]\n        \n        if char == '[':\n            # Find the number before the bracket\n            j = i - 1\n            while j >= 0 and s[j].isdigit():\n                j -= 1\n            num_str = s[j+1:i]\n            if not num_str:\n                raise ValueError(\"Invalid format: missing number before '['\")\n            k = int(num_str)\n            \n            # Find the string inside the bracket\n            j = i + 1\n            while j < n and s[j] != ']':\n                j += 1\n            if j >= n:\n                raise ValueError(\"Invalid format: missing closing bracket ']'\")\n            inner_str = s[i+1:j]\n            \n            # Process the inner string\n            decoded_inner = decode_string(inner_str)\n            result.append(decoded_inner * k)\n            \n            i = j + 1\n            \n        elif char == ']':\n            # This should not happen in valid input as we handle recursion\n            # But if it does, it means we have an unmatched bracket\n            raise ValueError(\"Invalid format: unmatched ']'\")\n            \n        else:\n            result.append(char)\n            i += 1\n    \n    return ''.join(result)",
+      "candidate_code": "def decode_string(s: str) -> str:\n    result = []\n    stack = []\n    i = 0\n    n = len(s)\n    \n    while i < n:\n        char = s[i]\n        \n        if char == '[':\n            # Find the number before the bracket\n            j = i - 1\n            while j >= 0 and s[j].isdigit():\n                j -= 1\n            num_str = s[j+1:i]\n            if not num_str:\n                raise ValueError(\"Invalid format: missing number before '['\")\n            k = int(num_str)\n            \n            # Find the string inside the bracket\n            j = i + 1\n            while j < n and s[j] != ']':\n                j += 1\n            if j >= n:\n                raise ValueError(\"Invalid format: missing closing bracket ']'\")\n            inner_str = s[i+1:j]\n            \n            # Process the inner string\n            decoded_inner = decode_string(inner_str)\n            result.append(decoded_inner * k)\n            \n            i = j + 1\n            \n        elif char == ']':\n            # This should not happen in valid input as we handle recursion\n            # But if it does, it means we have an unmatched bracket\n            raise ValueError(\"Invalid format: unmatched ']'\")\n            \n        else:\n            result.append(char)\n            i += 1\n    \n    return ''.join(result)\n"
+    },
+    {
+      "run_id": "20261213_172550_9eef20",
+      "at": "2026-12-13T14:42:14.345915+00:00",
+      "task_id": "T45",
+      "split": "development",
+      "difficulty": "hard",
+      "provider": "ollama",
+      "model": "qwen3.5:9b",
+      "mode": "independent",
+      "attempt_no": 6,
+      "seed": 20290219,
+      "temperature": 0.2,
+      "top_p": 0.95,
+      "top_k": 20,
+      "num_predict": 2048,
+      "prompt_version": "code-only-v1",
+      "dataset_version": "audited-v2",
+      "prompt_tokens": 253,
+      "completion_tokens": 300,
+      "provider_latency_ms": 5171.16,
+      "model_total_duration_ns": 5165976541,
+      "model_load_duration_ns": 1133166,
+      "execution_latency_ms": 1322.68,
+      "public_execution_latency_ms": 466.86,
+      "hidden_execution_latency_ms": 854.49,
+      "public_peak_rss_kb": 18684,
+      "hidden_peak_rss_kb": 18680,
+      "candidate_valid": true,
+      "validation_error": null,
+      "public_evaluated": true,
+      "hidden_evaluated": true,
+      "public_pass": false,
+      "public_passed_count": 0,
+      "public_total_count": 4,
+      "public_failed_cases": [
+        {
+          "case_id": "public_01",
+          "status": "wrong_answer",
+          "args": [
+            "3[a2[c]]"
+          ],
+          "expected": "accaccacc",
+          "actual": "3a2cca2cca2cc",
+          "error_type": null,
+          "error": null
+        },
+        {
+          "case_id": "public_02",
+          "status": "wrong_answer",
+          "args": [
+            "2[abc]3[cd]ef"
+          ],
+          "expected": "abcabccdcdcdef",
+          "actual": "2abcabc3cdcdcdef",
+          "error_type": null,
+          "error": null
+        },
+        {
+          "case_id": "public_03",
+          "status": "wrong_answer",
+          "args": [
+            "3[a]2[bc]"
+          ],
+          "expected": "aaabcbc",
+          "actual": "3aaa2bcbc",
+          "error_type": null,
+          "error": null
+        },
+        {
+          "case_id": "public_04",
+          "status": "wrong_answer",
+          "args": [
+            "2[abc]3[cd]ef"
+          ],
+          "expected": "abcabccdcdcdef",
+          "actual": "2abcabc3cdcdcdef",
+          "error_type": null,
+          "error": null
+        }
+      ],
+      "hidden_pass": false,
+      "hidden_passed_count": 0,
+      "hidden_total_count": 12,
+      "hidden_failed_case_ids": [
+        "hidden_01",
+        "hidden_02",
+        "hidden_03",
+        "hidden_04",
+        "hidden_05",
+        "hidden_06",
+        "hidden_07",
+        "hidden_08",
+        "hidden_09",
+        "hidden_10",
+        "hidden_11",
+        "hidden_12"
+      ],
+      "hidden_status": "evaluated",
+      "api_cost_usd": 0,
+      "raw_response": "def decode_string(s: str) -> str:\n    result = []\n    stack = []\n    i = 0\n    n = len(s)\n    \n    while i < n:\n        char = s[i]\n        \n        if char == '[':\n            # Find the number before the bracket\n            j = i - 1\n            while j >= 0 and s[j].isdigit():\n                j -= 1\n            num_str = s[j+1:i]\n            k = int(num_str)\n            i += 1  # skip '['\n            \n            # Find the closing bracket\n            depth = 1\n            start = i\n            while i < n and depth > 0:\n                if s[i] == '[':\n                    depth += 1\n                elif s[i] == ']':\n                    depth -= 1\n                i += 1\n            \n            inner = s[start:i-1]\n            decoded_inner = decode_string(inner)\n            result.append(decoded_inner * k)\n            \n        elif char == ']':\n            # This should not happen in valid input as we consume brackets in pairs\n            # But if it does, it means we have an unmatched closing bracket\n            # which contradicts the problem statement of valid grammar\n            i += 1\n            continue\n            \n        else:\n            result.append(char)\n            i += 1\n    \n    return ''.join(result)",
+      "candidate_code": "def decode_string(s: str) -> str:\n    result = []\n    stack = []\n    i = 0\n    n = len(s)\n    \n    while i < n:\n        char = s[i]\n        \n        if char == '[':\n            # Find the number before the bracket\n            j = i - 1\n            while j >= 0 and s[j].isdigit():\n                j -= 1\n            num_str = s[j+1:i]\n            k = int(num_str)\n            i += 1  # skip '['\n            \n            # Find the closing bracket\n            depth = 1\n            start = i\n            while i < n and depth > 0:\n                if s[i] == '[':\n                    depth += 1\n                elif s[i] == ']':\n                    depth -= 1\n                i += 1\n            \n            inner = s[start:i-1]\n            decoded_inner = decode_string(inner)\n            result.append(decoded_inner * k)\n            \n        elif char == ']':\n            # This should not happen in valid input as we consume brackets in pairs\n            # But if it does, it means we have an unmatched closing bracket\n            # which contradicts the problem statement of valid grammar\n            i += 1\n            continue\n            \n        else:\n            result.append(char)\n            i += 1\n    \n    return ''.join(result)\n"
+    },
+    {
+      "run_id": "20261213_172550_9eef20",
+      "at": "2026-12-13T14:42:26.602811+00:00",
+      "task_id": "T45",
+      "split": "development",
+      "difficulty": "hard",
+      "provider": "ollama",
+      "model": "qwen3.5:9b",
+      "mode": "independent",
+      "attempt_no": 7,
+      "seed": 20290220,
+      "temperature": 0.2,
+      "top_p": 0.95,
+      "top_k": 20,
+      "num_predict": 2048,
+      "prompt_version": "code-only-v1",
+      "dataset_version": "audited-v2",
+      "prompt_tokens": 253,
+      "completion_tokens": 651,
+      "provider_latency_ms": 10767.12,
+      "model_total_duration_ns": 10764514292,
+      "model_load_duration_ns": 950333,
+      "execution_latency_ms": 1484.18,
+      "public_execution_latency_ms": 535.38,
+      "hidden_execution_latency_ms": 947.5,
+      "public_peak_rss_kb": 0,
+      "hidden_peak_rss_kb": 0,
+      "candidate_valid": true,
+      "validation_error": null,
+      "public_evaluated": true,
+      "hidden_evaluated": true,
+      "public_pass": false,
+      "public_passed_count": 0,
+      "public_total_count": 4,
+      "public_failed_cases": [
+        {
+          "case_id": "public_01",
+          "status": "exception",
+          "args": [
+            "3[a2[c]]"
+          ],
+          "expected": "accaccacc",
+          "actual": null,
+          "error_type": "ValueError",
+          "error": "Expected '\"' after '[', got 'a'"
+        },
+        {
+          "case_id": "public_02",
+          "status": "exception",
+          "args": [
+            "2[abc]3[cd]ef"
+          ],
+          "expected": "abcabccdcdcdef",
+          "actual": null,
+          "error_type": "ValueError",
+          "error": "Expected '\"' after '[', got 'a'"
+        },
+        {
+          "case_id": "public_03",
+          "status": "exception",
+          "args": [
+            "3[a]2[bc]"
+          ],
+          "expected": "aaabcbc",
+          "actual": null,
+          "error_type": "ValueError",
+          "error": "Expected '\"' after '[', got 'a'"
+        },
+        {
+          "case_id": "public_04",
+          "status": "exception",
+          "args": [
+            "2[abc]3[cd]ef"
+          ],
+          "expected": "abcabccdcdcdef",
+          "actual": null,
+          "error_type": "ValueError",
+          "error": "Expected '\"' after '[', got 'a'"
+        }
+      ],
+      "hidden_pass": false,
+      "hidden_passed_count": 0,
+      "hidden_total_count": 12,
+      "hidden_failed_case_ids": [
+        "hidden_01",
+        "hidden_02",
+        "hidden_03",
+        "hidden_04",
+        "hidden_05",
+        "hidden_06",
+        "hidden_07",
+        "hidden_08",
+        "hidden_09",
+        "hidden_10",
+        "hidden_11",
+        "hidden_12"
+      ],
+      "hidden_status": "evaluated",
+      "api_cost_usd": 0,
+      "raw_response": "def decode_string(s: str) -> str:\n    def parse(index: list) -> tuple[str, int]:\n        result = []\n        i = index[0]\n        while i < len(s):\n            if s[i].isdigit():\n                # Parse number k\n                j = i\n                while j < len(s) and s[j].isdigit():\n                    j += 1\n                k = int(s[i:j])\n                i = j\n                # Expect '['\n                if i >= len(s) or s[i] != '[':\n                    raise ValueError(f\"Expected '[' after number, got '{s[i]}'\")\n                i += 1\n                # Expect string literal\n                if i >= len(s) or s[i] != '\"':\n                    raise ValueError(f\"Expected '\\\"' after '[', got '{s[i]}'\")\n                i += 1\n                start = i\n                while i < len(s) and s[i] != '\"':\n                    if s[i] == '\\\\':\n                        i += 1\n                        if i >= len(s):\n                            raise ValueError(\"Unterminated escape sequence\")\n                        if s[i] == 'n':\n                            result.append('\\n')\n                        elif s[i] == 't':\n                            result.append('\\t')\n                        elif s[i] == 'r':\n                            result.append('\\r')\n                        elif s[i] == 'b':\n                            result.append('\\b')\n                        elif s[i] == 'f':\n                            result.append('\\f')\n                        elif s[i] == 'v':\n                            result.append('\\v')\n                        elif s[i] == '\\\\':\n                            result.append('\\\\')\n                        elif s[i] == '\"':\n                            result.append('\"')\n                        elif s[i] == \"'\":\n                            result.append(\"'\")\n                        else:\n                            raise ValueError(f\"Unknown escape sequence: \\\\{s[i]}\")\n                        i += 1\n                    else:\n                        result.append(s[i])\n                        i += 1\n                if i >= len(s) or s[i] != '\"':\n                    raise ValueError(\"Unterminated string literal\")\n                i += 1\n                # Expect ']'\n                if i >= len(s) or s[i] != ']':\n                    raise ValueError(f\"Expected ']' after string, got '{s[i]}'\")\n                i += 1\n                # Append k copies of the decoded string\n                decoded = ''.join(result)\n                result.extend([decoded] * k)\n                result = []\n            elif s[i] == '[':\n                # This should not happen at this level as we handle k[...]\n                raise ValueError(f\"Unexpected '[' at position {i}\")\n            elif s[i] == ']':\n                raise ValueError(f\"Unexpected ']' at position {i}\")\n            else:\n                # Regular character\n                result.append(s[i])\n                i += 1\n        \n        return ''.join(result), i\n\n    index = [0]\n    decoded, _ = parse(index)\n    return decoded",
+      "candidate_code": "def decode_string(s: str) -> str:\n    def parse(index: list) -> tuple[str, int]:\n        result = []\n        i = index[0]\n        while i < len(s):\n            if s[i].isdigit():\n                # Parse number k\n                j = i\n                while j < len(s) and s[j].isdigit():\n                    j += 1\n                k = int(s[i:j])\n                i = j\n                # Expect '['\n                if i >= len(s) or s[i] != '[':\n                    raise ValueError(f\"Expected '[' after number, got '{s[i]}'\")\n                i += 1\n                # Expect string literal\n                if i >= len(s) or s[i] != '\"':\n                    raise ValueError(f\"Expected '\\\"' after '[', got '{s[i]}'\")\n                i += 1\n                start = i\n                while i < len(s) and s[i] != '\"':\n                    if s[i] == '\\\\':\n                        i += 1\n                        if i >= len(s):\n                            raise ValueError(\"Unterminated escape sequence\")\n                        if s[i] == 'n':\n                            result.append('\\n')\n                        elif s[i] == 't':\n                            result.append('\\t')\n                        elif s[i] == 'r':\n                            result.append('\\r')\n                        elif s[i] == 'b':\n                            result.append('\\b')\n                        elif s[i] == 'f':\n                            result.append('\\f')\n                        elif s[i] == 'v':\n                            result.append('\\v')\n                        elif s[i] == '\\\\':\n                            result.append('\\\\')\n                        elif s[i] == '\"':\n                            result.append('\"')\n                        elif s[i] == \"'\":\n                            result.append(\"'\")\n                        else:\n                            raise ValueError(f\"Unknown escape sequence: \\\\{s[i]}\")\n                        i += 1\n                    else:\n                        result.append(s[i])\n                        i += 1\n                if i >= len(s) or s[i] != '\"':\n                    raise ValueError(\"Unterminated string literal\")\n                i += 1\n                # Expect ']'\n                if i >= len(s) or s[i] != ']':\n                    raise ValueError(f\"Expected ']' after string, got '{s[i]}'\")\n                i += 1\n                # Append k copies of the decoded string\n                decoded = ''.join(result)\n                result.extend([decoded] * k)\n                result = []\n            elif s[i] == '[':\n                # This should not happen at this level as we handle k[...]\n                raise ValueError(f\"Unexpected '[' at position {i}\")\n            elif s[i] == ']':\n                raise ValueError(f\"Unexpected ']' at position {i}\")\n            else:\n                # Regular character\n                result.append(s[i])\n                i += 1\n        \n        return ''.join(result), i\n\n    index = [0]\n    decoded, _ = parse(index)\n    return decoded\n"
+    },
+    {
+      "run_id": "20261213_172550_9eef20",
+      "at": "2026-12-13T14:42:34.690782+00:00",
+      "task_id": "T45",
+      "split": "development",
+      "difficulty": "hard",
+      "provider": "ollama",
+      "model": "qwen3.5:9b",
+      "mode": "independent",
+      "attempt_no": 8,
+      "seed": 20290221,
+      "temperature": 0.2,
+      "top_p": 0.95,
+      "top_k": 20,
+      "num_predict": 2048,
+      "prompt_version": "code-only-v1",
+      "dataset_version": "audited-v2",
+      "prompt_tokens": 253,
+      "completion_tokens": 404,
+      "provider_latency_ms": 6679.14,
+      "model_total_duration_ns": 6676459542,
+      "model_load_duration_ns": 422542,
+      "execution_latency_ms": 1403.37,
+      "public_execution_latency_ms": 477.04,
+      "hidden_execution_latency_ms": 924.85,
+      "public_peak_rss_kb": 0,
+      "hidden_peak_rss_kb": 0,
+      "candidate_valid": true,
+      "validation_error": null,
+      "public_evaluated": true,
+      "hidden_evaluated": true,
+      "public_pass": false,
+      "public_passed_count": 0,
+      "public_total_count": 4,
+      "public_failed_cases": [
+        {
+          "case_id": "public_01",
+          "status": "exception",
+          "args": [
+            "3[a2[c]]"
+          ],
+          "expected": "accaccacc",
+          "actual": null,
+          "error_type": "IndexError",
+          "error": "string index out of range"
+        },
+        {
+          "case_id": "public_02",
+          "status": "exception",
+          "args": [
+            "2[abc]3[cd]ef"
+          ],
+          "expected": "abcabccdcdcdef",
+          "actual": null,
+          "error_type": "IndexError",
+          "error": "string index out of range"
+        },
+        {
+          "case_id": "public_03",
+          "status": "exception",
+          "args": [
+            "3[a]2[bc]"
+          ],
+          "expected": "aaabcbc",
+          "actual": null,
+          "error_type": "IndexError",
+          "error": "string index out of range"
+        },
+        {
+          "case_id": "public_04",
+          "status": "exception",
+          "args": [
+            "2[abc]3[cd]ef"
+          ],
+          "expected": "abcabccdcdcdef",
+          "actual": null,
+          "error_type": "IndexError",
+          "error": "string index out of range"
+        }
+      ],
+      "hidden_pass": false,
+      "hidden_passed_count": 0,
+      "hidden_total_count": 12,
+      "hidden_failed_case_ids": [
+        "hidden_01",
+        "hidden_02",
+        "hidden_03",
+        "hidden_04",
+        "hidden_05",
+        "hidden_06",
+        "hidden_07",
+        "hidden_08",
+        "hidden_09",
+        "hidden_10",
+        "hidden_11",
+        "hidden_12"
+      ],
+      "hidden_status": "evaluated",
+      "api_cost_usd": 0,
+      "raw_response": "def decode_string(s: str) -> str:\n    def parse(index: tuple[int, int]) -> tuple[str, int]:\n        \"\"\"\n        Parses the substring starting at `index[0]` and returns (decoded_string, new_index).\n        Assumes the input is well-formed according to the grammar.\n        \"\"\"\n        i, n = index\n        result = []\n        \n        while i < n:\n            if s[i].isdigit():\n                # Parse the number k\n                start = i\n                while i < n and s[i].isdigit():\n                    i += 1\n                k = int(s[start:i])\n                \n                # Expect '['\n                if i >= n or s[i] != '[':\n                    raise ValueError(f\"Expected '[' after number, got '{s[i]}' at {i}\")\n                i += 1\n                \n                # Parse the string inside brackets\n                inner, i = parse((i, n))\n                \n                # Expect ']'\n                if i >= n or s[i] != ']':\n                    raise ValueError(f\"Expected ']' after string, got '{s[i]}' at {i}\")\n                i += 1\n                \n                # Append k copies of inner\n                result.append(inner * k)\n                \n            elif s[i] == '[':\n                # This case should not happen in a valid top-level call if we only expect k[string]\n                # But inside recursion, we handle it. However, our logic above handles k[string].\n                # If we encounter a literal '[' without a preceding number, it's invalid per spec.\n                raise ValueError(f\"Unexpected '[' at {i}\")\n                \n            else:\n                # It's a literal character\n                result.append(s[i])\n                i += 1\n        \n        return \"\".join(result), i\n\n    # Initial call\n    result, _ = parse((0, len(s)))\n    return result",
+      "candidate_code": "def decode_string(s: str) -> str:\n    def parse(index: tuple[int, int]) -> tuple[str, int]:\n        \"\"\"\n        Parses the substring starting at `index[0]` and returns (decoded_string, new_index).\n        Assumes the input is well-formed according to the grammar.\n        \"\"\"\n        i, n = index\n        result = []\n        \n        while i < n:\n            if s[i].isdigit():\n                # Parse the number k\n                start = i\n                while i < n and s[i].isdigit():\n                    i += 1\n                k = int(s[start:i])\n                \n                # Expect '['\n                if i >= n or s[i] != '[':\n                    raise ValueError(f\"Expected '[' after number, got '{s[i]}' at {i}\")\n                i += 1\n                \n                # Parse the string inside brackets\n                inner, i = parse((i, n))\n                \n                # Expect ']'\n                if i >= n or s[i] != ']':\n                    raise ValueError(f\"Expected ']' after string, got '{s[i]}' at {i}\")\n                i += 1\n                \n                # Append k copies of inner\n                result.append(inner * k)\n                \n            elif s[i] == '[':\n                # This case should not happen in a valid top-level call if we only expect k[string]\n                # But inside recursion, we handle it. However, our logic above handles k[string].\n                # If we encounter a literal '[' without a preceding number, it's invalid per spec.\n                raise ValueError(f\"Unexpected '[' at {i}\")\n                \n            else:\n                # It's a literal character\n                result.append(s[i])\n                i += 1\n        \n        return \"\".join(result), i\n\n    # Initial call\n    result, _ = parse((0, len(s)))\n    return result\n"
+    },
+    {
+      "run_id": "20261213_172550_9eef20",
+      "at": "2026-12-13T14:42:42.471951+00:00",
+      "task_id": "T45",
+      "split": "development",
+      "difficulty": "hard",
+      "provider": "ollama",
+      "model": "qwen3.5:9b",
+      "mode": "independent",
+      "attempt_no": 9,
+      "seed": 20290222,
+      "temperature": 0.2,
+      "top_p": 0.95,
+      "top_k": 20,
+      "num_predict": 2048,
+      "prompt_version": "code-only-v1",
+      "dataset_version": "audited-v2",
+      "prompt_tokens": 253,
+      "completion_tokens": 380,
+      "provider_latency_ms": 6393.59,
+      "model_total_duration_ns": 6390793209,
+      "model_load_duration_ns": 952875,
+      "execution_latency_ms": 1384.38,
+      "public_execution_latency_ms": 483.14,
+      "hidden_execution_latency_ms": 899.72,
+      "public_peak_rss_kb": 18684,
+      "hidden_peak_rss_kb": 18664,
+      "candidate_valid": true,
+      "validation_error": null,
+      "public_evaluated": true,
+      "hidden_evaluated": true,
+      "public_pass": false,
+      "public_passed_count": 0,
+      "public_total_count": 4,
+      "public_failed_cases": [
+        {
+          "case_id": "public_01",
+          "status": "exception",
+          "args": [
+            "3[a2[c]]"
+          ],
+          "expected": "accaccacc",
+          "actual": null,
+          "error_type": "ValueError",
+          "error": "Invalid format: unmatched closing bracket ']'"
+        },
+        {
+          "case_id": "public_02",
+          "status": "wrong_answer",
+          "args": [
+            "2[abc]3[cd]ef"
+          ],
+          "expected": "abcabccdcdcdef",
+          "actual": "23ef",
+          "error_type": null,
+          "error": null
+        },
+        {
+          "case_id": "public_03",
+          "status": "wrong_answer",
+          "args": [
+            "3[a]2[bc]"
+          ],
+          "expected": "aaabcbc",
+          "actual": "32",
+          "error_type": null,
+          "error": null
+        },
+        {
+          "case_id": "public_04",
+          "status": "wrong_answer",
+          "args": [
+            "2[abc]3[cd]ef"
+          ],
+          "expected": "abcabccdcdcdef",
+          "actual": "23ef",
+          "error_type": null,
+          "error": null
+        }
+      ],
+      "hidden_pass": false,
+      "hidden_passed_count": 0,
+      "hidden_total_count": 12,
+      "hidden_failed_case_ids": [
+        "hidden_01",
+        "hidden_02",
+        "hidden_03",
+        "hidden_04",
+        "hidden_05",
+        "hidden_06",
+        "hidden_07",
+        "hidden_08",
+        "hidden_09",
+        "hidden_10",
+        "hidden_11",
+        "hidden_12"
+      ],
+      "hidden_status": "evaluated",
+      "api_cost_usd": 0,
+      "raw_response": "def decode_string(s: str) -> str:\n    result = []\n    stack = []\n    i = 0\n    n = len(s)\n    \n    while i < n:\n        char = s[i]\n        \n        if char == '[':\n            # Find the number before the bracket\n            num_start = i - 1\n            while num_start >= 0 and s[num_start].isdigit():\n                num_start -= 1\n            num_str = s[num_start + 1:i]\n            if not num_str:\n                raise ValueError(\"Invalid format: missing number before '['\")\n            k = int(num_str)\n            \n            # Find the string content after the bracket\n            bracket_start = i + 1\n            bracket_end = bracket_start\n            while bracket_end < n and s[bracket_end] != ']':\n                bracket_end += 1\n            if bracket_end >= n:\n                raise ValueError(\"Invalid format: missing closing bracket ']'\")\n            \n            string_content = s[bracket_start:bracket_end]\n            \n            # Push the multiplier and the string content onto the stack\n            stack.append(k)\n            stack.append(string_content)\n            \n            i = bracket_end + 1\n            \n        elif char == ']':\n            if not stack:\n                raise ValueError(\"Invalid format: unmatched closing bracket ']'\")\n            \n            string_content = stack.pop()\n            k = stack.pop()\n            \n            if not isinstance(k, int):\n                raise ValueError(\"Invalid format: expected number before '['\")\n            \n            # Repeat the string content k times\n            result.append(string_content * k)\n            \n        else:\n            # It's a literal character\n            result.append(char)\n            i += 1\n    \n    return ''.join(result)",
+      "candidate_code": "def decode_string(s: str) -> str:\n    result = []\n    stack = []\n    i = 0\n    n = len(s)\n    \n    while i < n:\n        char = s[i]\n        \n        if char == '[':\n            # Find the number before the bracket\n            num_start = i - 1\n            while num_start >= 0 and s[num_start].isdigit():\n                num_start -= 1\n            num_str = s[num_start + 1:i]\n            if not num_str:\n                raise ValueError(\"Invalid format: missing number before '['\")\n            k = int(num_str)\n            \n            # Find the string content after the bracket\n            bracket_start = i + 1\n            bracket_end = bracket_start\n            while bracket_end < n and s[bracket_end] != ']':\n                bracket_end += 1\n            if bracket_end >= n:\n                raise ValueError(\"Invalid format: missing closing bracket ']'\")\n            \n            string_content = s[bracket_start:bracket_end]\n            \n            # Push the multiplier and the string content onto the stack\n            stack.append(k)\n            stack.append(string_content)\n            \n            i = bracket_end + 1\n            \n        elif char == ']':\n            if not stack:\n                raise ValueError(\"Invalid format: unmatched closing bracket ']'\")\n            \n            string_content = stack.pop()\n            k = stack.pop()\n            \n            if not isinstance(k, int):\n                raise ValueError(\"Invalid format: expected number before '['\")\n            \n            # Repeat the string content k times\n            result.append(string_content * k)\n            \n        else:\n            # It's a literal character\n            result.append(char)\n            i += 1\n    \n    return ''.join(result)\n"
+    },
+    {
+      "run_id": "20261213_172550_9eef20",
+      "at": "2026-12-13T14:42:56.899009+00:00",
+      "task_id": "T45",
+      "split": "development",
+      "difficulty": "hard",
+      "provider": "ollama",
+      "model": "qwen3.5:9b",
+      "mode": "independent",
+      "attempt_no": 10,
+      "seed": 20290223,
+      "temperature": 0.2,
+      "top_p": 0.95,
+      "top_k": 20,
+      "num_predict": 2048,
+      "prompt_version": "code-only-v1",
+      "dataset_version": "audited-v2",
+      "prompt_tokens": 253,
+      "completion_tokens": 763,
+      "provider_latency_ms": 12897.49,
+      "model_total_duration_ns": 12894491750,
+      "model_load_duration_ns": 1467583,
+      "execution_latency_ms": 1523.08,
+      "public_execution_latency_ms": 583.15,
+      "hidden_execution_latency_ms": 939.09,
+      "public_peak_rss_kb": 0,
+      "hidden_peak_rss_kb": 0,
+      "candidate_valid": true,
+      "validation_error": null,
+      "public_evaluated": true,
+      "hidden_evaluated": true,
+      "public_pass": false,
+      "public_passed_count": 0,
+      "public_total_count": 4,
+      "public_failed_cases": [
+        {
+          "case_id": "public_01",
+          "status": "exception",
+          "args": [
+            "3[a2[c]]"
+          ],
+          "expected": "accaccacc",
+          "actual": null,
+          "error_type": "ValueError",
+          "error": "Invalid format: extra ']'"
+        },
+        {
+          "case_id": "public_02",
+          "status": "exception",
+          "args": [
+            "2[abc]3[cd]ef"
+          ],
+          "expected": "abcabccdcdcdef",
+          "actual": null,
+          "error_type": "ValueError",
+          "error": "Invalid format: extra ']'"
+        },
+        {
+          "case_id": "public_03",
+          "status": "exception",
+          "args": [
+            "3[a]2[bc]"
+          ],
+          "expected": "aaabcbc",
+          "actual": null,
+          "error_type": "ValueError",
+          "error": "Invalid format: extra ']'"
+        },
+        {
+          "case_id": "public_04",
+          "status": "exception",
+          "args": [
+            "2[abc]3[cd]ef"
+          ],
+          "expected": "abcabccdcdcdef",
+          "actual": null,
+          "error_type": "ValueError",
+          "error": "Invalid format: extra ']'"
+        }
+      ],
+      "hidden_pass": false,
+      "hidden_passed_count": 0,
+      "hidden_total_count": 12,
+      "hidden_failed_case_ids": [
+        "hidden_01",
+        "hidden_02",
+        "hidden_03",
+        "hidden_04",
+        "hidden_05",
+        "hidden_06",
+        "hidden_07",
+        "hidden_08",
+        "hidden_09",
+        "hidden_10",
+        "hidden_11",
+        "hidden_12"
+      ],
+      "hidden_status": "evaluated",
+      "api_cost_usd": 0,
+      "raw_response": "def decode_string(s: str) -> str:\n    result = []\n    stack = []\n    i = 0\n    n = len(s)\n    \n    while i < n:\n        char = s[i]\n        \n        if char == '[':\n            # Find the number before the bracket\n            num_start = i - 1\n            while num_start >= 0 and s[num_start].isdigit():\n                num_start -= 1\n            num_str = s[num_start + 1:i]\n            if not num_str:\n                raise ValueError(\"Invalid format: missing number before '['\")\n            k = int(num_str)\n            i += 1  # skip '['\n            \n            # Find the string inside the bracket\n            str_start = i\n            i += 1  # skip '['\n            str_end = i\n            while i < n and s[i] != ']':\n                str_end = i\n                i += 1\n            \n            if i >= n:\n                raise ValueError(\"Invalid format: missing closing ']'\")\n            \n            inner_str = s[str_start:str_end]\n            i += 1  # skip ']'\n            \n            # Decode the inner string recursively\n            decoded_inner = decode_string(inner_str)\n            result.append(decoded_inner * k)\n            \n        elif char == ']':\n            if not stack:\n                raise ValueError(\"Invalid format: extra ']'\")\n            # Pop from stack and append to result\n            # The stack stores tuples: (multiplier, decoded_string)\n            # But we need to handle nested structures properly.\n            # Let's change the approach: use a stack to store the current context.\n            # Actually, the previous approach with recursion is flawed for nested structures\n            # because we need to know the multiplier for the current level.\n            # Let's restart with a proper stack-based approach.\n            pass\n        \n        else:\n            result.append(char)\n            i += 1\n    \n    # This implementation is incomplete. Let's rewrite it properly.\n    return \"\"\n\ndef decode_string(s: str) -> str:\n    result = []\n    stack = []\n    i = 0\n    n = len(s)\n    \n    while i < n:\n        char = s[i]\n        \n        if char.isdigit():\n            # Parse the number\n            num_start = i\n            while i < n and s[i].isdigit():\n                i += 1\n            k = int(s[num_start:i])\n            if k == 0:\n                raise ValueError(\"k must be > 0\")\n            # Push the multiplier onto the stack\n            stack.append(k)\n        elif char == '[':\n            # Push a marker for the start of a new block\n            stack.append(None)  # Marker for start of block\n            i += 1\n        elif char == ']':\n            # Pop the multiplier and the decoded string\n            if not stack or stack[-1] is None:\n                raise ValueError(\"Invalid format: extra ']'\")\n            k = stack.pop()\n            # The previous element on the stack should be the decoded string\n            if not stack:\n                raise ValueError(\"Invalid format: missing opening '['\")\n            decoded_str = stack.pop()\n            result.append(decoded_str * k)\n        else:\n            # It's a literal character\n            result.append(char)\n            i += 1\n    \n    # After processing, the stack should be empty\n    if stack:\n        raise ValueError(\"Invalid format: unmatched '['\")\n    \n    return ''.join(result)",
+      "candidate_code": "def decode_string(s: str) -> str:\n    result = []\n    stack = []\n    i = 0\n    n = len(s)\n    \n    while i < n:\n        char = s[i]\n        \n        if char == '[':\n            # Find the number before the bracket\n            num_start = i - 1\n            while num_start >= 0 and s[num_start].isdigit():\n                num_start -= 1\n            num_str = s[num_start + 1:i]\n            if not num_str:\n                raise ValueError(\"Invalid format: missing number before '['\")\n            k = int(num_str)\n            i += 1  # skip '['\n            \n            # Find the string inside the bracket\n            str_start = i\n            i += 1  # skip '['\n            str_end = i\n            while i < n and s[i] != ']':\n                str_end = i\n                i += 1\n            \n            if i >= n:\n                raise ValueError(\"Invalid format: missing closing ']'\")\n            \n            inner_str = s[str_start:str_end]\n            i += 1  # skip ']'\n            \n            # Decode the inner string recursively\n            decoded_inner = decode_string(inner_str)\n            result.append(decoded_inner * k)\n            \n        elif char == ']':\n            if not stack:\n                raise ValueError(\"Invalid format: extra ']'\")\n            # Pop from stack and append to result\n            # The stack stores tuples: (multiplier, decoded_string)\n            # But we need to handle nested structures properly.\n            # Let's change the approach: use a stack to store the current context.\n            # Actually, the previous approach with recursion is flawed for nested structures\n            # because we need to know the multiplier for the current level.\n            # Let's restart with a proper stack-based approach.\n            pass\n        \n        else:\n            result.append(char)\n            i += 1\n    \n    # This implementation is incomplete. Let's rewrite it properly.\n    return \"\"\n\ndef decode_string(s: str) -> str:\n    result = []\n    stack = []\n    i = 0\n    n = len(s)\n    \n    while i < n:\n        char = s[i]\n        \n        if char.isdigit():\n            # Parse the number\n            num_start = i\n            while i < n and s[i].isdigit():\n                i += 1\n            k = int(s[num_start:i])\n            if k == 0:\n                raise ValueError(\"k must be > 0\")\n            # Push the multiplier onto the stack\n            stack.append(k)\n        elif char == '[':\n            # Push a marker for the start of a new block\n            stack.append(None)  # Marker for start of block\n            i += 1\n        elif char == ']':\n            # Pop the multiplier and the decoded string\n            if not stack or stack[-1] is None:\n                raise ValueError(\"Invalid format: extra ']'\")\n            k = stack.pop()\n            # The previous element on the stack should be the decoded string\n            if not stack:\n                raise ValueError(\"Invalid format: missing opening '['\")\n            decoded_str = stack.pop()\n            result.append(decoded_str * k)\n        else:\n            # It's a literal character\n            result.append(char)\n            i += 1\n    \n    # After processing, the stack should be empty\n    if stack:\n        raise ValueError(\"Invalid format: unmatched '['\")\n    \n    return ''.join(result)\n"
+    }
+  ],
+  "feedback_history": [],
+  "messages": [],
+  "created_at": "2026-12-13T14:40:41.518858+00:00"
+}

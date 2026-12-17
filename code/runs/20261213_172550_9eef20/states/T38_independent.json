@@ -1,0 +1,751 @@
+{
+  "task_id": "T38",
+  "mode": "independent",
+  "config_hash": "27ebb44887605b96979d72141e924263bb246a5f96cf2e236b37d4c20856249b",
+  "dataset_hash": "69fd48b5a1fefa9813bfecff006c7aa6ff72c190db4e0483f9af73a296fac76b",
+  "attempts": [
+    {
+      "run_id": "20261213_172550_9eef20",
+      "at": "2026-12-13T14:40:13.919030+00:00",
+      "task_id": "T38",
+      "split": "development",
+      "difficulty": "hard",
+      "provider": "ollama",
+      "model": "qwen3.5:9b",
+      "mode": "independent",
+      "attempt_no": 1,
+      "seed": 20289214,
+      "temperature": 0.2,
+      "top_p": 0.95,
+      "top_k": 20,
+      "num_predict": 2048,
+      "prompt_version": "code-only-v1",
+      "dataset_version": "audited-v2",
+      "prompt_tokens": 251,
+      "completion_tokens": 133,
+      "provider_latency_ms": 2489.17,
+      "model_total_duration_ns": 2486763167,
+      "model_load_duration_ns": 1153250,
+      "execution_latency_ms": 1285.78,
+      "public_execution_latency_ms": 441.02,
+      "hidden_execution_latency_ms": 843.27,
+      "public_peak_rss_kb": 18712,
+      "hidden_peak_rss_kb": 18708,
+      "candidate_valid": true,
+      "validation_error": null,
+      "public_evaluated": true,
+      "hidden_evaluated": true,
+      "public_pass": false,
+      "public_passed_count": 3,
+      "public_total_count": 4,
+      "public_failed_cases": [
+        {
+          "case_id": "public_04",
+          "status": "wrong_answer",
+          "args": [
+            [
+              [
+                1,
+                10
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                4,
+                5
+              ]
+            ]
+          ],
+          "expected": 2,
+          "actual": 1,
+          "error_type": null,
+          "error": null
+        }
+      ],
+      "hidden_pass": false,
+      "hidden_passed_count": 8,
+      "hidden_total_count": 12,
+      "hidden_failed_case_ids": [
+        "hidden_01",
+        "hidden_06",
+        "hidden_08",
+        "hidden_11"
+      ],
+      "hidden_status": "evaluated",
+      "api_cost_usd": 0,
+      "raw_response": "def max_non_overlapping(intervals):\n    if not intervals:\n        return 0\n    \n    # Sort intervals by start time\n    intervals.sort(key=lambda x: x[0])\n    \n    count = 1\n    current_end = intervals[0][1]\n    \n    for i in range(1, len(intervals)):\n        start, end = intervals[i]\n        # Since intervals are [start, end) and we can start exactly where previous ended,\n        # we need start >= current_end\n        if start >= current_end:\n            count += 1\n            current_end = end\n    \n    return count",
+      "candidate_code": "def max_non_overlapping(intervals):\n    if not intervals:\n        return 0\n    \n    # Sort intervals by start time\n    intervals.sort(key=lambda x: x[0])\n    \n    count = 1\n    current_end = intervals[0][1]\n    \n    for i in range(1, len(intervals)):\n        start, end = intervals[i]\n        # Since intervals are [start, end) and we can start exactly where previous ended,\n        # we need start >= current_end\n        if start >= current_end:\n            count += 1\n            current_end = end\n    \n    return count\n"
+    },
+    {
+      "run_id": "20261213_172550_9eef20",
+      "at": "2026-12-13T14:40:17.116933+00:00",
+      "task_id": "T38",
+      "split": "development",
+      "difficulty": "hard",
+      "provider": "ollama",
+      "model": "qwen3.5:9b",
+      "mode": "independent",
+      "attempt_no": 2,
+      "seed": 20289215,
+      "temperature": 0.2,
+      "top_p": 0.95,
+      "top_k": 20,
+      "num_predict": 2048,
+      "prompt_version": "code-only-v1",
+      "dataset_version": "audited-v2",
+      "prompt_tokens": 251,
+      "completion_tokens": 134,
+      "provider_latency_ms": 1896.68,
+      "model_total_duration_ns": 1893679958,
+      "model_load_duration_ns": 851875,
+      "execution_latency_ms": 1297.92,
+      "public_execution_latency_ms": 429.78,
+      "hidden_execution_latency_ms": 866.6,
+      "public_peak_rss_kb": 18708,
+      "hidden_peak_rss_kb": 18712,
+      "candidate_valid": true,
+      "validation_error": null,
+      "public_evaluated": true,
+      "hidden_evaluated": true,
+      "public_pass": false,
+      "public_passed_count": 3,
+      "public_total_count": 4,
+      "public_failed_cases": [
+        {
+          "case_id": "public_04",
+          "status": "wrong_answer",
+          "args": [
+            [
+              [
+                1,
+                10
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                4,
+                5
+              ]
+            ]
+          ],
+          "expected": 2,
+          "actual": 1,
+          "error_type": null,
+          "error": null
+        }
+      ],
+      "hidden_pass": false,
+      "hidden_passed_count": 8,
+      "hidden_total_count": 12,
+      "hidden_failed_case_ids": [
+        "hidden_01",
+        "hidden_06",
+        "hidden_08",
+        "hidden_11"
+      ],
+      "hidden_status": "evaluated",
+      "api_cost_usd": 0,
+      "raw_response": "def max_non_overlapping(intervals):\n    if not intervals:\n        return 0\n    \n    # Sort intervals by start time\n    intervals.sort(key=lambda x: x[0])\n    \n    count = 1\n    current_end = intervals[0][1]\n    \n    for i in range(1, len(intervals)):\n        start, end = intervals[i]\n        # Since intervals are [start, end) and start < end,\n        # if start >= current_end, they don't overlap.\n        if start >= current_end:\n            count += 1\n            current_end = end\n    \n    return count",
+      "candidate_code": "def max_non_overlapping(intervals):\n    if not intervals:\n        return 0\n    \n    # Sort intervals by start time\n    intervals.sort(key=lambda x: x[0])\n    \n    count = 1\n    current_end = intervals[0][1]\n    \n    for i in range(1, len(intervals)):\n        start, end = intervals[i]\n        # Since intervals are [start, end) and start < end,\n        # if start >= current_end, they don't overlap.\n        if start >= current_end:\n            count += 1\n            current_end = end\n    \n    return count\n"
+    },
+    {
+      "run_id": "20261213_172550_9eef20",
+      "at": "2026-12-13T14:40:20.216987+00:00",
+      "task_id": "T38",
+      "split": "development",
+      "difficulty": "hard",
+      "provider": "ollama",
+      "model": "qwen3.5:9b",
+      "mode": "independent",
+      "attempt_no": 3,
+      "seed": 20289216,
+      "temperature": 0.2,
+      "top_p": 0.95,
+      "top_k": 20,
+      "num_predict": 2048,
+      "prompt_version": "code-only-v1",
+      "dataset_version": "audited-v2",
+      "prompt_tokens": 251,
+      "completion_tokens": 123,
+      "provider_latency_ms": 1804.97,
+      "model_total_duration_ns": 1802574917,
+      "model_load_duration_ns": 795500,
+      "execution_latency_ms": 1292.12,
+      "public_execution_latency_ms": 445.34,
+      "hidden_execution_latency_ms": 845.9,
+      "public_peak_rss_kb": 18704,
+      "hidden_peak_rss_kb": 18704,
+      "candidate_valid": true,
+      "validation_error": null,
+      "public_evaluated": true,
+      "hidden_evaluated": true,
+      "public_pass": false,
+      "public_passed_count": 3,
+      "public_total_count": 4,
+      "public_failed_cases": [
+        {
+          "case_id": "public_04",
+          "status": "wrong_answer",
+          "args": [
+            [
+              [
+                1,
+                10
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                4,
+                5
+              ]
+            ]
+          ],
+          "expected": 2,
+          "actual": 1,
+          "error_type": null,
+          "error": null
+        }
+      ],
+      "hidden_pass": false,
+      "hidden_passed_count": 8,
+      "hidden_total_count": 12,
+      "hidden_failed_case_ids": [
+        "hidden_01",
+        "hidden_06",
+        "hidden_08",
+        "hidden_11"
+      ],
+      "hidden_status": "evaluated",
+      "api_cost_usd": 0,
+      "raw_response": "def max_non_overlapping(intervals):\n    if not intervals:\n        return 0\n    \n    # Sort intervals by start time\n    intervals.sort(key=lambda x: x[0])\n    \n    count = 1\n    current_end = intervals[0][1]\n    \n    for i in range(1, len(intervals)):\n        start, end = intervals[i]\n        # Since intervals are [start, end), they are compatible if start >= current_end\n        if start >= current_end:\n            count += 1\n            current_end = end\n    \n    return count",
+      "candidate_code": "def max_non_overlapping(intervals):\n    if not intervals:\n        return 0\n    \n    # Sort intervals by start time\n    intervals.sort(key=lambda x: x[0])\n    \n    count = 1\n    current_end = intervals[0][1]\n    \n    for i in range(1, len(intervals)):\n        start, end = intervals[i]\n        # Since intervals are [start, end), they are compatible if start >= current_end\n        if start >= current_end:\n            count += 1\n            current_end = end\n    \n    return count\n"
+    },
+    {
+      "run_id": "20261213_172550_9eef20",
+      "at": "2026-12-13T14:40:23.341606+00:00",
+      "task_id": "T38",
+      "split": "development",
+      "difficulty": "hard",
+      "provider": "ollama",
+      "model": "qwen3.5:9b",
+      "mode": "independent",
+      "attempt_no": 4,
+      "seed": 20289217,
+      "temperature": 0.2,
+      "top_p": 0.95,
+      "top_k": 20,
+      "num_predict": 2048,
+      "prompt_version": "code-only-v1",
+      "dataset_version": "audited-v2",
+      "prompt_tokens": 251,
+      "completion_tokens": 123,
+      "provider_latency_ms": 1786.47,
+      "model_total_duration_ns": 1784079959,
+      "model_load_duration_ns": 1452250,
+      "execution_latency_ms": 1335.8,
+      "public_execution_latency_ms": 448.1,
+      "hidden_execution_latency_ms": 886.33,
+      "public_peak_rss_kb": 18704,
+      "hidden_peak_rss_kb": 18708,
+      "candidate_valid": true,
+      "validation_error": null,
+      "public_evaluated": true,
+      "hidden_evaluated": true,
+      "public_pass": false,
+      "public_passed_count": 3,
+      "public_total_count": 4,
+      "public_failed_cases": [
+        {
+          "case_id": "public_04",
+          "status": "wrong_answer",
+          "args": [
+            [
+              [
+                1,
+                10
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                4,
+                5
+              ]
+            ]
+          ],
+          "expected": 2,
+          "actual": 1,
+          "error_type": null,
+          "error": null
+        }
+      ],
+      "hidden_pass": false,
+      "hidden_passed_count": 8,
+      "hidden_total_count": 12,
+      "hidden_failed_case_ids": [
+        "hidden_01",
+        "hidden_06",
+        "hidden_08",
+        "hidden_11"
+      ],
+      "hidden_status": "evaluated",
+      "api_cost_usd": 0,
+      "raw_response": "def max_non_overlapping(intervals):\n    if not intervals:\n        return 0\n    \n    # Sort intervals by start time\n    intervals.sort(key=lambda x: x[0])\n    \n    count = 1\n    current_end = intervals[0][1]\n    \n    for i in range(1, len(intervals)):\n        start, end = intervals[i]\n        # Since intervals are [start, end), they are compatible if start >= current_end\n        if start >= current_end:\n            count += 1\n            current_end = end\n    \n    return count",
+      "candidate_code": "def max_non_overlapping(intervals):\n    if not intervals:\n        return 0\n    \n    # Sort intervals by start time\n    intervals.sort(key=lambda x: x[0])\n    \n    count = 1\n    current_end = intervals[0][1]\n    \n    for i in range(1, len(intervals)):\n        start, end = intervals[i]\n        # Since intervals are [start, end), they are compatible if start >= current_end\n        if start >= current_end:\n            count += 1\n            current_end = end\n    \n    return count\n"
+    },
+    {
+      "run_id": "20261213_172550_9eef20",
+      "at": "2026-12-13T14:40:26.049153+00:00",
+      "task_id": "T38",
+      "split": "development",
+      "difficulty": "hard",
+      "provider": "ollama",
+      "model": "qwen3.5:9b",
+      "mode": "independent",
+      "attempt_no": 5,
+      "seed": 20289218,
+      "temperature": 0.2,
+      "top_p": 0.95,
+      "top_k": 20,
+      "num_predict": 2048,
+      "prompt_version": "code-only-v1",
+      "dataset_version": "audited-v2",
+      "prompt_tokens": 251,
+      "completion_tokens": 109,
+      "provider_latency_ms": 1414.31,
+      "model_total_duration_ns": 1411866959,
+      "model_load_duration_ns": 677292,
+      "execution_latency_ms": 1289.8,
+      "public_execution_latency_ms": 439.35,
+      "hidden_execution_latency_ms": 849.3,
+      "public_peak_rss_kb": 18696,
+      "hidden_peak_rss_kb": 18708,
+      "candidate_valid": true,
+      "validation_error": null,
+      "public_evaluated": true,
+      "hidden_evaluated": true,
+      "public_pass": false,
+      "public_passed_count": 3,
+      "public_total_count": 4,
+      "public_failed_cases": [
+        {
+          "case_id": "public_04",
+          "status": "wrong_answer",
+          "args": [
+            [
+              [
+                1,
+                10
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                4,
+                5
+              ]
+            ]
+          ],
+          "expected": 2,
+          "actual": 1,
+          "error_type": null,
+          "error": null
+        }
+      ],
+      "hidden_pass": false,
+      "hidden_passed_count": 8,
+      "hidden_total_count": 12,
+      "hidden_failed_case_ids": [
+        "hidden_01",
+        "hidden_06",
+        "hidden_08",
+        "hidden_11"
+      ],
+      "hidden_status": "evaluated",
+      "api_cost_usd": 0,
+      "raw_response": "def max_non_overlapping(intervals: list[tuple[int, int]]) -> int:\n    if not intervals:\n        return 0\n    \n    # Sort intervals by start time, then by end time\n    intervals.sort(key=lambda x: (x[0], x[1]))\n    \n    count = 0\n    last_end = float('-inf')\n    \n    for start, end in intervals:\n        if start >= last_end:\n            count += 1\n            last_end = end\n            \n    return count",
+      "candidate_code": "def max_non_overlapping(intervals: list[tuple[int, int]]) -> int:\n    if not intervals:\n        return 0\n    \n    # Sort intervals by start time, then by end time\n    intervals.sort(key=lambda x: (x[0], x[1]))\n    \n    count = 0\n    last_end = float('-inf')\n    \n    for start, end in intervals:\n        if start >= last_end:\n            count += 1\n            last_end = end\n            \n    return count\n"
+    },
+    {
+      "run_id": "20261213_172550_9eef20",
+      "at": "2026-12-13T14:40:28.755581+00:00",
+      "task_id": "T38",
+      "split": "development",
+      "difficulty": "hard",
+      "provider": "ollama",
+      "model": "qwen3.5:9b",
+      "mode": "independent",
+      "attempt_no": 6,
+      "seed": 20289219,
+      "temperature": 0.2,
+      "top_p": 0.95,
+      "top_k": 20,
+      "num_predict": 2048,
+      "prompt_version": "code-only-v1",
+      "dataset_version": "audited-v2",
+      "prompt_tokens": 251,
+      "completion_tokens": 109,
+      "provider_latency_ms": 1422.7,
+      "model_total_duration_ns": 1420187042,
+      "model_load_duration_ns": 789167,
+      "execution_latency_ms": 1280.03,
+      "public_execution_latency_ms": 428.35,
+      "hidden_execution_latency_ms": 850.2,
+      "public_peak_rss_kb": 18708,
+      "hidden_peak_rss_kb": 18696,
+      "candidate_valid": true,
+      "validation_error": null,
+      "public_evaluated": true,
+      "hidden_evaluated": true,
+      "public_pass": false,
+      "public_passed_count": 3,
+      "public_total_count": 4,
+      "public_failed_cases": [
+        {
+          "case_id": "public_04",
+          "status": "wrong_answer",
+          "args": [
+            [
+              [
+                1,
+                10
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                4,
+                5
+              ]
+            ]
+          ],
+          "expected": 2,
+          "actual": 1,
+          "error_type": null,
+          "error": null
+        }
+      ],
+      "hidden_pass": false,
+      "hidden_passed_count": 8,
+      "hidden_total_count": 12,
+      "hidden_failed_case_ids": [
+        "hidden_01",
+        "hidden_06",
+        "hidden_08",
+        "hidden_11"
+      ],
+      "hidden_status": "evaluated",
+      "api_cost_usd": 0,
+      "raw_response": "def max_non_overlapping(intervals: list[tuple[int, int]]) -> int:\n    if not intervals:\n        return 0\n    \n    # Sort intervals by start time, then by end time\n    intervals.sort(key=lambda x: (x[0], x[1]))\n    \n    count = 0\n    last_end = float('-inf')\n    \n    for start, end in intervals:\n        if start >= last_end:\n            count += 1\n            last_end = end\n    \n    return count",
+      "candidate_code": "def max_non_overlapping(intervals: list[tuple[int, int]]) -> int:\n    if not intervals:\n        return 0\n    \n    # Sort intervals by start time, then by end time\n    intervals.sort(key=lambda x: (x[0], x[1]))\n    \n    count = 0\n    last_end = float('-inf')\n    \n    for start, end in intervals:\n        if start >= last_end:\n            count += 1\n            last_end = end\n    \n    return count\n"
+    },
+    {
+      "run_id": "20261213_172550_9eef20",
+      "at": "2026-12-13T14:40:31.914219+00:00",
+      "task_id": "T38",
+      "split": "development",
+      "difficulty": "hard",
+      "provider": "ollama",
+      "model": "qwen3.5:9b",
+      "mode": "independent",
+      "attempt_no": 7,
+      "seed": 20289220,
+      "temperature": 0.2,
+      "top_p": 0.95,
+      "top_k": 20,
+      "num_predict": 2048,
+      "prompt_version": "code-only-v1",
+      "dataset_version": "audited-v2",
+      "prompt_tokens": 251,
+      "completion_tokens": 123,
+      "provider_latency_ms": 1845.91,
+      "model_total_duration_ns": 1843342708,
+      "model_load_duration_ns": 956375,
+      "execution_latency_ms": 1308.64,
+      "public_execution_latency_ms": 453.86,
+      "hidden_execution_latency_ms": 853.74,
+      "public_peak_rss_kb": 18692,
+      "hidden_peak_rss_kb": 18708,
+      "candidate_valid": true,
+      "validation_error": null,
+      "public_evaluated": true,
+      "hidden_evaluated": true,
+      "public_pass": false,
+      "public_passed_count": 3,
+      "public_total_count": 4,
+      "public_failed_cases": [
+        {
+          "case_id": "public_04",
+          "status": "wrong_answer",
+          "args": [
+            [
+              [
+                1,
+                10
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                4,
+                5
+              ]
+            ]
+          ],
+          "expected": 2,
+          "actual": 1,
+          "error_type": null,
+          "error": null
+        }
+      ],
+      "hidden_pass": false,
+      "hidden_passed_count": 8,
+      "hidden_total_count": 12,
+      "hidden_failed_case_ids": [
+        "hidden_01",
+        "hidden_06",
+        "hidden_08",
+        "hidden_11"
+      ],
+      "hidden_status": "evaluated",
+      "api_cost_usd": 0,
+      "raw_response": "def max_non_overlapping(intervals):\n    if not intervals:\n        return 0\n    \n    # Sort intervals by start time\n    intervals.sort(key=lambda x: x[0])\n    \n    count = 1\n    current_end = intervals[0][1]\n    \n    for i in range(1, len(intervals)):\n        start, end = intervals[i]\n        # Since intervals are [start, end), they are compatible if start >= current_end\n        if start >= current_end:\n            count += 1\n            current_end = end\n    \n    return count",
+      "candidate_code": "def max_non_overlapping(intervals):\n    if not intervals:\n        return 0\n    \n    # Sort intervals by start time\n    intervals.sort(key=lambda x: x[0])\n    \n    count = 1\n    current_end = intervals[0][1]\n    \n    for i in range(1, len(intervals)):\n        start, end = intervals[i]\n        # Since intervals are [start, end), they are compatible if start >= current_end\n        if start >= current_end:\n            count += 1\n            current_end = end\n    \n    return count\n"
+    },
+    {
+      "run_id": "20261213_172550_9eef20",
+      "at": "2026-12-13T14:40:35.092779+00:00",
+      "task_id": "T38",
+      "split": "development",
+      "difficulty": "hard",
+      "provider": "ollama",
+      "model": "qwen3.5:9b",
+      "mode": "independent",
+      "attempt_no": 8,
+      "seed": 20289221,
+      "temperature": 0.2,
+      "top_p": 0.95,
+      "top_k": 20,
+      "num_predict": 2048,
+      "prompt_version": "code-only-v1",
+      "dataset_version": "audited-v2",
+      "prompt_tokens": 251,
+      "completion_tokens": 119,
+      "provider_latency_ms": 1874.34,
+      "model_total_duration_ns": 1871282958,
+      "model_load_duration_ns": 1197042,
+      "execution_latency_ms": 1300.81,
+      "public_execution_latency_ms": 449.13,
+      "hidden_execution_latency_ms": 850.37,
+      "public_peak_rss_kb": 18708,
+      "hidden_peak_rss_kb": 18708,
+      "candidate_valid": true,
+      "validation_error": null,
+      "public_evaluated": true,
+      "hidden_evaluated": true,
+      "public_pass": false,
+      "public_passed_count": 3,
+      "public_total_count": 4,
+      "public_failed_cases": [
+        {
+          "case_id": "public_04",
+          "status": "wrong_answer",
+          "args": [
+            [
+              [
+                1,
+                10
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                4,
+                5
+              ]
+            ]
+          ],
+          "expected": 2,
+          "actual": 1,
+          "error_type": null,
+          "error": null
+        }
+      ],
+      "hidden_pass": false,
+      "hidden_passed_count": 8,
+      "hidden_total_count": 12,
+      "hidden_failed_case_ids": [
+        "hidden_01",
+        "hidden_06",
+        "hidden_08",
+        "hidden_11"
+      ],
+      "hidden_status": "evaluated",
+      "api_cost_usd": 0,
+      "raw_response": "def max_non_overlapping(intervals):\n    if not intervals:\n        return 0\n    \n    # Sort intervals by start time\n    intervals.sort(key=lambda x: x[0])\n    \n    count = 1\n    end = intervals[0][1]\n    \n    for i in range(1, len(intervals)):\n        start, interval_end = intervals[i]\n        # If the current interval starts after or exactly when the previous one ends\n        if start >= end:\n            count += 1\n            end = interval_end\n    \n    return count",
+      "candidate_code": "def max_non_overlapping(intervals):\n    if not intervals:\n        return 0\n    \n    # Sort intervals by start time\n    intervals.sort(key=lambda x: x[0])\n    \n    count = 1\n    end = intervals[0][1]\n    \n    for i in range(1, len(intervals)):\n        start, interval_end = intervals[i]\n        # If the current interval starts after or exactly when the previous one ends\n        if start >= end:\n            count += 1\n            end = interval_end\n    \n    return count\n"
+    },
+    {
+      "run_id": "20261213_172550_9eef20",
+      "at": "2026-12-13T14:40:38.306845+00:00",
+      "task_id": "T38",
+      "split": "development",
+      "difficulty": "hard",
+      "provider": "ollama",
+      "model": "qwen3.5:9b",
+      "mode": "independent",
+      "attempt_no": 9,
+      "seed": 20289222,
+      "temperature": 0.2,
+      "top_p": 0.95,
+      "top_k": 20,
+      "num_predict": 2048,
+      "prompt_version": "code-only-v1",
+      "dataset_version": "audited-v2",
+      "prompt_tokens": 251,
+      "completion_tokens": 125,
+      "provider_latency_ms": 1909.43,
+      "model_total_duration_ns": 1906625250,
+      "model_load_duration_ns": 812083,
+      "execution_latency_ms": 1300.55,
+      "public_execution_latency_ms": 449.11,
+      "hidden_execution_latency_ms": 850.18,
+      "public_peak_rss_kb": 18708,
+      "hidden_peak_rss_kb": 18776,
+      "candidate_valid": true,
+      "validation_error": null,
+      "public_evaluated": true,
+      "hidden_evaluated": true,
+      "public_pass": false,
+      "public_passed_count": 3,
+      "public_total_count": 4,
+      "public_failed_cases": [
+        {
+          "case_id": "public_04",
+          "status": "wrong_answer",
+          "args": [
+            [
+              [
+                1,
+                10
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                4,
+                5
+              ]
+            ]
+          ],
+          "expected": 2,
+          "actual": 1,
+          "error_type": null,
+          "error": null
+        }
+      ],
+      "hidden_pass": false,
+      "hidden_passed_count": 8,
+      "hidden_total_count": 12,
+      "hidden_failed_case_ids": [
+        "hidden_01",
+        "hidden_06",
+        "hidden_08",
+        "hidden_11"
+      ],
+      "hidden_status": "evaluated",
+      "api_cost_usd": 0,
+      "raw_response": "def max_non_overlapping(intervals):\n    if not intervals:\n        return 0\n    \n    # Sort intervals by start time\n    intervals.sort(key=lambda x: x[0])\n    \n    count = 1\n    current_end = intervals[0][1]\n    \n    for start, end in intervals[1:]:\n        # If the start of the current interval is greater than or equal to \n        # the end of the last selected interval, they don't overlap\n        if start >= current_end:\n            count += 1\n            current_end = end\n    \n    return count",
+      "candidate_code": "def max_non_overlapping(intervals):\n    if not intervals:\n        return 0\n    \n    # Sort intervals by start time\n    intervals.sort(key=lambda x: x[0])\n    \n    count = 1\n    current_end = intervals[0][1]\n    \n    for start, end in intervals[1:]:\n        # If the start of the current interval is greater than or equal to \n        # the end of the last selected interval, they don't overlap\n        if start >= current_end:\n            count += 1\n            current_end = end\n    \n    return count\n"
+    },
+    {
+      "run_id": "20261213_172550_9eef20",
+      "at": "2026-12-13T14:40:41.516269+00:00",
+      "task_id": "T38",
+      "split": "development",
+      "difficulty": "hard",
+      "provider": "ollama",
+      "model": "qwen3.5:9b",
+      "mode": "independent",
+      "attempt_no": 10,
+      "seed": 20289223,
+      "temperature": 0.2,
+      "top_p": 0.95,
+      "top_k": 20,
+      "num_predict": 2048,
+      "prompt_version": "code-only-v1",
+      "dataset_version": "audited-v2",
+      "prompt_tokens": 251,
+      "completion_tokens": 123,
+      "provider_latency_ms": 1899.8,
+      "model_total_duration_ns": 1897379292,
+      "model_load_duration_ns": 594958,
+      "execution_latency_ms": 1306.27,
+      "public_execution_latency_ms": 452.09,
+      "hidden_execution_latency_ms": 853.1,
+      "public_peak_rss_kb": 18704,
+      "hidden_peak_rss_kb": 18700,
+      "candidate_valid": true,
+      "validation_error": null,
+      "public_evaluated": true,
+      "hidden_evaluated": true,
+      "public_pass": false,
+      "public_passed_count": 3,
+      "public_total_count": 4,
+      "public_failed_cases": [
+        {
+          "case_id": "public_04",
+          "status": "wrong_answer",
+          "args": [
+            [
+              [
+                1,
+                10
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                4,
+                5
+              ]
+            ]
+          ],
+          "expected": 2,
+          "actual": 1,
+          "error_type": null,
+          "error": null
+        }
+      ],
+      "hidden_pass": false,
+      "hidden_passed_count": 8,
+      "hidden_total_count": 12,
+      "hidden_failed_case_ids": [
+        "hidden_01",
+        "hidden_06",
+        "hidden_08",
+        "hidden_11"
+      ],
+      "hidden_status": "evaluated",
+      "api_cost_usd": 0,
+      "raw_response": "def max_non_overlapping(intervals):\n    if not intervals:\n        return 0\n    \n    # Sort intervals by start time\n    intervals.sort(key=lambda x: x[0])\n    \n    count = 1\n    current_end = intervals[0][1]\n    \n    for i in range(1, len(intervals)):\n        start, end = intervals[i]\n        # Since intervals are [start, end), they are compatible if start >= current_end\n        if start >= current_end:\n            count += 1\n            current_end = end\n    \n    return count",
+      "candidate_code": "def max_non_overlapping(intervals):\n    if not intervals:\n        return 0\n    \n    # Sort intervals by start time\n    intervals.sort(key=lambda x: x[0])\n    \n    count = 1\n    current_end = intervals[0][1]\n    \n    for i in range(1, len(intervals)):\n        start, end = intervals[i]\n        # Since intervals are [start, end), they are compatible if start >= current_end\n        if start >= current_end:\n            count += 1\n            current_end = end\n    \n    return count\n"
+    }
+  ],
+  "feedback_history": [],
+  "messages": [],
+  "created_at": "2026-12-13T14:40:10.142821+00:00"
+}

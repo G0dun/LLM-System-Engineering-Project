@@ -1,0 +1,620 @@
+{
+  "task_id": "T12",
+  "mode": "feedback",
+  "config_hash": "27ebb44887605b96979d72141e924263bb246a5f96cf2e236b37d4c20856249b",
+  "dataset_hash": "69fd48b5a1fefa9813bfecff006c7aa6ff72c190db4e0483f9af73a296fac76b",
+  "attempts": [
+    {
+      "run_id": "20261213_172550_9eef20",
+      "at": "2026-12-13T14:43:27.475858+00:00",
+      "task_id": "T12",
+      "split": "development",
+      "difficulty": "medium",
+      "provider": "ollama",
+      "model": "qwen3.5:9b",
+      "mode": "feedback",
+      "attempt_no": 1,
+      "seed": 20272214,
+      "temperature": 0.2,
+      "top_p": 0.95,
+      "top_k": 20,
+      "num_predict": 2048,
+      "prompt_version": "code-only-v1",
+      "dataset_version": "audited-v2",
+      "prompt_tokens": 266,
+      "completion_tokens": 100,
+      "provider_latency_ms": 1730.1,
+      "model_total_duration_ns": 1727133833,
+      "model_load_duration_ns": 898583,
+      "execution_latency_ms": 1082.11,
+      "public_execution_latency_ms": 447.81,
+      "hidden_execution_latency_ms": 633.09,
+      "public_peak_rss_kb": 18672,
+      "hidden_peak_rss_kb": 18680,
+      "candidate_valid": true,
+      "validation_error": null,
+      "public_evaluated": true,
+      "hidden_evaluated": true,
+      "public_pass": false,
+      "public_passed_count": 1,
+      "public_total_count": 4,
+      "public_failed_cases": [
+        {
+          "case_id": "public_01",
+          "status": "wrong_answer",
+          "args": [
+            [
+              2,
+              7,
+              11,
+              15
+            ],
+            9
+          ],
+          "expected": [
+            0,
+            1
+          ],
+          "actual": [
+            -1,
+            -1
+          ],
+          "error_type": null,
+          "error": null
+        },
+        {
+          "case_id": "public_03",
+          "status": "wrong_answer",
+          "args": [
+            [
+              0,
+              4,
+              3,
+              0
+            ],
+            0
+          ],
+          "expected": [
+            0,
+            3
+          ],
+          "actual": [
+            -1,
+            -1
+          ],
+          "error_type": null,
+          "error": null
+        },
+        {
+          "case_id": "public_04",
+          "status": "wrong_answer",
+          "args": [
+            [
+              1,
+              2,
+              3
+            ],
+            5
+          ],
+          "expected": [
+            1,
+            2
+          ],
+          "actual": [
+            -1,
+            -1
+          ],
+          "error_type": null,
+          "error": null
+        }
+      ],
+      "hidden_pass": false,
+      "hidden_passed_count": 0,
+      "hidden_total_count": 8,
+      "hidden_failed_case_ids": [
+        "hidden_01",
+        "hidden_02",
+        "hidden_03",
+        "hidden_04",
+        "hidden_05",
+        "hidden_06",
+        "hidden_07",
+        "hidden_08"
+      ],
+      "hidden_status": "evaluated",
+      "api_cost_usd": 0,
+      "raw_response": "def two_sum(nums: list[int], target: int) -> list[int]:\n    seen = {}  # value -> index\n    n = len(nums)\n    \n    for i in range(n):\n        complement = target - nums[i]\n        if complement in seen:\n            j = seen[complement]\n            if i < j:\n                return [j, i]\n        seen[nums[i]] = i\n    \n    return [-1, -1]",
+      "candidate_code": "def two_sum(nums: list[int], target: int) -> list[int]:\n    seen = {}  # value -> index\n    n = len(nums)\n    \n    for i in range(n):\n        complement = target - nums[i]\n        if complement in seen:\n            j = seen[complement]\n            if i < j:\n                return [j, i]\n        seen[nums[i]] = i\n    \n    return [-1, -1]\n"
+    },
+    {
+      "run_id": "20261213_172550_9eef20",
+      "at": "2026-12-13T14:43:30.865744+00:00",
+      "task_id": "T12",
+      "split": "development",
+      "difficulty": "medium",
+      "provider": "ollama",
+      "model": "qwen3.5:9b",
+      "mode": "feedback",
+      "attempt_no": 2,
+      "seed": 20272215,
+      "temperature": 0.2,
+      "top_p": 0.95,
+      "top_k": 20,
+      "num_predict": 2048,
+      "prompt_version": "code-only-v1",
+      "dataset_version": "audited-v2",
+      "prompt_tokens": 555,
+      "completion_tokens": 100,
+      "provider_latency_ms": 2278.21,
+      "model_total_duration_ns": 2274945250,
+      "model_load_duration_ns": 977709,
+      "execution_latency_ms": 1107.52,
+      "public_execution_latency_ms": 457.72,
+      "hidden_execution_latency_ms": 648.48,
+      "public_peak_rss_kb": 18680,
+      "hidden_peak_rss_kb": 18672,
+      "candidate_valid": true,
+      "validation_error": null,
+      "public_evaluated": true,
+      "hidden_evaluated": true,
+      "public_pass": false,
+      "public_passed_count": 1,
+      "public_total_count": 4,
+      "public_failed_cases": [
+        {
+          "case_id": "public_01",
+          "status": "wrong_answer",
+          "args": [
+            [
+              2,
+              7,
+              11,
+              15
+            ],
+            9
+          ],
+          "expected": [
+            0,
+            1
+          ],
+          "actual": [
+            -1,
+            -1
+          ],
+          "error_type": null,
+          "error": null
+        },
+        {
+          "case_id": "public_03",
+          "status": "wrong_answer",
+          "args": [
+            [
+              0,
+              4,
+              3,
+              0
+            ],
+            0
+          ],
+          "expected": [
+            0,
+            3
+          ],
+          "actual": [
+            -1,
+            -1
+          ],
+          "error_type": null,
+          "error": null
+        },
+        {
+          "case_id": "public_04",
+          "status": "wrong_answer",
+          "args": [
+            [
+              1,
+              2,
+              3
+            ],
+            5
+          ],
+          "expected": [
+            1,
+            2
+          ],
+          "actual": [
+            -1,
+            -1
+          ],
+          "error_type": null,
+          "error": null
+        }
+      ],
+      "hidden_pass": false,
+      "hidden_passed_count": 0,
+      "hidden_total_count": 8,
+      "hidden_failed_case_ids": [
+        "hidden_01",
+        "hidden_02",
+        "hidden_03",
+        "hidden_04",
+        "hidden_05",
+        "hidden_06",
+        "hidden_07",
+        "hidden_08"
+      ],
+      "hidden_status": "evaluated",
+      "api_cost_usd": 0,
+      "raw_response": "def two_sum(nums: list[int], target: int) -> list[int]:\n    seen = {}  # value -> index\n    n = len(nums)\n    \n    for i in range(n):\n        complement = target - nums[i]\n        if complement in seen:\n            j = seen[complement]\n            if i < j:\n                return [j, i]\n        seen[nums[i]] = i\n    \n    return [-1, -1]",
+      "candidate_code": "def two_sum(nums: list[int], target: int) -> list[int]:\n    seen = {}  # value -> index\n    n = len(nums)\n    \n    for i in range(n):\n        complement = target - nums[i]\n        if complement in seen:\n            j = seen[complement]\n            if i < j:\n                return [j, i]\n        seen[nums[i]] = i\n    \n    return [-1, -1]\n"
+    },
+    {
+      "run_id": "20261213_172550_9eef20",
+      "at": "2026-12-13T14:44:07.073184+00:00",
+      "task_id": "T12",
+      "split": "development",
+      "difficulty": "medium",
+      "provider": "ollama",
+      "model": "qwen3.5:9b",
+      "mode": "feedback",
+      "attempt_no": 3,
+      "seed": 20272216,
+      "temperature": 0.2,
+      "top_p": 0.95,
+      "top_k": 20,
+      "num_predict": 2048,
+      "prompt_version": "code-only-v1",
+      "dataset_version": "audited-v2",
+      "prompt_tokens": 844,
+      "completion_tokens": 2048,
+      "provider_latency_ms": 34906.4,
+      "model_total_duration_ns": 34903017291,
+      "model_load_duration_ns": 966458,
+      "execution_latency_ms": 1296.48,
+      "public_execution_latency_ms": 661.84,
+      "hidden_execution_latency_ms": 633.75,
+      "public_peak_rss_kb": 18684,
+      "hidden_peak_rss_kb": 18680,
+      "candidate_valid": true,
+      "validation_error": null,
+      "public_evaluated": true,
+      "hidden_evaluated": true,
+      "public_pass": false,
+      "public_passed_count": 0,
+      "public_total_count": 4,
+      "public_failed_cases": [
+        {
+          "case_id": "public_01",
+          "status": "wrong_answer",
+          "args": [
+            [
+              2,
+              7,
+              11,
+              15
+            ],
+            9
+          ],
+          "expected": [
+            0,
+            1
+          ],
+          "actual": null,
+          "error_type": null,
+          "error": null
+        },
+        {
+          "case_id": "public_02",
+          "status": "wrong_answer",
+          "args": [
+            [
+              1,
+              2,
+              3
+            ],
+            7
+          ],
+          "expected": [
+            -1,
+            -1
+          ],
+          "actual": null,
+          "error_type": null,
+          "error": null
+        },
+        {
+          "case_id": "public_03",
+          "status": "wrong_answer",
+          "args": [
+            [
+              0,
+              4,
+              3,
+              0
+            ],
+            0
+          ],
+          "expected": [
+            0,
+            3
+          ],
+          "actual": null,
+          "error_type": null,
+          "error": null
+        },
+        {
+          "case_id": "public_04",
+          "status": "wrong_answer",
+          "args": [
+            [
+              1,
+              2,
+              3
+            ],
+            5
+          ],
+          "expected": [
+            1,
+            2
+          ],
+          "actual": null,
+          "error_type": null,
+          "error": null
+        }
+      ],
+      "hidden_pass": false,
+      "hidden_passed_count": 0,
+      "hidden_total_count": 8,
+      "hidden_failed_case_ids": [
+        "hidden_01",
+        "hidden_02",
+        "hidden_03",
+        "hidden_04",
+        "hidden_05",
+        "hidden_06",
+        "hidden_07",
+        "hidden_08"
+      ],
+      "hidden_status": "evaluated",
+      "api_cost_usd": 0,
+      "raw_response": "def two_sum(nums: list[int], target: int) -> list[int]:\n    seen = {}  # value -> index\n    n = len(nums)\n    \n    for i in range(n):\n        complement = target - nums[i]\n        if complement in seen:\n            j = seen[complement]\n            # We need i < j. Since we store indices in increasing order,\n            # if complement was seen before, j < i.\n            # The problem requires returning [i, j] where i < j.\n            # So if we find a match, the stored index j is the first one (smaller),\n            # and current i is the second one (larger).\n            # Thus the pair is (j, i).\n            # However, the requirement is to minimize i first, then j.\n            # Let's re-evaluate the logic.\n            \n            # We iterate i from 0 to n-1.\n            # When we are at i, we look for complement in seen.\n            # If found, let j = seen[complement]. Since j was stored earlier, j < i.\n            # So the pair is (j, i).\n            # Is this the lexicographically first pair?\n            # We want to minimize the first index of the pair.\n            # The first index of the pair is j.\n            # To minimize j, we should find the complement as early as possible?\n            # No, we want to minimize the first index of the result pair (i, j) where i < j.\n            # Let the result pair be (a, b) with a < b. We want to minimize a, then b.\n            # In our loop, when we are at index i, we check if complement exists at index j < i.\n            # The resulting pair would be (j, i).\n            # The first index is j.\n            # To minimize j, we need to find the smallest j such that nums[j] + nums[i] == target.\n            # But we are iterating i.\n            # Let's trace public_01: [2, 7, 11, 15], target=9.\n            # i=0, num=2, comp=7. seen={2:0}.\n            # i=1, num=7, comp=2. 2 in seen? Yes, j=0. Pair (0, 1).\n            # This matches expected [0, 1].\n            # Why did the previous code fail?\n            # Previous code: if complement in seen: return [j, i].\n            # Wait, in the previous code I wrote: return [j, i].\n            # Let's re-read the previous code I submitted.\n            # \"if complement in seen: j = seen[complement]; if i < j: return [j, i]\"\n            # Since j is from seen and we iterate i increasing, j is always < i.\n            # So the condition \"if i < j\" is always false.\n            # That's the bug! I added an unnecessary check that prevented the return.\n            # The condition should be \"if j < i\" which is always true, or just remove the check.\n            # Actually, the logic is: we find a pair (j, i) with j < i.\n            # We want the lexicographically first pair.\n            # Is the first pair we find in this order the lexicographically first?\n            # We iterate i from 0.\n            # When i=1, we find j=0. Pair (0, 1).\n            # Can there be a pair (0, k) with k > 1?\n            # If there was a pair (0, k), then at i=k, we would have seen 0 at index 0.\n            # But we are at i=1 now. We found (0, 1).\n            # Is (0, 1) better than (0, k)? Yes, because 1 < k.\n            # So the first pair we find with the smallest i (which is j in the pair) is the best?\n            # Wait. We want to minimize the first index of the pair.\n            # Let the pair be (a, b) with a < b. We want min a, then min b.\n            # In our loop, when we are at i, we find a pair (j, i) where j < i.\n            # The first index is j.\n            # We want to minimize j.\n            # Since j is an index where nums[j] + nums[i] == target.\n            # If we find a match at i=1 with j=0, the pair is (0, 1). First index is 0.\n            # Could there be a pair with first index 0 and second index < 1? No, because indices are distinct integers.\n            # So (0, 1) is the best possible starting with 0.\n            # What if we didn't find a match at i=1? Then we continue.\n            # Suppose at i=2 we find j=0. Pair (0, 2). First index 0.\n            # Compare (0, 1) and (0, 2). (0, 1) is better.\n            # So if we find a match at i=1, we return it immediately?\n            # Yes, because any future match will have a second index > 1 (since i increases).\n            # If the first index is the same (0), the second index will be larger, so lexicographically larger.\n            # If the first index is larger (e.g., 1), then it's lexicographically larger than any pair starting with 0.\n            # So the strategy: iterate i from 0. If we find a complement at j < i, return [j, i].\n            # This guarantees the smallest possible first index j encountered so far?\n            # Wait. Suppose nums = [1, 2, 3, 4], target = 5.\n            # i=0, num=1, comp=4. seen={1:0}.\n            # i=1, num=2, comp=3. seen={1:0, 2:1}.\n            # i=2, num=3, comp=2. 2 in seen? Yes, j=1. Pair (1, 2).\n            # i=3, num=4, comp=1. 1 in seen? Yes, j=0. Pair (0, 3).\n            # Which is better? (1, 2) or (0, 3)?\n            # (0, 3) is better because 0 < 1.\n            # My previous logic \"return immediately\" would return (1, 2) which is WRONG.\n            # We need to find the pair with the minimal first index.\n            # If we find multiple pairs, we must choose the one with minimal first index.\n            # If first indices are equal, choose minimal second index.\n            \n            # Correct approach:\n            # We need to find all pairs (j, i) with j < i and nums[j] + nums[i] == target.\n            # Then select the one with min j, then min i.\n            # Since we iterate i from 0 to n-1:\n            # When we are at i, we check if complement exists at some j < i.\n            # If it exists, we have a candidate pair (j, i).\n            # We want to minimize j.\n            # If we find a pair with j=0, that's the best possible first index.\n            # Among pairs with j=0, we want minimal i.\n            # So if we find a pair with j=0, we should check if this i is the smallest i for j=0?\n            # Actually, if we find a pair (0, i), and later we find (0, k) with k > i, then (0, i) is better.\n            # But we iterate i increasing. So the first time we see j=0, that i is the smallest i for that j.\n            # So if we find j=0, we can return immediately?\n            # Wait. What if we find j=1 at i=2, and later j=0 at i=5?\n            # Pair (1, 2) vs (0, 5). (0, 5) is better because 0 < 1.\n            # So we cannot return immediately when we find ANY pair.\n            # We must continue to find if there is a pair with a smaller first index.\n            # But wait. The first index j is determined by the value of the complement.\n            # We want to minimize j.\n            # So we should store the index of each number.\n            # But if a number appears multiple times, which index do we store?\n            # If we store the first occurrence (smallest index), then for a given complement, we get the smallest j.\n            # Let's refine:\n            # We want to find pair (j, i) with j < i, nums[j] + nums[i] == target.\n            # Minimize j, then minimize i.\n            # Strategy:\n            # 1. Iterate i from",
+      "candidate_code": "def two_sum(nums: list[int], target: int) -> list[int]:\n    seen = {}  # value -> index\n    n = len(nums)\n    \n    for i in range(n):\n        complement = target - nums[i]\n        if complement in seen:\n            j = seen[complement]\n            # We need i < j. Since we store indices in increasing order,\n            # if complement was seen before, j < i.\n            # The problem requires returning [i, j] where i < j.\n            # So if we find a match, the stored index j is the first one (smaller),\n            # and current i is the second one (larger).\n            # Thus the pair is (j, i).\n            # However, the requirement is to minimize i first, then j.\n            # Let's re-evaluate the logic.\n            \n            # We iterate i from 0 to n-1.\n            # When we are at i, we look for complement in seen.\n            # If found, let j = seen[complement]. Since j was stored earlier, j < i.\n            # So the pair is (j, i).\n            # Is this the lexicographically first pair?\n            # We want to minimize the first index of the pair.\n            # The first index of the pair is j.\n            # To minimize j, we should find the complement as early as possible?\n            # No, we want to minimize the first index of the result pair (i, j) where i < j.\n            # Let the result pair be (a, b) with a < b. We want to minimize a, then b.\n            # In our loop, when we are at index i, we check if complement exists at index j < i.\n            # The resulting pair would be (j, i).\n            # The first index is j.\n            # To minimize j, we need to find the smallest j such that nums[j] + nums[i] == target.\n            # But we are iterating i.\n            # Let's trace public_01: [2, 7, 11, 15], target=9.\n            # i=0, num=2, comp=7. seen={2:0}.\n            # i=1, num=7, comp=2. 2 in seen? Yes, j=0. Pair (0, 1).\n            # This matches expected [0, 1].\n            # Why did the previous code fail?\n            # Previous code: if complement in seen: return [j, i].\n            # Wait, in the previous code I wrote: return [j, i].\n            # Let's re-read the previous code I submitted.\n            # \"if complement in seen: j = seen[complement]; if i < j: return [j, i]\"\n            # Since j is from seen and we iterate i increasing, j is always < i.\n            # So the condition \"if i < j\" is always false.\n            # That's the bug! I added an unnecessary check that prevented the return.\n            # The condition should be \"if j < i\" which is always true, or just remove the check.\n            # Actually, the logic is: we find a pair (j, i) with j < i.\n            # We want the lexicographically first pair.\n            # Is the first pair we find in this order the lexicographically first?\n            # We iterate i from 0.\n            # When i=1, we find j=0. Pair (0, 1).\n            # Can there be a pair (0, k) with k > 1?\n            # If there was a pair (0, k), then at i=k, we would have seen 0 at index 0.\n            # But we are at i=1 now. We found (0, 1).\n            # Is (0, 1) better than (0, k)? Yes, because 1 < k.\n            # So the first pair we find with the smallest i (which is j in the pair) is the best?\n            # Wait. We want to minimize the first index of the pair.\n            # Let the pair be (a, b) with a < b. We want min a, then min b.\n            # In our loop, when we are at i, we find a pair (j, i) where j < i.\n            # The first index is j.\n            # We want to minimize j.\n            # Since j is an index where nums[j] + nums[i] == target.\n            # If we find a match at i=1 with j=0, the pair is (0, 1). First index is 0.\n            # Could there be a pair with first index 0 and second index < 1? No, because indices are distinct integers.\n            # So (0, 1) is the best possible starting with 0.\n            # What if we didn't find a match at i=1? Then we continue.\n            # Suppose at i=2 we find j=0. Pair (0, 2). First index 0.\n            # Compare (0, 1) and (0, 2). (0, 1) is better.\n            # So if we find a match at i=1, we return it immediately?\n            # Yes, because any future match will have a second index > 1 (since i increases).\n            # If the first index is the same (0), the second index will be larger, so lexicographically larger.\n            # If the first index is larger (e.g., 1), then it's lexicographically larger than any pair starting with 0.\n            # So the strategy: iterate i from 0. If we find a complement at j < i, return [j, i].\n            # This guarantees the smallest possible first index j encountered so far?\n            # Wait. Suppose nums = [1, 2, 3, 4], target = 5.\n            # i=0, num=1, comp=4. seen={1:0}.\n            # i=1, num=2, comp=3. seen={1:0, 2:1}.\n            # i=2, num=3, comp=2. 2 in seen? Yes, j=1. Pair (1, 2).\n            # i=3, num=4, comp=1. 1 in seen? Yes, j=0. Pair (0, 3).\n            # Which is better? (1, 2) or (0, 3)?\n            # (0, 3) is better because 0 < 1.\n            # My previous logic \"return immediately\" would return (1, 2) which is WRONG.\n            # We need to find the pair with the minimal first index.\n            # If we find multiple pairs, we must choose the one with minimal first index.\n            # If first indices are equal, choose minimal second index.\n            \n            # Correct approach:\n            # We need to find all pairs (j, i) with j < i and nums[j] + nums[i] == target.\n            # Then select the one with min j, then min i.\n            # Since we iterate i from 0 to n-1:\n            # When we are at i, we check if complement exists at some j < i.\n            # If it exists, we have a candidate pair (j, i).\n            # We want to minimize j.\n            # If we find a pair with j=0, that's the best possible first index.\n            # Among pairs with j=0, we want minimal i.\n            # So if we find a pair with j=0, we should check if this i is the smallest i for j=0?\n            # Actually, if we find a pair (0, i), and later we find (0, k) with k > i, then (0, i) is better.\n            # But we iterate i increasing. So the first time we see j=0, that i is the smallest i for that j.\n            # So if we find j=0, we can return immediately?\n            # Wait. What if we find j=1 at i=2, and later j=0 at i=5?\n            # Pair (1, 2) vs (0, 5). (0, 5) is better because 0 < 1.\n            # So we cannot return immediately when we find ANY pair.\n            # We must continue to find if there is a pair with a smaller first index.\n            # But wait. The first index j is determined by the value of the complement.\n            # We want to minimize j.\n            # So we should store the index of each number.\n            # But if a number appears multiple times, which index do we store?\n            # If we store the first occurrence (smallest index), then for a given complement, we get the smallest j.\n            # Let's refine:\n            # We want to find pair (j, i) with j < i, nums[j] + nums[i] == target.\n            # Minimize j, then minimize i.\n            # Strategy:\n            # 1. Iterate i from\n"
+    },
+    {
+      "run_id": "20261213_172550_9eef20",
+      "at": "2026-12-13T14:44:44.514863+00:00",
+      "task_id": "T12",
+      "split": "development",
+      "difficulty": "medium",
+      "provider": "ollama",
+      "model": "qwen3.5:9b",
+      "mode": "feedback",
+      "attempt_no": 4,
+      "seed": 20272217,
+      "temperature": 0.2,
+      "top_p": 0.95,
+      "top_k": 20,
+      "num_predict": 2048,
+      "prompt_version": "code-only-v1",
+      "dataset_version": "audited-v2",
+      "prompt_tokens": 3099,
+      "completion_tokens": 2048,
+      "provider_latency_ms": 36251.32,
+      "model_total_duration_ns": 36245296291,
+      "model_load_duration_ns": 1720708,
+      "execution_latency_ms": 1184.33,
+      "public_execution_latency_ms": 542.85,
+      "hidden_execution_latency_ms": 640.33,
+      "public_peak_rss_kb": 18748,
+      "hidden_peak_rss_kb": 18680,
+      "candidate_valid": true,
+      "validation_error": null,
+      "public_evaluated": true,
+      "hidden_evaluated": true,
+      "public_pass": false,
+      "public_passed_count": 0,
+      "public_total_count": 4,
+      "public_failed_cases": [
+        {
+          "case_id": "public_01",
+          "status": "wrong_answer",
+          "args": [
+            [
+              2,
+              7,
+              11,
+              15
+            ],
+            9
+          ],
+          "expected": [
+            0,
+            1
+          ],
+          "actual": null,
+          "error_type": null,
+          "error": null
+        },
+        {
+          "case_id": "public_02",
+          "status": "wrong_answer",
+          "args": [
+            [
+              1,
+              2,
+              3
+            ],
+            7
+          ],
+          "expected": [
+            -1,
+            -1
+          ],
+          "actual": null,
+          "error_type": null,
+          "error": null
+        },
+        {
+          "case_id": "public_03",
+          "status": "wrong_answer",
+          "args": [
+            [
+              0,
+              4,
+              3,
+              0
+            ],
+            0
+          ],
+          "expected": [
+            0,
+            3
+          ],
+          "actual": null,
+          "error_type": null,
+          "error": null
+        },
+        {
+          "case_id": "public_04",
+          "status": "wrong_answer",
+          "args": [
+            [
+              1,
+              2,
+              3
+            ],
+            5
+          ],
+          "expected": [
+            1,
+            2
+          ],
+          "actual": null,
+          "error_type": null,
+          "error": null
+        }
+      ],
+      "hidden_pass": false,
+      "hidden_passed_count": 0,
+      "hidden_total_count": 8,
+      "hidden_failed_case_ids": [
+        "hidden_01",
+        "hidden_02",
+        "hidden_03",
+        "hidden_04",
+        "hidden_05",
+        "hidden_06",
+        "hidden_07",
+        "hidden_08"
+      ],
+      "hidden_status": "evaluated",
+      "api_cost_usd": 0,
+      "raw_response": "def two_sum(nums: list[int], target: int) -> list[int]:\n    seen = {}  # value -> index\n    n = len(nums)\n    \n    # We need to find the lexicographically first pair (i, j) with i < j.\n    # This means we want to minimize i first, then j.\n    # Let the pair be (a, b) where a < b. We want min a, then min b.\n    # In the loop, we iterate with current index `i`. We look for a complement at some index `j < i`.\n    # If found, the candidate pair is (j, i).\n    # The first index of the pair is `j`.\n    # To minimize the first index `j`, we should prefer smaller `j`.\n    # However, we also need to consider the second index `i`.\n    # If we have two candidates: (j1, i1) and (j2, i2).\n    # If j1 < j2, then (j1, i1) is better regardless of i1 and i2 (since j1 < j2).\n    # If j1 == j2, then we compare i1 and i2. We want min i.\n    \n    # Since we iterate `i` from 0 to n-1, the `i` in the pair (j, i) is increasing.\n    # But `j` is the index stored in the dictionary.\n    # If we store the *first* occurrence of a number, then for a given complement, `j` is minimized.\n    # So, if we find a complement, the `j` we get is the smallest possible index for that value.\n    # Let's trace:\n    # nums = [0, 4, 3, 0], target = 0.\n    # i=0, val=0, comp=0. seen is empty. seen[0] = 0.\n    # i=1, val=4, comp=-4. not in seen. seen[4] = 1.\n    # i=2, val=3, comp=-3. not in seen. seen[3] = 2.\n    # i=3, val=0, comp=0. 0 in seen? Yes, j=0.\n    # Candidate pair: (j, i) = (0, 3).\n    # Is this the best?\n    # We want min first index. Here first index is 0. Can we get a pair starting with 0 with a smaller second index?\n    # The second index must be > 0. The smallest possible second index > 0 is 1.\n    # Is there a pair (0, 1)? nums[0] + nums[1] = 0 + 4 = 4 != 0. No.\n    # Is there a pair (0, 2)? nums[0] + nums[2] = 0 + 3 = 3 != 0. No.\n    # So (0, 3) is the best pair starting with 0.\n    # Since 0 is the smallest possible index, this is the answer.\n    \n    # What if we have multiple pairs starting with different indices?\n    # Example: nums = [1, 2, 3, 4], target = 5.\n    # i=0, val=1, comp=4. seen={1:0}.\n    # i=1, val=2, comp=3. seen={1:0, 2:1}.\n    # i=2, val=3, comp=2. 2 in seen? Yes, j=1. Candidate (1, 2).\n    # i=3, val=4, comp=1. 1 in seen? Yes, j=0. Candidate (0, 3).\n    # We have candidates (1, 2) and (0, 3).\n    # We want min first index. 0 < 1. So (0, 3) is better.\n    # But we found (1, 2) first in the loop.\n    # So we cannot return immediately. We must collect all candidates or rethink the strategy.\n    \n    # Strategy Refined:\n    # We want to find the pair (a, b) with a < b such that nums[a] + nums[b] == target.\n    # We want to minimize a, then b.\n    # Let's iterate `a` from 0 to n-1.\n    # For a fixed `a`, we want the smallest `b > a` such that nums[b] == target - nums[a].\n    # If we can find such a `b`, then (a, b) is a candidate.\n    # Since we iterate `a` increasing, the first `a` for which we find a valid `b` will give the minimal `a`.\n    # Among pairs with the same minimal `a`, we want the minimal `b`.\n    # Since we iterate `b` from `a+1` to `n-1`, the first `b` we find is the minimal `b` for that `a`.\n    # So the algorithm is:\n    # Iterate `a` from 0 to n-1.\n    #   Iterate `b` from `a+1` to n-1.\n    #     If nums[a] + nums[b] == target, return [a, b].\n    # This is O(n^2), which is too slow for n=200,000.\n    \n    # We need an O(n) approach.\n    # The constraint is to minimize `a` (the first index), then `b`.\n    # Let's reconsider the dictionary approach.\n    # We want to find the pair (a, b) with minimal `a`.\n    # If there are multiple pairs with the same minimal `a`, we want minimal `b`.\n    # Suppose the minimal possible `a` is `a_min`.\n    # Then there exists some `b > a_min` such that nums[a_min] + nums[b] == target.\n    # To minimize `b`, we need the smallest `b > a_min` satisfying the condition.\n    # This suggests we should check for each `a` if there is a `b > a` with the required value.\n    # But checking all `b` is slow.\n    # However, we can pre-process or use the dictionary differently.\n    \n    # Let's store the index of each number.\n    # If a number appears multiple times, which index do we store?\n    # If we store the *largest* index for each number, does that help?\n    # Or maybe we don't need to store all.\n    \n    # Let's try this:\n    # We want to find the pair (a, b) with minimal `a`.\n    # Iterate `a` from 0 to n-1.\n    # We need to know if there exists a `b > a` such that nums[b] == target - nums[a].\n    # If we maintain a set of indices for each value, we can find the smallest index > `a`.\n    # But building a full map of lists might be memory heavy or slow if many duplicates.\n    # However, n is 200,000. A dictionary mapping value to a list of indices is feasible.\n    # But we want to avoid O(n) per `a`.\n    \n    # Alternative approach:\n    # We want to minimize `a`.\n    # Let's iterate `a` from 0 to n-1.\n    # For the current `a`, we want the smallest `b > a` such that nums[b] == target - nums[a].\n    # If we have a dictionary `last_index` mapping value -> largest index seen so far? No.\n    # If we have a dictionary `first_index` mapping value -> smallest index seen so far?\n    # If we iterate `a` from 0 to n-1, and we want to check if `target - nums[a]` exists at some `b > a`.\n    # If we store the *largest* index for each value encountered so far, that doesn't help for `b > a`.\n    # We need to know if the value exists at an index *greater* than `a`.\n    # This implies we need to look ahead or process in a different order.\n    \n    # Wait, the standard two-sum with hash map finds *a* pair, not necessarily the lexicographically first one.\n    # The standard approach: iterate `i`, check `target - nums[i]` in map. If found, return `(map[val], i)`.\n    # This returns the pair with the smallest `i` (the second element of the pair) such that a complement exists before it.\n    # Let the returned pair be `(j, i)`. Here `j < i`.\n    # The standard approach minimizes `i` (the second index).\n    # But we want to minimize `j` (the first index).\n    # Example: nums = [1, 2, 3, 4], target = 5.\n    # Standard approach:\n    # i=0, val=1, comp=4. map={1:",
+      "candidate_code": "def two_sum(nums: list[int], target: int) -> list[int]:\n    seen = {}  # value -> index\n    n = len(nums)\n    \n    # We need to find the lexicographically first pair (i, j) with i < j.\n    # This means we want to minimize i first, then j.\n    # Let the pair be (a, b) where a < b. We want min a, then min b.\n    # In the loop, we iterate with current index `i`. We look for a complement at some index `j < i`.\n    # If found, the candidate pair is (j, i).\n    # The first index of the pair is `j`.\n    # To minimize the first index `j`, we should prefer smaller `j`.\n    # However, we also need to consider the second index `i`.\n    # If we have two candidates: (j1, i1) and (j2, i2).\n    # If j1 < j2, then (j1, i1) is better regardless of i1 and i2 (since j1 < j2).\n    # If j1 == j2, then we compare i1 and i2. We want min i.\n    \n    # Since we iterate `i` from 0 to n-1, the `i` in the pair (j, i) is increasing.\n    # But `j` is the index stored in the dictionary.\n    # If we store the *first* occurrence of a number, then for a given complement, `j` is minimized.\n    # So, if we find a complement, the `j` we get is the smallest possible index for that value.\n    # Let's trace:\n    # nums = [0, 4, 3, 0], target = 0.\n    # i=0, val=0, comp=0. seen is empty. seen[0] = 0.\n    # i=1, val=4, comp=-4. not in seen. seen[4] = 1.\n    # i=2, val=3, comp=-3. not in seen. seen[3] = 2.\n    # i=3, val=0, comp=0. 0 in seen? Yes, j=0.\n    # Candidate pair: (j, i) = (0, 3).\n    # Is this the best?\n    # We want min first index. Here first index is 0. Can we get a pair starting with 0 with a smaller second index?\n    # The second index must be > 0. The smallest possible second index > 0 is 1.\n    # Is there a pair (0, 1)? nums[0] + nums[1] = 0 + 4 = 4 != 0. No.\n    # Is there a pair (0, 2)? nums[0] + nums[2] = 0 + 3 = 3 != 0. No.\n    # So (0, 3) is the best pair starting with 0.\n    # Since 0 is the smallest possible index, this is the answer.\n    \n    # What if we have multiple pairs starting with different indices?\n    # Example: nums = [1, 2, 3, 4], target = 5.\n    # i=0, val=1, comp=4. seen={1:0}.\n    # i=1, val=2, comp=3. seen={1:0, 2:1}.\n    # i=2, val=3, comp=2. 2 in seen? Yes, j=1. Candidate (1, 2).\n    # i=3, val=4, comp=1. 1 in seen? Yes, j=0. Candidate (0, 3).\n    # We have candidates (1, 2) and (0, 3).\n    # We want min first index. 0 < 1. So (0, 3) is better.\n    # But we found (1, 2) first in the loop.\n    # So we cannot return immediately. We must collect all candidates or rethink the strategy.\n    \n    # Strategy Refined:\n    # We want to find the pair (a, b) with a < b such that nums[a] + nums[b] == target.\n    # We want to minimize a, then b.\n    # Let's iterate `a` from 0 to n-1.\n    # For a fixed `a`, we want the smallest `b > a` such that nums[b] == target - nums[a].\n    # If we can find such a `b`, then (a, b) is a candidate.\n    # Since we iterate `a` increasing, the first `a` for which we find a valid `b` will give the minimal `a`.\n    # Among pairs with the same minimal `a`, we want the minimal `b`.\n    # Since we iterate `b` from `a+1` to `n-1`, the first `b` we find is the minimal `b` for that `a`.\n    # So the algorithm is:\n    # Iterate `a` from 0 to n-1.\n    #   Iterate `b` from `a+1` to n-1.\n    #     If nums[a] + nums[b] == target, return [a, b].\n    # This is O(n^2), which is too slow for n=200,000.\n    \n    # We need an O(n) approach.\n    # The constraint is to minimize `a` (the first index), then `b`.\n    # Let's reconsider the dictionary approach.\n    # We want to find the pair (a, b) with minimal `a`.\n    # If there are multiple pairs with the same minimal `a`, we want minimal `b`.\n    # Suppose the minimal possible `a` is `a_min`.\n    # Then there exists some `b > a_min` such that nums[a_min] + nums[b] == target.\n    # To minimize `b`, we need the smallest `b > a_min` satisfying the condition.\n    # This suggests we should check for each `a` if there is a `b > a` with the required value.\n    # But checking all `b` is slow.\n    # However, we can pre-process or use the dictionary differently.\n    \n    # Let's store the index of each number.\n    # If a number appears multiple times, which index do we store?\n    # If we store the *largest* index for each number, does that help?\n    # Or maybe we don't need to store all.\n    \n    # Let's try this:\n    # We want to find the pair (a, b) with minimal `a`.\n    # Iterate `a` from 0 to n-1.\n    # We need to know if there exists a `b > a` such that nums[b] == target - nums[a].\n    # If we maintain a set of indices for each value, we can find the smallest index > `a`.\n    # But building a full map of lists might be memory heavy or slow if many duplicates.\n    # However, n is 200,000. A dictionary mapping value to a list of indices is feasible.\n    # But we want to avoid O(n) per `a`.\n    \n    # Alternative approach:\n    # We want to minimize `a`.\n    # Let's iterate `a` from 0 to n-1.\n    # For the current `a`, we want the smallest `b > a` such that nums[b] == target - nums[a].\n    # If we have a dictionary `last_index` mapping value -> largest index seen so far? No.\n    # If we have a dictionary `first_index` mapping value -> smallest index seen so far?\n    # If we iterate `a` from 0 to n-1, and we want to check if `target - nums[a]` exists at some `b > a`.\n    # If we store the *largest* index for each value encountered so far, that doesn't help for `b > a`.\n    # We need to know if the value exists at an index *greater* than `a`.\n    # This implies we need to look ahead or process in a different order.\n    \n    # Wait, the standard two-sum with hash map finds *a* pair, not necessarily the lexicographically first one.\n    # The standard approach: iterate `i`, check `target - nums[i]` in map. If found, return `(map[val], i)`.\n    # This returns the pair with the smallest `i` (the second element of the pair) such that a complement exists before it.\n    # Let the returned pair be `(j, i)`. Here `j < i`.\n    # The standard approach minimizes `i` (the second index).\n    # But we want to minimize `j` (the first index).\n    # Example: nums = [1, 2, 3, 4], target = 5.\n    # Standard approach:\n    # i=0, val=1, comp=4. map={1:\n"
+    },
+    {
+      "run_id": "20261213_172550_9eef20",
+      "at": "2026-12-13T14:45:02.353303+00:00",
+      "task_id": "T12",
+      "split": "development",
+      "difficulty": "medium",
+      "provider": "ollama",
+      "model": "qwen3.5:9b",
+      "mode": "feedback",
+      "attempt_no": 5,
+      "seed": 20272218,
+      "temperature": 0.2,
+      "top_p": 0.95,
+      "top_k": 20,
+      "num_predict": 2048,
+      "prompt_version": "code-only-v1",
+      "dataset_version": "audited-v2",
+      "prompt_tokens": 5355,
+      "completion_tokens": 713,
+      "provider_latency_ms": 16691.5,
+      "model_total_duration_ns": 16682080250,
+      "model_load_duration_ns": 2110625,
+      "execution_latency_ms": 1141.9,
+      "public_execution_latency_ms": 500.63,
+      "hidden_execution_latency_ms": 639.99,
+      "public_peak_rss_kb": 18676,
+      "hidden_peak_rss_kb": 18504,
+      "candidate_valid": true,
+      "validation_error": null,
+      "public_evaluated": true,
+      "hidden_evaluated": true,
+      "public_pass": true,
+      "public_passed_count": 4,
+      "public_total_count": 4,
+      "public_failed_cases": [],
+      "hidden_pass": true,
+      "hidden_passed_count": 8,
+      "hidden_total_count": 8,
+      "hidden_failed_case_ids": [],
+      "hidden_status": "evaluated",
+      "api_cost_usd": 0,
+      "raw_response": "def two_sum(nums: list[int], target: int) -> list[int]:\n    n = len(nums)\n    # We need to find the lexicographically first pair (i, j) with i < j.\n    # This means we want to minimize i first, then j.\n    # Let the pair be (a, b) where a < b. We want min a, then min b.\n    # Strategy:\n    # 1. Iterate `a` from 0 to n-1.\n    # 2. For a fixed `a`, we want the smallest `b > a` such that nums[b] == target - nums[a].\n    # 3. To do this efficiently, we can pre-process the array to store the indices of each value.\n    #    Specifically, for each value, we store a sorted list of indices where it appears.\n    #    Then for a given `a` and required value `v = target - nums[a]`, we can use binary search\n    #    (bisect_right) to find the smallest index `b` in the list of indices for `v` such that `b > a`.\n    # 4. If such a `b` exists, then (a, b) is a valid pair. Since we iterate `a` from 0,\n    #    the first such pair we find will have the minimal `a`.\n    #    Among pairs with the same minimal `a`, the binary search gives the minimal `b`.\n    #    Therefore, the first pair we find is the lexicographically first one.\n    \n    # Pre-process: value -> list of indices\n    from collections import defaultdict\n    import bisect\n    \n    indices_map = defaultdict(list)\n    for idx, val in enumerate(nums):\n        indices_map[val].append(idx)\n    \n    # Iterate a from 0 to n-1\n    for a in range(n):\n        needed = target - nums[a]\n        if needed in indices_map:\n            # Find the smallest index b in indices_map[needed] such that b > a\n            # bisect_right returns the insertion point to maintain order.\n            # All elements to the left are <= a. Elements to the right are > a.\n            # We want the first element > a.\n            idx_list = indices_map[needed]\n            # bisect_right returns the index in idx_list where all elements to the left are <= a.\n            # So idx_list[pos] will be the first element > a.\n            pos = bisect.bisect_right(idx_list, a)\n            if pos < len(idx_list):\n                b = idx_list[pos]\n                # We know b > a because pos is the insertion point after all elements <= a.\n                # And since a is an index, and we are looking for b > a, this works.\n                # Wait, is it guaranteed that b > a?\n                # bisect_right returns an insertion point i such that all e in list[:i] have e <= x.\n                # So list[i] > x (if i < len(list)).\n                # Here x = a. So list[pos] > a.\n                # So b > a is guaranteed.\n                return [a, b]\n    \n    return [-1, -1]",
+      "candidate_code": "def two_sum(nums: list[int], target: int) -> list[int]:\n    n = len(nums)\n    # We need to find the lexicographically first pair (i, j) with i < j.\n    # This means we want to minimize i first, then j.\n    # Let the pair be (a, b) where a < b. We want min a, then min b.\n    # Strategy:\n    # 1. Iterate `a` from 0 to n-1.\n    # 2. For a fixed `a`, we want the smallest `b > a` such that nums[b] == target - nums[a].\n    # 3. To do this efficiently, we can pre-process the array to store the indices of each value.\n    #    Specifically, for each value, we store a sorted list of indices where it appears.\n    #    Then for a given `a` and required value `v = target - nums[a]`, we can use binary search\n    #    (bisect_right) to find the smallest index `b` in the list of indices for `v` such that `b > a`.\n    # 4. If such a `b` exists, then (a, b) is a valid pair. Since we iterate `a` from 0,\n    #    the first such pair we find will have the minimal `a`.\n    #    Among pairs with the same minimal `a`, the binary search gives the minimal `b`.\n    #    Therefore, the first pair we find is the lexicographically first one.\n    \n    # Pre-process: value -> list of indices\n    from collections import defaultdict\n    import bisect\n    \n    indices_map = defaultdict(list)\n    for idx, val in enumerate(nums):\n        indices_map[val].append(idx)\n    \n    # Iterate a from 0 to n-1\n    for a in range(n):\n        needed = target - nums[a]\n        if needed in indices_map:\n            # Find the smallest index b in indices_map[needed] such that b > a\n            # bisect_right returns the insertion point to maintain order.\n            # All elements to the left are <= a. Elements to the right are > a.\n            # We want the first element > a.\n            idx_list = indices_map[needed]\n            # bisect_right returns the index in idx_list where all elements to the left are <= a.\n            # So idx_list[pos] will be the first element > a.\n            pos = bisect.bisect_right(idx_list, a)\n            if pos < len(idx_list):\n                b = idx_list[pos]\n                # We know b > a because pos is the insertion point after all elements <= a.\n                # And since a is an index, and we are looking for b > a, this works.\n                # Wait, is it guaranteed that b > a?\n                # bisect_right returns an insertion point i such that all e in list[:i] have e <= x.\n                # So list[i] > x (if i < len(list)).\n                # Here x = a. So list[pos] > a.\n                # So b > a is guaranteed.\n                return [a, b]\n    \n    return [-1, -1]\n"
+    }
+  ],
+  "feedback_history": [
+    "Попытка 1: публичные тесты пройдены не полностью.\nИсправьте реализацию. Ниже приведены только публичные тесты.\n- public_01: args=[[2, 7, 11, 15], 9]; ожидалось=[0, 1]; получено=[-1, -1].\n- public_03: args=[[0, 4, 3, 0], 0]; ожидалось=[0, 3]; получено=[-1, -1].\n- public_04: args=[[1, 2, 3], 5]; ожидалось=[1, 2]; получено=[-1, -1].\nСкрытые тесты не запускались в контуре обратной связи и их содержимое недоступно.",
+    "Попытка 2: публичные тесты пройдены не полностью.\nИсправьте реализацию. Ниже приведены только публичные тесты.\n- public_01: args=[[2, 7, 11, 15], 9]; ожидалось=[0, 1]; получено=[-1, -1].\n- public_03: args=[[0, 4, 3, 0], 0]; ожидалось=[0, 3]; получено=[-1, -1].\n- public_04: args=[[1, 2, 3], 5]; ожидалось=[1, 2]; получено=[-1, -1].\nСкрытые тесты не запускались в контуре обратной связи и их содержимое недоступно.",
+    "Попытка 3: публичные тесты пройдены не полностью.\nИсправьте реализацию. Ниже приведены только публичные тесты.\n- public_01: args=[[2, 7, 11, 15], 9]; ожидалось=[0, 1]; получено=None.\n- public_02: args=[[1, 2, 3], 7]; ожидалось=[-1, -1]; получено=None.\n- public_03: args=[[0, 4, 3, 0], 0]; ожидалось=[0, 3]; получено=None.\n- public_04: args=[[1, 2, 3], 5]; ожидалось=[1, 2]; получено=None.\nСкрытые тесты не запускались в контуре обратной связи и их содержимое недоступно.",
+    "Попытка 4: публичные тесты пройдены не полностью.\nИсправьте реализацию. Ниже приведены только публичные тесты.\n- public_01: args=[[2, 7, 11, 15], 9]; ожидалось=[0, 1]; получено=None.\n- public_02: args=[[1, 2, 3], 7]; ожидалось=[-1, -1]; получено=None.\n- public_03: args=[[0, 4, 3, 0], 0]; ожидалось=[0, 3]; получено=None.\n- public_04: args=[[1, 2, 3], 5]; ожидалось=[1, 2]; получено=None.\nСкрытые тесты не запускались в контуре обратной связи и их содержимое недоступно.",
+    "Попытка 5: все публичные тесты пройдены. Результаты скрытых тестов не раскрываются. Публичная проверка завершена успешно."
+  ],
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are an expert Python 3.12 programmer participating in a code-generation evaluation.\nReturn only a complete Python implementation of the requested function.\nDo not return Markdown fences, explanations, tests, sample calls, or a main block.\nUse exactly the function name and arguments required by the task.\nFollow every stated input constraint and edge case. Do not read stdin or files.\nYou may use Python standard-library imports when needed."
+    },
+    {
+      "role": "user",
+      "content": "Реализуйте функцию Python 3.12 two_sum(nums, target). Верните лексикографически первую пару индексов (i, j), i < j, для которой nums[i] + nums[j] == target: сначала минимизируйте i, а при равном i — j. Если пары нет, верните [-1, -1]. Ограничения: 0≤n≤200000; элементы и target — целые [-10^9,10^9]; выбрать лексикографически минимальную пару (i,j): сначала i, затем j при i<j. Формат результата: [i,j] или [-1,-1]. Верните только код функции без тестов и пояснений."
+    },
+    {
+      "role": "assistant",
+      "content": "def two_sum(nums: list[int], target: int) -> list[int]:\n    seen = {}  # value -> index\n    n = len(nums)\n    \n    for i in range(n):\n        complement = target - nums[i]\n        if complement in seen:\n            j = seen[complement]\n            if i < j:\n                return [j, i]\n        seen[nums[i]] = i\n    \n    return [-1, -1]"
+    },
+    {
+      "role": "user",
+      "content": "Попытка 1: публичные тесты пройдены не полностью.\nИсправьте реализацию. Ниже приведены только публичные тесты.\n- public_01: args=[[2, 7, 11, 15], 9]; ожидалось=[0, 1]; получено=[-1, -1].\n- public_03: args=[[0, 4, 3, 0], 0]; ожидалось=[0, 3]; получено=[-1, -1].\n- public_04: args=[[1, 2, 3], 5]; ожидалось=[1, 2]; получено=[-1, -1].\nСкрытые тесты не запускались в контуре обратной связи и их содержимое недоступно."
+    },
+    {
+      "role": "assistant",
+      "content": "def two_sum(nums: list[int], target: int) -> list[int]:\n    seen = {}  # value -> index\n    n = len(nums)\n    \n    for i in range(n):\n        complement = target - nums[i]\n        if complement in seen:\n            j = seen[complement]\n            if i < j:\n                return [j, i]\n        seen[nums[i]] = i\n    \n    return [-1, -1]"
+    },
+    {
+      "role": "user",
+      "content": "Попытка 2: публичные тесты пройдены не полностью.\nИсправьте реализацию. Ниже приведены только публичные тесты.\n- public_01: args=[[2, 7, 11, 15], 9]; ожидалось=[0, 1]; получено=[-1, -1].\n- public_03: args=[[0, 4, 3, 0], 0]; ожидалось=[0, 3]; получено=[-1, -1].\n- public_04: args=[[1, 2, 3], 5]; ожидалось=[1, 2]; получено=[-1, -1].\nСкрытые тесты не запускались в контуре обратной связи и их содержимое недоступно."
+    },
+    {
+      "role": "assistant",
+      "content": "def two_sum(nums: list[int], target: int) -> list[int]:\n    seen = {}  # value -> index\n    n = len(nums)\n    \n    for i in range(n):\n        complement = target - nums[i]\n        if complement in seen:\n            j = seen[complement]\n            # We need i < j. Since we store indices in increasing order,\n            # if complement was seen before, j < i.\n            # The problem requires returning [i, j] where i < j.\n            # So if we find a match, the stored index j is the first one (smaller),\n            # and current i is the second one (larger).\n            # Thus the pair is (j, i).\n            # However, the requirement is to minimize i first, then j.\n            # Let's re-evaluate the logic.\n            \n            # We iterate i from 0 to n-1.\n            # When we are at i, we look for complement in seen.\n            # If found, let j = seen[complement]. Since j was stored earlier, j < i.\n            # So the pair is (j, i).\n            # Is this the lexicographically first pair?\n            # We want to minimize the first index of the pair.\n            # The first index of the pair is j.\n            # To minimize j, we should find the complement as early as possible?\n            # No, we want to minimize the first index of the result pair (i, j) where i < j.\n            # Let the result pair be (a, b) with a < b. We want to minimize a, then b.\n            # In our loop, when we are at index i, we check if complement exists at index j < i.\n            # The resulting pair would be (j, i).\n            # The first index is j.\n            # To minimize j, we need to find the smallest j such that nums[j] + nums[i] == target.\n            # But we are iterating i.\n            # Let's trace public_01: [2, 7, 11, 15], target=9.\n            # i=0, num=2, comp=7. seen={2:0}.\n            # i=1, num=7, comp=2. 2 in seen? Yes, j=0. Pair (0, 1).\n            # This matches expected [0, 1].\n            # Why did the previous code fail?\n            # Previous code: if complement in seen: return [j, i].\n            # Wait, in the previous code I wrote: return [j, i].\n            # Let's re-read the previous code I submitted.\n            # \"if complement in seen: j = seen[complement]; if i < j: return [j, i]\"\n            # Since j is from seen and we iterate i increasing, j is always < i.\n            # So the condition \"if i < j\" is always false.\n            # That's the bug! I added an unnecessary check that prevented the return.\n            # The condition should be \"if j < i\" which is always true, or just remove the check.\n            # Actually, the logic is: we find a pair (j, i) with j < i.\n            # We want the lexicographically first pair.\n            # Is the first pair we find in this order the lexicographically first?\n            # We iterate i from 0.\n            # When i=1, we find j=0. Pair (0, 1).\n            # Can there be a pair (0, k) with k > 1?\n            # If there was a pair (0, k), then at i=k, we would have seen 0 at index 0.\n            # But we are at i=1 now. We found (0, 1).\n            # Is (0, 1) better than (0, k)? Yes, because 1 < k.\n            # So the first pair we find with the smallest i (which is j in the pair) is the best?\n            # Wait. We want to minimize the first index of the pair.\n            # Let the pair be (a, b) with a < b. We want min a, then min b.\n            # In our loop, when we are at i, we find a pair (j, i) where j < i.\n            # The first index is j.\n            # We want to minimize j.\n            # Since j is an index where nums[j] + nums[i] == target.\n            # If we find a match at i=1 with j=0, the pair is (0, 1). First index is 0.\n            # Could there be a pair with first index 0 and second index < 1? No, because indices are distinct integers.\n            # So (0, 1) is the best possible starting with 0.\n            # What if we didn't find a match at i=1? Then we continue.\n            # Suppose at i=2 we find j=0. Pair (0, 2). First index 0.\n            # Compare (0, 1) and (0, 2). (0, 1) is better.\n            # So if we find a match at i=1, we return it immediately?\n            # Yes, because any future match will have a second index > 1 (since i increases).\n            # If the first index is the same (0), the second index will be larger, so lexicographically larger.\n            # If the first index is larger (e.g., 1), then it's lexicographically larger than any pair starting with 0.\n            # So the strategy: iterate i from 0. If we find a complement at j < i, return [j, i].\n            # This guarantees the smallest possible first index j encountered so far?\n            # Wait. Suppose nums = [1, 2, 3, 4], target = 5.\n            # i=0, num=1, comp=4. seen={1:0}.\n            # i=1, num=2, comp=3. seen={1:0, 2:1}.\n            # i=2, num=3, comp=2. 2 in seen? Yes, j=1. Pair (1, 2).\n            # i=3, num=4, comp=1. 1 in seen? Yes, j=0. Pair (0, 3).\n            # Which is better? (1, 2) or (0, 3)?\n            # (0, 3) is better because 0 < 1.\n            # My previous logic \"return immediately\" would return (1, 2) which is WRONG.\n            # We need to find the pair with the minimal first index.\n            # If we find multiple pairs, we must choose the one with minimal first index.\n            # If first indices are equal, choose minimal second index.\n            \n            # Correct approach:\n            # We need to find all pairs (j, i) with j < i and nums[j] + nums[i] == target.\n            # Then select the one with min j, then min i.\n            # Since we iterate i from 0 to n-1:\n            # When we are at i, we check if complement exists at some j < i.\n            # If it exists, we have a candidate pair (j, i).\n            # We want to minimize j.\n            # If we find a pair with j=0, that's the best possible first index.\n            # Among pairs with j=0, we want minimal i.\n            # So if we find a pair with j=0, we should check if this i is the smallest i for j=0?\n            # Actually, if we find a pair (0, i), and later we find (0, k) with k > i, then (0, i) is better.\n            # But we iterate i increasing. So the first time we see j=0, that i is the smallest i for that j.\n            # So if we find j=0, we can return immediately?\n            # Wait. What if we find j=1 at i=2, and later j=0 at i=5?\n            # Pair (1, 2) vs (0, 5). (0, 5) is better because 0 < 1.\n            # So we cannot return immediately when we find ANY pair.\n            # We must continue to find if there is a pair with a smaller first index.\n            # But wait. The first index j is determined by the value of the complement.\n            # We want to minimize j.\n            # So we should store the index of each number.\n            # But if a number appears multiple times, which index do we store?\n            # If we store the first occurrence (smallest index), then for a given complement, we get the smallest j.\n            # Let's refine:\n            # We want to find pair (j, i) with j < i, nums[j] + nums[i] == target.\n            # Minimize j, then minimize i.\n            # Strategy:\n            # 1. Iterate i from"
+    },
+    {
+      "role": "user",
+      "content": "Попытка 3: публичные тесты пройдены не полностью.\nИсправьте реализацию. Ниже приведены только публичные тесты.\n- public_01: args=[[2, 7, 11, 15], 9]; ожидалось=[0, 1]; получено=None.\n- public_02: args=[[1, 2, 3], 7]; ожидалось=[-1, -1]; получено=None.\n- public_03: args=[[0, 4, 3, 0], 0]; ожидалось=[0, 3]; получено=None.\n- public_04: args=[[1, 2, 3], 5]; ожидалось=[1, 2]; получено=None.\nСкрытые тесты не запускались в контуре обратной связи и их содержимое недоступно."
+    },
+    {
+      "role": "assistant",
+      "content": "def two_sum(nums: list[int], target: int) -> list[int]:\n    seen = {}  # value -> index\n    n = len(nums)\n    \n    # We need to find the lexicographically first pair (i, j) with i < j.\n    # This means we want to minimize i first, then j.\n    # Let the pair be (a, b) where a < b. We want min a, then min b.\n    # In the loop, we iterate with current index `i`. We look for a complement at some index `j < i`.\n    # If found, the candidate pair is (j, i).\n    # The first index of the pair is `j`.\n    # To minimize the first index `j`, we should prefer smaller `j`.\n    # However, we also need to consider the second index `i`.\n    # If we have two candidates: (j1, i1) and (j2, i2).\n    # If j1 < j2, then (j1, i1) is better regardless of i1 and i2 (since j1 < j2).\n    # If j1 == j2, then we compare i1 and i2. We want min i.\n    \n    # Since we iterate `i` from 0 to n-1, the `i` in the pair (j, i) is increasing.\n    # But `j` is the index stored in the dictionary.\n    # If we store the *first* occurrence of a number, then for a given complement, `j` is minimized.\n    # So, if we find a complement, the `j` we get is the smallest possible index for that value.\n    # Let's trace:\n    # nums = [0, 4, 3, 0], target = 0.\n    # i=0, val=0, comp=0. seen is empty. seen[0] = 0.\n    # i=1, val=4, comp=-4. not in seen. seen[4] = 1.\n    # i=2, val=3, comp=-3. not in seen. seen[3] = 2.\n    # i=3, val=0, comp=0. 0 in seen? Yes, j=0.\n    # Candidate pair: (j, i) = (0, 3).\n    # Is this the best?\n    # We want min first index. Here first index is 0. Can we get a pair starting with 0 with a smaller second index?\n    # The second index must be > 0. The smallest possible second index > 0 is 1.\n    # Is there a pair (0, 1)? nums[0] + nums[1] = 0 + 4 = 4 != 0. No.\n    # Is there a pair (0, 2)? nums[0] + nums[2] = 0 + 3 = 3 != 0. No.\n    # So (0, 3) is the best pair starting with 0.\n    # Since 0 is the smallest possible index, this is the answer.\n    \n    # What if we have multiple pairs starting with different indices?\n    # Example: nums = [1, 2, 3, 4], target = 5.\n    # i=0, val=1, comp=4. seen={1:0}.\n    # i=1, val=2, comp=3. seen={1:0, 2:1}.\n    # i=2, val=3, comp=2. 2 in seen? Yes, j=1. Candidate (1, 2).\n    # i=3, val=4, comp=1. 1 in seen? Yes, j=0. Candidate (0, 3).\n    # We have candidates (1, 2) and (0, 3).\n    # We want min first index. 0 < 1. So (0, 3) is better.\n    # But we found (1, 2) first in the loop.\n    # So we cannot return immediately. We must collect all candidates or rethink the strategy.\n    \n    # Strategy Refined:\n    # We want to find the pair (a, b) with a < b such that nums[a] + nums[b] == target.\n    # We want to minimize a, then b.\n    # Let's iterate `a` from 0 to n-1.\n    # For a fixed `a`, we want the smallest `b > a` such that nums[b] == target - nums[a].\n    # If we can find such a `b`, then (a, b) is a candidate.\n    # Since we iterate `a` increasing, the first `a` for which we find a valid `b` will give the minimal `a`.\n    # Among pairs with the same minimal `a`, we want the minimal `b`.\n    # Since we iterate `b` from `a+1` to `n-1`, the first `b` we find is the minimal `b` for that `a`.\n    # So the algorithm is:\n    # Iterate `a` from 0 to n-1.\n    #   Iterate `b` from `a+1` to n-1.\n    #     If nums[a] + nums[b] == target, return [a, b].\n    # This is O(n^2), which is too slow for n=200,000.\n    \n    # We need an O(n) approach.\n    # The constraint is to minimize `a` (the first index), then `b`.\n    # Let's reconsider the dictionary approach.\n    # We want to find the pair (a, b) with minimal `a`.\n    # If there are multiple pairs with the same minimal `a`, we want minimal `b`.\n    # Suppose the minimal possible `a` is `a_min`.\n    # Then there exists some `b > a_min` such that nums[a_min] + nums[b] == target.\n    # To minimize `b`, we need the smallest `b > a_min` satisfying the condition.\n    # This suggests we should check for each `a` if there is a `b > a` with the required value.\n    # But checking all `b` is slow.\n    # However, we can pre-process or use the dictionary differently.\n    \n    # Let's store the index of each number.\n    # If a number appears multiple times, which index do we store?\n    # If we store the *largest* index for each number, does that help?\n    # Or maybe we don't need to store all.\n    \n    # Let's try this:\n    # We want to find the pair (a, b) with minimal `a`.\n    # Iterate `a` from 0 to n-1.\n    # We need to know if there exists a `b > a` such that nums[b] == target - nums[a].\n    # If we maintain a set of indices for each value, we can find the smallest index > `a`.\n    # But building a full map of lists might be memory heavy or slow if many duplicates.\n    # However, n is 200,000. A dictionary mapping value to a list of indices is feasible.\n    # But we want to avoid O(n) per `a`.\n    \n    # Alternative approach:\n    # We want to minimize `a`.\n    # Let's iterate `a` from 0 to n-1.\n    # For the current `a`, we want the smallest `b > a` such that nums[b] == target - nums[a].\n    # If we have a dictionary `last_index` mapping value -> largest index seen so far? No.\n    # If we have a dictionary `first_index` mapping value -> smallest index seen so far?\n    # If we iterate `a` from 0 to n-1, and we want to check if `target - nums[a]` exists at some `b > a`.\n    # If we store the *largest* index for each value encountered so far, that doesn't help for `b > a`.\n    # We need to know if the value exists at an index *greater* than `a`.\n    # This implies we need to look ahead or process in a different order.\n    \n    # Wait, the standard two-sum with hash map finds *a* pair, not necessarily the lexicographically first one.\n    # The standard approach: iterate `i`, check `target - nums[i]` in map. If found, return `(map[val], i)`.\n    # This returns the pair with the smallest `i` (the second element of the pair) such that a complement exists before it.\n    # Let the returned pair be `(j, i)`. Here `j < i`.\n    # The standard approach minimizes `i` (the second index).\n    # But we want to minimize `j` (the first index).\n    # Example: nums = [1, 2, 3, 4], target = 5.\n    # Standard approach:\n    # i=0, val=1, comp=4. map={1:"
+    },
+    {
+      "role": "user",
+      "content": "Попытка 4: публичные тесты пройдены не полностью.\nИсправьте реализацию. Ниже приведены только публичные тесты.\n- public_01: args=[[2, 7, 11, 15], 9]; ожидалось=[0, 1]; получено=None.\n- public_02: args=[[1, 2, 3], 7]; ожидалось=[-1, -1]; получено=None.\n- public_03: args=[[0, 4, 3, 0], 0]; ожидалось=[0, 3]; получено=None.\n- public_04: args=[[1, 2, 3], 5]; ожидалось=[1, 2]; получено=None.\nСкрытые тесты не запускались в контуре обратной связи и их содержимое недоступно."
+    },
+    {
+      "role": "assistant",
+      "content": "def two_sum(nums: list[int], target: int) -> list[int]:\n    n = len(nums)\n    # We need to find the lexicographically first pair (i, j) with i < j.\n    # This means we want to minimize i first, then j.\n    # Let the pair be (a, b) where a < b. We want min a, then min b.\n    # Strategy:\n    # 1. Iterate `a` from 0 to n-1.\n    # 2. For a fixed `a`, we want the smallest `b > a` such that nums[b] == target - nums[a].\n    # 3. To do this efficiently, we can pre-process the array to store the indices of each value.\n    #    Specifically, for each value, we store a sorted list of indices where it appears.\n    #    Then for a given `a` and required value `v = target - nums[a]`, we can use binary search\n    #    (bisect_right) to find the smallest index `b` in the list of indices for `v` such that `b > a`.\n    # 4. If such a `b` exists, then (a, b) is a valid pair. Since we iterate `a` from 0,\n    #    the first such pair we find will have the minimal `a`.\n    #    Among pairs with the same minimal `a`, the binary search gives the minimal `b`.\n    #    Therefore, the first pair we find is the lexicographically first one.\n    \n    # Pre-process: value -> list of indices\n    from collections import defaultdict\n    import bisect\n    \n    indices_map = defaultdict(list)\n    for idx, val in enumerate(nums):\n        indices_map[val].append(idx)\n    \n    # Iterate a from 0 to n-1\n    for a in range(n):\n        needed = target - nums[a]\n        if needed in indices_map:\n            # Find the smallest index b in indices_map[needed] such that b > a\n            # bisect_right returns the insertion point to maintain order.\n            # All elements to the left are <= a. Elements to the right are > a.\n            # We want the first element > a.\n            idx_list = indices_map[needed]\n            # bisect_right returns the index in idx_list where all elements to the left are <= a.\n            # So idx_list[pos] will be the first element > a.\n            pos = bisect.bisect_right(idx_list, a)\n            if pos < len(idx_list):\n                b = idx_list[pos]\n                # We know b > a because pos is the insertion point after all elements <= a.\n                # And since a is an index, and we are looking for b > a, this works.\n                # Wait, is it guaranteed that b > a?\n                # bisect_right returns an insertion point i such that all e in list[:i] have e <= x.\n                # So list[i] > x (if i < len(list)).\n                # Here x = a. So list[pos] > a.\n                # So b > a is guaranteed.\n                return [a, b]\n    \n    return [-1, -1]"
+    },
+    {
+      "role": "user",
+      "content": "Попытка 5: все публичные тесты пройдены. Результаты скрытых тестов не раскрываются. Публичная проверка завершена успешно."
+    }
+  ],
+  "created_at": "2026-12-13T14:43:24.662099+00:00",
+  "stopped_early": true,
+  "stop_reason": "public_tests_passed"
+}
