@@ -1,0 +1,756 @@
+{
+  "task_id": "T19",
+  "mode": "independent",
+  "config_hash": "27ebb44887605b96979d72141e924263bb246a5f96cf2e236b37d4c20856249b",
+  "dataset_hash": "69fd48b5a1fefa9813bfecff006c7aa6ff72c190db4e0483f9af73a296fac76b",
+  "attempts": [
+    {
+      "run_id": "20261213_172550_9eef20",
+      "at": "2026-12-13T14:32:49.026642+00:00",
+      "task_id": "T19",
+      "split": "development",
+      "difficulty": "medium",
+      "provider": "ollama",
+      "model": "qwen3.5:9b",
+      "mode": "independent",
+      "attempt_no": 1,
+      "seed": 20278214,
+      "temperature": 0.2,
+      "top_p": 0.95,
+      "top_k": 20,
+      "num_predict": 2048,
+      "prompt_version": "code-only-v1",
+      "dataset_version": "audited-v2",
+      "prompt_tokens": 240,
+      "completion_tokens": 179,
+      "provider_latency_ms": 3106.92,
+      "model_total_duration_ns": 3104457041,
+      "model_load_duration_ns": 1020958,
+      "execution_latency_ms": 1089.97,
+      "public_execution_latency_ms": 445.08,
+      "hidden_execution_latency_ms": 643.51,
+      "public_peak_rss_kb": 18632,
+      "hidden_peak_rss_kb": 18636,
+      "candidate_valid": true,
+      "validation_error": null,
+      "public_evaluated": true,
+      "hidden_evaluated": true,
+      "public_pass": true,
+      "public_passed_count": 4,
+      "public_total_count": 4,
+      "public_failed_cases": [],
+      "hidden_pass": false,
+      "hidden_passed_count": 7,
+      "hidden_total_count": 8,
+      "hidden_failed_case_ids": [
+        "hidden_04"
+      ],
+      "hidden_status": "evaluated",
+      "api_cost_usd": 0,
+      "raw_response": "def top_k_frequent(nums: list[int], k: int) -> list[int]:\n    if not nums or k <= 0:\n        return []\n    \n    from collections import Counter\n    \n    count = Counter(nums)\n    unique_elements = len(count)\n    \n    if k >= unique_elements:\n        return sorted(count.keys())\n    \n    # Создаем список кортежей (частота, число)\n    freq_items = [(freq, num) for num, freq in count.items()]\n    \n    # Сортируем: сначала по частоте (убывание), затем по числу (возрастание)\n    freq_items.sort(key=lambda x: (-x[0], x[1]))\n    \n    # Берем первые k элементов и извлекаем числа\n    return [num for freq, num in freq_items[:k]]",
+      "candidate_code": "def top_k_frequent(nums: list[int], k: int) -> list[int]:\n    if not nums or k <= 0:\n        return []\n    \n    from collections import Counter\n    \n    count = Counter(nums)\n    unique_elements = len(count)\n    \n    if k >= unique_elements:\n        return sorted(count.keys())\n    \n    # Создаем список кортежей (частота, число)\n    freq_items = [(freq, num) for num, freq in count.items()]\n    \n    # Сортируем: сначала по частоте (убывание), затем по числу (возрастание)\n    freq_items.sort(key=lambda x: (-x[0], x[1]))\n    \n    # Берем первые k элементов и извлекаем числа\n    return [num for freq, num in freq_items[:k]]\n"
+    },
+    {
+      "run_id": "20261213_172550_9eef20",
+      "at": "2026-12-13T14:32:52.796644+00:00",
+      "task_id": "T19",
+      "split": "development",
+      "difficulty": "medium",
+      "provider": "ollama",
+      "model": "qwen3.5:9b",
+      "mode": "independent",
+      "attempt_no": 2,
+      "seed": 20278215,
+      "temperature": 0.2,
+      "top_p": 0.95,
+      "top_k": 20,
+      "num_predict": 2048,
+      "prompt_version": "code-only-v1",
+      "dataset_version": "audited-v2",
+      "prompt_tokens": 240,
+      "completion_tokens": 176,
+      "provider_latency_ms": 2695.33,
+      "model_total_duration_ns": 2692124584,
+      "model_load_duration_ns": 658542,
+      "execution_latency_ms": 1069.53,
+      "public_execution_latency_ms": 428.03,
+      "hidden_execution_latency_ms": 640.14,
+      "public_peak_rss_kb": 18632,
+      "hidden_peak_rss_kb": 18616,
+      "candidate_valid": true,
+      "validation_error": null,
+      "public_evaluated": true,
+      "hidden_evaluated": true,
+      "public_pass": true,
+      "public_passed_count": 4,
+      "public_total_count": 4,
+      "public_failed_cases": [],
+      "hidden_pass": false,
+      "hidden_passed_count": 7,
+      "hidden_total_count": 8,
+      "hidden_failed_case_ids": [
+        "hidden_04"
+      ],
+      "hidden_status": "evaluated",
+      "api_cost_usd": 0,
+      "raw_response": "def top_k_frequent(nums: list[int], k: int) -> list[int]:\n    if not nums or k <= 0:\n        return []\n    \n    from collections import Counter\n    \n    count = Counter(nums)\n    unique_elements = len(count)\n    \n    if k >= unique_elements:\n        return sorted(count.keys())\n    \n    # Создаем список кортежей (число, частота)\n    items = [(num, freq) for num, freq in count.items()]\n    \n    # Сортируем: сначала по частоте (убывание), затем по числу (возрастание)\n    items.sort(key=lambda x: (-x[1], x[0]))\n    \n    # Возвращаем первые k чисел\n    return [item[0] for item in items[:k]]",
+      "candidate_code": "def top_k_frequent(nums: list[int], k: int) -> list[int]:\n    if not nums or k <= 0:\n        return []\n    \n    from collections import Counter\n    \n    count = Counter(nums)\n    unique_elements = len(count)\n    \n    if k >= unique_elements:\n        return sorted(count.keys())\n    \n    # Создаем список кортежей (число, частота)\n    items = [(num, freq) for num, freq in count.items()]\n    \n    # Сортируем: сначала по частоте (убывание), затем по числу (возрастание)\n    items.sort(key=lambda x: (-x[1], x[0]))\n    \n    # Возвращаем первые k чисел\n    return [item[0] for item in items[:k]]\n"
+    },
+    {
+      "run_id": "20261213_172550_9eef20",
+      "at": "2026-12-13T14:32:56.648558+00:00",
+      "task_id": "T19",
+      "split": "development",
+      "difficulty": "medium",
+      "provider": "ollama",
+      "model": "qwen3.5:9b",
+      "mode": "independent",
+      "attempt_no": 3,
+      "seed": 20278216,
+      "temperature": 0.2,
+      "top_p": 0.95,
+      "top_k": 20,
+      "num_predict": 2048,
+      "prompt_version": "code-only-v1",
+      "dataset_version": "audited-v2",
+      "prompt_tokens": 240,
+      "completion_tokens": 179,
+      "provider_latency_ms": 2768.64,
+      "model_total_duration_ns": 2765541500,
+      "model_load_duration_ns": 1195792,
+      "execution_latency_ms": 1080.95,
+      "public_execution_latency_ms": 442.58,
+      "hidden_execution_latency_ms": 637.02,
+      "public_peak_rss_kb": 18624,
+      "hidden_peak_rss_kb": 18616,
+      "candidate_valid": true,
+      "validation_error": null,
+      "public_evaluated": true,
+      "hidden_evaluated": true,
+      "public_pass": true,
+      "public_passed_count": 4,
+      "public_total_count": 4,
+      "public_failed_cases": [],
+      "hidden_pass": false,
+      "hidden_passed_count": 7,
+      "hidden_total_count": 8,
+      "hidden_failed_case_ids": [
+        "hidden_04"
+      ],
+      "hidden_status": "evaluated",
+      "api_cost_usd": 0,
+      "raw_response": "def top_k_frequent(nums: list[int], k: int) -> list[int]:\n    from collections import Counter\n    \n    if not nums or k <= 0:\n        return []\n    \n    count = Counter(nums)\n    unique_elements = len(count)\n    \n    if k >= unique_elements:\n        return sorted(count.keys())\n    \n    # Создаем список кортежей (частота, число)\n    freq_items = [(freq, num) for num, freq in count.items()]\n    \n    # Сортируем: сначала по частоте (убывание), затем по числу (возрастание)\n    freq_items.sort(key=lambda x: (-x[0], x[1]))\n    \n    # Берем первые k элементов и возвращаем только числа\n    return [num for freq, num in freq_items[:k]]",
+      "candidate_code": "def top_k_frequent(nums: list[int], k: int) -> list[int]:\n    from collections import Counter\n    \n    if not nums or k <= 0:\n        return []\n    \n    count = Counter(nums)\n    unique_elements = len(count)\n    \n    if k >= unique_elements:\n        return sorted(count.keys())\n    \n    # Создаем список кортежей (частота, число)\n    freq_items = [(freq, num) for num, freq in count.items()]\n    \n    # Сортируем: сначала по частоте (убывание), затем по числу (возрастание)\n    freq_items.sort(key=lambda x: (-x[0], x[1]))\n    \n    # Берем первые k элементов и возвращаем только числа\n    return [num for freq, num in freq_items[:k]]\n"
+    },
+    {
+      "run_id": "20261213_172550_9eef20",
+      "at": "2026-12-13T14:33:27.279999+00:00",
+      "task_id": "T19",
+      "split": "development",
+      "difficulty": "medium",
+      "provider": "ollama",
+      "model": "qwen3.5:9b",
+      "mode": "independent",
+      "attempt_no": 4,
+      "seed": 20278217,
+      "temperature": 0.2,
+      "top_p": 0.95,
+      "top_k": 20,
+      "num_predict": 2048,
+      "prompt_version": "code-only-v1",
+      "dataset_version": "audited-v2",
+      "prompt_tokens": 240,
+      "completion_tokens": 2048,
+      "provider_latency_ms": 29358.23,
+      "model_total_duration_ns": 29355095375,
+      "model_load_duration_ns": 893834,
+      "execution_latency_ms": 1269.47,
+      "public_execution_latency_ms": 621.68,
+      "hidden_execution_latency_ms": 647.21,
+      "public_peak_rss_kb": 18620,
+      "hidden_peak_rss_kb": 18736,
+      "candidate_valid": true,
+      "validation_error": null,
+      "public_evaluated": true,
+      "hidden_evaluated": true,
+      "public_pass": false,
+      "public_passed_count": 1,
+      "public_total_count": 4,
+      "public_failed_cases": [
+        {
+          "case_id": "public_01",
+          "status": "wrong_answer",
+          "args": [
+            [
+              1,
+              1,
+              1,
+              2,
+              2,
+              3
+            ],
+            2
+          ],
+          "expected": [
+            1,
+            2
+          ],
+          "actual": null,
+          "error_type": null,
+          "error": null
+        },
+        {
+          "case_id": "public_03",
+          "status": "wrong_answer",
+          "args": [
+            [
+              1,
+              1,
+              2,
+              2,
+              3,
+              3
+            ],
+            2
+          ],
+          "expected": [
+            1,
+            2
+          ],
+          "actual": null,
+          "error_type": null,
+          "error": null
+        },
+        {
+          "case_id": "public_04",
+          "status": "wrong_answer",
+          "args": [
+            [
+              9,
+              9,
+              9,
+              1
+            ],
+            1
+          ],
+          "expected": [
+            9
+          ],
+          "actual": null,
+          "error_type": null,
+          "error": null
+        }
+      ],
+      "hidden_pass": false,
+      "hidden_passed_count": 6,
+      "hidden_total_count": 8,
+      "hidden_failed_case_ids": [
+        "hidden_01",
+        "hidden_06"
+      ],
+      "hidden_status": "evaluated",
+      "api_cost_usd": 0,
+      "raw_response": "from collections import Counter\nimport heapq\n\ndef top_k_frequent(nums, k):\n    if not nums or k <= 0:\n        return []\n    \n    count = Counter(nums)\n    unique_elements = len(count)\n    \n    if k >= unique_elements:\n        # Если k больше или равно количеству уникальных элементов,\n        # сортируем все уникальные элементы по частоте (убыванию),\n        # а при равной частоте — по значению (возрастанию).\n        return sorted(count.keys(), key=lambda x: (-count[x], x))\n    \n    # Используем кучу для нахождения k наиболее частых элементов.\n    # Мы хотим, чтобы при равной частоте меньшее число было \"больше\" в куче\n    # (чтобы вытесняться первым при извлечении min-heap), но нам нужно\n    # вернуть их в порядке: сначала по частоте (убыванию), потом по значению (возрастанию).\n    # Поэтому мы будем использовать max-heap для извлечения топ-к, но с ключом,\n    # который учитывает частоту (убывание) и значение (возрастание).\n    # Однако стандартная heapq — это min-heap. Поэтому мы инвертируем частоту.\n    # Ключ для min-heap: (-частота, значение). Тогда при равной частоте меньшее значение будет первым.\n    # Но нам нужно вернуть элементы в порядке: сначала по частоте (убыванию), потом по значению (возрастанию).\n    # Если мы используем min-heap с ключом (-частота, значение), то при извлечении мы получаем\n    # элементы в порядке возрастания этого ключа, то есть сначала меньшие значения при равной частоте,\n    # что соответствует требованию. Но нам нужно получить топ-к, а не все элементы.\n    # Поэтому мы можем использовать heapq.nlargest с ключом, который учитывает частоту (убывание)\n    # и значение (возрастание). Но nlargest сортирует по убыванию ключа.\n    # Поэтому мы можем использовать ключ (-частота, значение) и nlargest, но тогда при равной частоте\n    # большее значение будет первым, что не соответствует требованию.\n    # Вместо этого мы можем использовать heapq.nsmallest с ключом (частота, значение), но тогда\n    # мы получим элементы с наименьшей частотой, что не то, что нам нужно.\n    # Правильный подход: использовать heapq.nlargest с ключом, который инвертирует частоту,\n    # но при равной частоте мы хотим, чтобы меньшее значение было \"меньше\" в смысле сортировки.\n    # Поэтому мы можем использовать ключ (-частота, значение) и nlargest, но тогда при равной частоте\n    # большее значение будет первым, что не соответствует требованию.\n    # Вместо этого мы можем использовать heapq.nsmallest с ключом (частота, значение), но тогда\n    # мы получим элементы с наименьшей частотой, что не то, что нам нужно.\n    # Правильный подход: использовать heapq.nlargest с ключом, который учитывает частоту (убывание)\n    # и значение (возрастание). Но nlargest сортирует по убыванию ключа.\n    # Поэтому мы можем использовать ключ (-частота, значение) и nlargest, но тогда при равной частоте\n    # большее значение будет первым, что не соответствует требованию.\n    # Вместо этого мы можем использовать heapq.nsmallest с ключом (частота, значение), но тогда\n    # мы получим элементы с наименьшей частотой, что не то, что нам нужно.\n    # Правильный подход: использовать heapq.nlargest с ключом, который инвертирует частоту,\n    # но при равной частоте мы хотим, чтобы меньшее значение было \"меньше\" в смысле сортировки.\n    # Поэтому мы можем использовать ключ (-частота, значение) и nlargest, но тогда при равной частоте\n    # большее значение будет первым, что не соответствует требованию.\n    # Вместо этого мы можем использовать heapq.nsmallest с ключом (частота, значение), но тогда\n    # мы получим элементы с наименьшей частотой, что не то, что нам нужно.\n    # Правильный подход: использовать heapq.nlargest с ключом, который учитывает частоту (убывание)\n    # и значение (возрастание). Но nlargest сортирует по убыванию ключа.\n    # Поэтому мы можем использовать ключ (-частота, значение) и nlargest, но тогда при равной частоте\n    # большее значение будет первым, что не соответствует требованию.\n    # Вместо этого мы можем использовать heapq.nsmallest с ключом (частота, значение), но тогда\n    # мы получим элементы с наименьшей частотой, что не то, что нам нужно.\n    # Правильный подход: использовать heapq.nlargest с ключом, который инвертирует частоту,\n    # но при равной частоте мы хотим, чтобы меньшее значение было \"меньше\" в смысле сортировки.\n    # Поэтому мы можем использовать ключ (-частота, значение) и nlargest, но тогда при равной частоте\n    # большее значение будет первым, что не соответствует требованию.\n    # Вместо этого мы можем использовать heapq.nsmallest с ключом (частота, значение), но тогда\n    # мы получим элементы с наименьшей частотой, что не то, что нам нужно.\n    # Правильный подход: использовать heapq.nlargest с ключом, который учитывает частоту (убывание)\n    # и значение (возрастание). Но nlargest сортирует по убыванию ключа.\n    # Поэтому мы можем использовать ключ (-частота, значение) и nlargest, но тогда при равной частоте\n    # большее значение будет первым, что не соответствует требованию.\n    # Вместо этого мы можем использовать heapq.nsmallest с ключом (частота, значение), но тогда\n    # мы получим элементы с наименьшей частотой, что не то, что нам нужно.\n    # Правильный подход: использовать heapq.nlargest с ключом, который инвертирует частоту,\n    # но при равной частоте мы хотим, чтобы меньшее значение было \"меньше\" в смысле сортировки.\n    # Поэтому мы можем использовать ключ (-частота, значение) и nlargest, но тогда при равной частоте\n    # большее значение будет первым, что не соответствует требованию.\n    # Вместо этого мы можем использовать heapq.nsmallest с ключом (частота, значение), но тогда\n    # мы получим элементы с наименьшей частотой, что не то, что нам нужно.\n    # Правильный подход: использовать heapq.nlargest с ключом, который учитывает частоту (убывание)\n    # и значение (возрастание). Но nlargest сортирует по убыванию ключа.\n    # Поэтому мы можем использовать ключ (-частота, значение) и nlargest, но тогда при равной частоте\n    # большее значение будет первым, что не соответствует требованию.\n    # Вместо этого мы можем использовать heapq.nsmallest с ключом (частота, значение), но тогда\n    # мы получим элементы с наименьшей частотой, что не то, что нам нужно.\n    # Правильный подход: использовать heapq.nlargest с ключом, который инвертирует частоту,\n    # но при равной частоте мы хотим, чтобы меньшее значение было \"меньше\" в смысле сортировки.\n    # Поэтому мы можем использовать ключ (-частота, значение) и nlargest, но тогда при равной частоте\n    # большее значение будет первым, что не соответствует требованию.\n    # Вместо этого мы можем использовать heapq.nsmallest с ключом (частота, значение), но тогда\n    # мы получим элементы с наименьшей частотой, что не то, что нам нужно.\n    # Правильный подход: использовать heapq.nlargest с ключом, который учитывает частоту (убывание)\n    # и значение (возрастание). Но nlargest сортирует по убыванию ключа.\n    # Поэтому мы можем использовать ключ (-частота, значение) и nlargest, но тогда при равной частоте\n    # большее значение будет первым, что не соответствует требованию.\n    # Вместо этого мы можем использовать heapq.nsmallest с ключом (частота, значение), но тогда\n    # мы получим элементы с наименьшей частотой, что не то, что нам нужно.\n    # Правильный подход: использовать heapq.nlargest с ключом, который инвертирует частоту,\n    # но при равной частоте мы хотим, чтобы меньшее значение было \"меньше\" в смысле сортировки.\n    # Поэтому мы можем использовать ключ (-частота, значение) и nlargest, но тогда при равной частоте\n    # большее значение будет первым, что не соответствует требованию.\n    # Вместо этого мы можем использовать heapq.nsmallest с ключом (частота, значение",
+      "candidate_code": "from collections import Counter\nimport heapq\n\ndef top_k_frequent(nums, k):\n    if not nums or k <= 0:\n        return []\n    \n    count = Counter(nums)\n    unique_elements = len(count)\n    \n    if k >= unique_elements:\n        # Если k больше или равно количеству уникальных элементов,\n        # сортируем все уникальные элементы по частоте (убыванию),\n        # а при равной частоте — по значению (возрастанию).\n        return sorted(count.keys(), key=lambda x: (-count[x], x))\n    \n    # Используем кучу для нахождения k наиболее частых элементов.\n    # Мы хотим, чтобы при равной частоте меньшее число было \"больше\" в куче\n    # (чтобы вытесняться первым при извлечении min-heap), но нам нужно\n    # вернуть их в порядке: сначала по частоте (убыванию), потом по значению (возрастанию).\n    # Поэтому мы будем использовать max-heap для извлечения топ-к, но с ключом,\n    # который учитывает частоту (убывание) и значение (возрастание).\n    # Однако стандартная heapq — это min-heap. Поэтому мы инвертируем частоту.\n    # Ключ для min-heap: (-частота, значение). Тогда при равной частоте меньшее значение будет первым.\n    # Но нам нужно вернуть элементы в порядке: сначала по частоте (убыванию), потом по значению (возрастанию).\n    # Если мы используем min-heap с ключом (-частота, значение), то при извлечении мы получаем\n    # элементы в порядке возрастания этого ключа, то есть сначала меньшие значения при равной частоте,\n    # что соответствует требованию. Но нам нужно получить топ-к, а не все элементы.\n    # Поэтому мы можем использовать heapq.nlargest с ключом, который учитывает частоту (убывание)\n    # и значение (возрастание). Но nlargest сортирует по убыванию ключа.\n    # Поэтому мы можем использовать ключ (-частота, значение) и nlargest, но тогда при равной частоте\n    # большее значение будет первым, что не соответствует требованию.\n    # Вместо этого мы можем использовать heapq.nsmallest с ключом (частота, значение), но тогда\n    # мы получим элементы с наименьшей частотой, что не то, что нам нужно.\n    # Правильный подход: использовать heapq.nlargest с ключом, который инвертирует частоту,\n    # но при равной частоте мы хотим, чтобы меньшее значение было \"меньше\" в смысле сортировки.\n    # Поэтому мы можем использовать ключ (-частота, значение) и nlargest, но тогда при равной частоте\n    # большее значение будет первым, что не соответствует требованию.\n    # Вместо этого мы можем использовать heapq.nsmallest с ключом (частота, значение), но тогда\n    # мы получим элементы с наименьшей частотой, что не то, что нам нужно.\n    # Правильный подход: использовать heapq.nlargest с ключом, который учитывает частоту (убывание)\n    # и значение (возрастание). Но nlargest сортирует по убыванию ключа.\n    # Поэтому мы можем использовать ключ (-частота, значение) и nlargest, но тогда при равной частоте\n    # большее значение будет первым, что не соответствует требованию.\n    # Вместо этого мы можем использовать heapq.nsmallest с ключом (частота, значение), но тогда\n    # мы получим элементы с наименьшей частотой, что не то, что нам нужно.\n    # Правильный подход: использовать heapq.nlargest с ключом, который инвертирует частоту,\n    # но при равной частоте мы хотим, чтобы меньшее значение было \"меньше\" в смысле сортировки.\n    # Поэтому мы можем использовать ключ (-частота, значение) и nlargest, но тогда при равной частоте\n    # большее значение будет первым, что не соответствует требованию.\n    # Вместо этого мы можем использовать heapq.nsmallest с ключом (частота, значение), но тогда\n    # мы получим элементы с наименьшей частотой, что не то, что нам нужно.\n    # Правильный подход: использовать heapq.nlargest с ключом, который учитывает частоту (убывание)\n    # и значение (возрастание). Но nlargest сортирует по убыванию ключа.\n    # Поэтому мы можем использовать ключ (-частота, значение) и nlargest, но тогда при равной частоте\n    # большее значение будет первым, что не соответствует требованию.\n    # Вместо этого мы можем использовать heapq.nsmallest с ключом (частота, значение), но тогда\n    # мы получим элементы с наименьшей частотой, что не то, что нам нужно.\n    # Правильный подход: использовать heapq.nlargest с ключом, который инвертирует частоту,\n    # но при равной частоте мы хотим, чтобы меньшее значение было \"меньше\" в смысле сортировки.\n    # Поэтому мы можем использовать ключ (-частота, значение) и nlargest, но тогда при равной частоте\n    # большее значение будет первым, что не соответствует требованию.\n    # Вместо этого мы можем использовать heapq.nsmallest с ключом (частота, значение), но тогда\n    # мы получим элементы с наименьшей частотой, что не то, что нам нужно.\n    # Правильный подход: использовать heapq.nlargest с ключом, который учитывает частоту (убывание)\n    # и значение (возрастание). Но nlargest сортирует по убыванию ключа.\n    # Поэтому мы можем использовать ключ (-частота, значение) и nlargest, но тогда при равной частоте\n    # большее значение будет первым, что не соответствует требованию.\n    # Вместо этого мы можем использовать heapq.nsmallest с ключом (частота, значение), но тогда\n    # мы получим элементы с наименьшей частотой, что не то, что нам нужно.\n    # Правильный подход: использовать heapq.nlargest с ключом, который инвертирует частоту,\n    # но при равной частоте мы хотим, чтобы меньшее значение было \"меньше\" в смысле сортировки.\n    # Поэтому мы можем использовать ключ (-частота, значение) и nlargest, но тогда при равной частоте\n    # большее значение будет первым, что не соответствует требованию.\n    # Вместо этого мы можем использовать heapq.nsmallest с ключом (частота, значение), но тогда\n    # мы получим элементы с наименьшей частотой, что не то, что нам нужно.\n    # Правильный подход: использовать heapq.nlargest с ключом, который учитывает частоту (убывание)\n    # и значение (возрастание). Но nlargest сортирует по убыванию ключа.\n    # Поэтому мы можем использовать ключ (-частота, значение) и nlargest, но тогда при равной частоте\n    # большее значение будет первым, что не соответствует требованию.\n    # Вместо этого мы можем использовать heapq.nsmallest с ключом (частота, значение), но тогда\n    # мы получим элементы с наименьшей частотой, что не то, что нам нужно.\n    # Правильный подход: использовать heapq.nlargest с ключом, который инвертирует частоту,\n    # но при равной частоте мы хотим, чтобы меньшее значение было \"меньше\" в смысле сортировки.\n    # Поэтому мы можем использовать ключ (-частота, значение) и nlargest, но тогда при равной частоте\n    # большее значение будет первым, что не соответствует требованию.\n    # Вместо этого мы можем использовать heapq.nsmallest с ключом (частота, значение), но тогда\n    # мы получим элементы с наименьшей частотой, что не то, что нам нужно.\n    # Правильный подход: использовать heapq.nlargest с ключом, который учитывает частоту (убывание)\n    # и значение (возрастание). Но nlargest сортирует по убыванию ключа.\n    # Поэтому мы можем использовать ключ (-частота, значение) и nlargest, но тогда при равной частоте\n    # большее значение будет первым, что не соответствует требованию.\n    # Вместо этого мы можем использовать heapq.nsmallest с ключом (частота, значение), но тогда\n    # мы получим элементы с наименьшей частотой, что не то, что нам нужно.\n    # Правильный подход: использовать heapq.nlargest с ключом, который инвертирует частоту,\n    # но при равной частоте мы хотим, чтобы меньшее значение было \"меньше\" в смысле сортировки.\n    # Поэтому мы можем использовать ключ (-частота, значение) и nlargest, но тогда при равной частоте\n    # большее значение будет первым, что не соответствует требованию.\n    # Вместо этого мы можем использовать heapq.nsmallest с ключом (частота, значение\n"
+    },
+    {
+      "run_id": "20261213_172550_9eef20",
+      "at": "2026-12-13T14:33:31.051313+00:00",
+      "task_id": "T19",
+      "split": "development",
+      "difficulty": "medium",
+      "provider": "ollama",
+      "model": "qwen3.5:9b",
+      "mode": "independent",
+      "attempt_no": 5,
+      "seed": 20278218,
+      "temperature": 0.2,
+      "top_p": 0.95,
+      "top_k": 20,
+      "num_predict": 2048,
+      "prompt_version": "code-only-v1",
+      "dataset_version": "audited-v2",
+      "prompt_tokens": 240,
+      "completion_tokens": 177,
+      "provider_latency_ms": 2663.62,
+      "model_total_duration_ns": 2660253333,
+      "model_load_duration_ns": 1240167,
+      "execution_latency_ms": 1103.75,
+      "public_execution_latency_ms": 464.96,
+      "hidden_execution_latency_ms": 637.44,
+      "public_peak_rss_kb": 18636,
+      "hidden_peak_rss_kb": 18620,
+      "candidate_valid": true,
+      "validation_error": null,
+      "public_evaluated": true,
+      "hidden_evaluated": true,
+      "public_pass": true,
+      "public_passed_count": 4,
+      "public_total_count": 4,
+      "public_failed_cases": [],
+      "hidden_pass": false,
+      "hidden_passed_count": 7,
+      "hidden_total_count": 8,
+      "hidden_failed_case_ids": [
+        "hidden_04"
+      ],
+      "hidden_status": "evaluated",
+      "api_cost_usd": 0,
+      "raw_response": "def top_k_frequent(nums: list[int], k: int) -> list[int]:\n    if not nums or k <= 0:\n        return []\n    \n    from collections import Counter\n    \n    count = Counter(nums)\n    unique_elements = len(count)\n    \n    if k >= unique_elements:\n        return sorted(count.keys())\n    \n    # Создаем список кортежей (частота, число)\n    freq_items = [(freq, num) for num, freq in count.items()]\n    \n    # Сортируем: сначала по частоте (убывание), затем по числу (возрастание)\n    freq_items.sort(key=lambda x: (-x[0], x[1]))\n    \n    # Возвращаем первые k чисел\n    return [num for freq, num in freq_items[:k]]",
+      "candidate_code": "def top_k_frequent(nums: list[int], k: int) -> list[int]:\n    if not nums or k <= 0:\n        return []\n    \n    from collections import Counter\n    \n    count = Counter(nums)\n    unique_elements = len(count)\n    \n    if k >= unique_elements:\n        return sorted(count.keys())\n    \n    # Создаем список кортежей (частота, число)\n    freq_items = [(freq, num) for num, freq in count.items()]\n    \n    # Сортируем: сначала по частоте (убывание), затем по числу (возрастание)\n    freq_items.sort(key=lambda x: (-x[0], x[1]))\n    \n    # Возвращаем первые k чисел\n    return [num for freq, num in freq_items[:k]]\n"
+    },
+    {
+      "run_id": "20261213_172550_9eef20",
+      "at": "2026-12-13T14:33:33.830491+00:00",
+      "task_id": "T19",
+      "split": "development",
+      "difficulty": "medium",
+      "provider": "ollama",
+      "model": "qwen3.5:9b",
+      "mode": "independent",
+      "attempt_no": 6,
+      "seed": 20278219,
+      "temperature": 0.2,
+      "top_p": 0.95,
+      "top_k": 20,
+      "num_predict": 2048,
+      "prompt_version": "code-only-v1",
+      "dataset_version": "audited-v2",
+      "prompt_tokens": 240,
+      "completion_tokens": 109,
+      "provider_latency_ms": 1689.17,
+      "model_total_duration_ns": 1686131875,
+      "model_load_duration_ns": 1477084,
+      "execution_latency_ms": 1085.71,
+      "public_execution_latency_ms": 450.08,
+      "hidden_execution_latency_ms": 634.16,
+      "public_peak_rss_kb": 18632,
+      "hidden_peak_rss_kb": 18636,
+      "candidate_valid": true,
+      "validation_error": null,
+      "public_evaluated": true,
+      "hidden_evaluated": true,
+      "public_pass": true,
+      "public_passed_count": 4,
+      "public_total_count": 4,
+      "public_failed_cases": [],
+      "hidden_pass": true,
+      "hidden_passed_count": 8,
+      "hidden_total_count": 8,
+      "hidden_failed_case_ids": [],
+      "hidden_status": "evaluated",
+      "api_cost_usd": 0,
+      "raw_response": "from collections import Counter\n\ndef top_k_frequent(nums: list[int], k: int) -> list[int]:\n    if not nums or k <= 0:\n        return []\n    \n    count = Counter(nums)\n    # Сортируем по частоте (убывание), затем по значению (возрастание)\n    sorted_items = sorted(count.items(), key=lambda x: (-x[1], x[0]))\n    \n    return [item[0] for item in sorted_items[:k]]",
+      "candidate_code": "from collections import Counter\n\ndef top_k_frequent(nums: list[int], k: int) -> list[int]:\n    if not nums or k <= 0:\n        return []\n    \n    count = Counter(nums)\n    # Сортируем по частоте (убывание), затем по значению (возрастание)\n    sorted_items = sorted(count.items(), key=lambda x: (-x[1], x[0]))\n    \n    return [item[0] for item in sorted_items[:k]]\n"
+    },
+    {
+      "run_id": "20261213_172550_9eef20",
+      "at": "2026-12-13T14:33:37.783137+00:00",
+      "task_id": "T19",
+      "split": "development",
+      "difficulty": "medium",
+      "provider": "ollama",
+      "model": "qwen3.5:9b",
+      "mode": "independent",
+      "attempt_no": 7,
+      "seed": 20278220,
+      "temperature": 0.2,
+      "top_p": 0.95,
+      "top_k": 20,
+      "num_predict": 2048,
+      "prompt_version": "code-only-v1",
+      "dataset_version": "audited-v2",
+      "prompt_tokens": 240,
+      "completion_tokens": 169,
+      "provider_latency_ms": 2848.56,
+      "model_total_duration_ns": 2846189208,
+      "model_load_duration_ns": 851291,
+      "execution_latency_ms": 1099.87,
+      "public_execution_latency_ms": 456.91,
+      "hidden_execution_latency_ms": 641.41,
+      "public_peak_rss_kb": 18632,
+      "hidden_peak_rss_kb": 18620,
+      "candidate_valid": true,
+      "validation_error": null,
+      "public_evaluated": true,
+      "hidden_evaluated": true,
+      "public_pass": false,
+      "public_passed_count": 1,
+      "public_total_count": 4,
+      "public_failed_cases": [
+        {
+          "case_id": "public_01",
+          "status": "wrong_answer",
+          "args": [
+            [
+              1,
+              1,
+              1,
+              2,
+              2,
+              3
+            ],
+            2
+          ],
+          "expected": [
+            1,
+            2
+          ],
+          "actual": [
+            3,
+            2
+          ],
+          "error_type": null,
+          "error": null
+        },
+        {
+          "case_id": "public_03",
+          "status": "wrong_answer",
+          "args": [
+            [
+              1,
+              1,
+              2,
+              2,
+              3,
+              3
+            ],
+            2
+          ],
+          "expected": [
+            1,
+            2
+          ],
+          "actual": [
+            3,
+            2
+          ],
+          "error_type": null,
+          "error": null
+        },
+        {
+          "case_id": "public_04",
+          "status": "wrong_answer",
+          "args": [
+            [
+              9,
+              9,
+              9,
+              1
+            ],
+            1
+          ],
+          "expected": [
+            9
+          ],
+          "actual": [
+            1
+          ],
+          "error_type": null,
+          "error": null
+        }
+      ],
+      "hidden_pass": false,
+      "hidden_passed_count": 6,
+      "hidden_total_count": 8,
+      "hidden_failed_case_ids": [
+        "hidden_01",
+        "hidden_06"
+      ],
+      "hidden_status": "evaluated",
+      "api_cost_usd": 0,
+      "raw_response": "from collections import Counter\nimport heapq\n\ndef top_k_frequent(nums, k):\n    if not nums or k <= 0:\n        return []\n    \n    count = Counter(nums)\n    unique_elements = len(count)\n    \n    if k >= unique_elements:\n        # Отсортируем по частоте (убывание), затем по значению (возрастание)\n        return sorted(count.keys(), key=lambda x: (-count[x], x))\n    \n    # Используем кучу для нахождения k наиболее частых элементов\n    # Ключ сортировки: (-частота, значение)\n    # heapq.nlargest вернет k элементов с наибольшими ключами\n    return heapq.nlargest(k, count.keys(), key=lambda x: (-count[x], x))",
+      "candidate_code": "from collections import Counter\nimport heapq\n\ndef top_k_frequent(nums, k):\n    if not nums or k <= 0:\n        return []\n    \n    count = Counter(nums)\n    unique_elements = len(count)\n    \n    if k >= unique_elements:\n        # Отсортируем по частоте (убывание), затем по значению (возрастание)\n        return sorted(count.keys(), key=lambda x: (-count[x], x))\n    \n    # Используем кучу для нахождения k наиболее частых элементов\n    # Ключ сортировки: (-частота, значение)\n    # heapq.nlargest вернет k элементов с наибольшими ключами\n    return heapq.nlargest(k, count.keys(), key=lambda x: (-count[x], x))\n"
+    },
+    {
+      "run_id": "20261213_172550_9eef20",
+      "at": "2026-12-13T14:33:43.371904+00:00",
+      "task_id": "T19",
+      "split": "development",
+      "difficulty": "medium",
+      "provider": "ollama",
+      "model": "qwen3.5:9b",
+      "mode": "independent",
+      "attempt_no": 8,
+      "seed": 20278221,
+      "temperature": 0.2,
+      "top_p": 0.95,
+      "top_k": 20,
+      "num_predict": 2048,
+      "prompt_version": "code-only-v1",
+      "dataset_version": "audited-v2",
+      "prompt_tokens": 240,
+      "completion_tokens": 282,
+      "provider_latency_ms": 4499.37,
+      "model_total_duration_ns": 4497088750,
+      "model_load_duration_ns": 1028000,
+      "execution_latency_ms": 1086.66,
+      "public_execution_latency_ms": 442.95,
+      "hidden_execution_latency_ms": 642.8,
+      "public_peak_rss_kb": 18636,
+      "hidden_peak_rss_kb": 18636,
+      "candidate_valid": true,
+      "validation_error": null,
+      "public_evaluated": true,
+      "hidden_evaluated": true,
+      "public_pass": true,
+      "public_passed_count": 4,
+      "public_total_count": 4,
+      "public_failed_cases": [],
+      "hidden_pass": false,
+      "hidden_passed_count": 5,
+      "hidden_total_count": 8,
+      "hidden_failed_case_ids": [
+        "hidden_01",
+        "hidden_04",
+        "hidden_06"
+      ],
+      "hidden_status": "evaluated",
+      "api_cost_usd": 0,
+      "raw_response": "from collections import Counter\nimport heapq\n\ndef top_k_frequent(nums, k):\n    if not nums or k <= 0:\n        return []\n    \n    count = Counter(nums)\n    unique_elements = len(count)\n    \n    if k >= unique_elements:\n        return sorted(count.keys())\n    \n    # Используем кучу для нахождения k наиболее частых элементов\n    # При равной частоте меньший элемент должен идти раньше\n    # Поэтому сортируем по (-частота, значение)\n    heap = []\n    \n    for num, freq in count.items():\n        if len(heap) < k:\n            heapq.heappush(heap, (freq, num))\n        else:\n            # Если текущий элемент имеет большую частоту, чем минимальный в куче\n            # или равную частоту, но меньшее значение (что даст приоритет меньшему числу)\n            if freq > heap[0][0] or (freq == heap[0][0] and num < heap[0][1]):\n                heapq.heapreplace(heap, (freq, num))\n    \n    # Извлекаем элементы из кучи и сортируем их по возрастанию значения\n    result = [num for freq, num in heap]\n    result.sort()\n    \n    return result",
+      "candidate_code": "from collections import Counter\nimport heapq\n\ndef top_k_frequent(nums, k):\n    if not nums or k <= 0:\n        return []\n    \n    count = Counter(nums)\n    unique_elements = len(count)\n    \n    if k >= unique_elements:\n        return sorted(count.keys())\n    \n    # Используем кучу для нахождения k наиболее частых элементов\n    # При равной частоте меньший элемент должен идти раньше\n    # Поэтому сортируем по (-частота, значение)\n    heap = []\n    \n    for num, freq in count.items():\n        if len(heap) < k:\n            heapq.heappush(heap, (freq, num))\n        else:\n            # Если текущий элемент имеет большую частоту, чем минимальный в куче\n            # или равную частоту, но меньшее значение (что даст приоритет меньшему числу)\n            if freq > heap[0][0] or (freq == heap[0][0] and num < heap[0][1]):\n                heapq.heapreplace(heap, (freq, num))\n    \n    # Извлекаем элементы из кучи и сортируем их по возрастанию значения\n    result = [num for freq, num in heap]\n    result.sort()\n    \n    return result\n"
+    },
+    {
+      "run_id": "20261213_172550_9eef20",
+      "at": "2026-12-13T14:33:47.305486+00:00",
+      "task_id": "T19",
+      "split": "development",
+      "difficulty": "medium",
+      "provider": "ollama",
+      "model": "qwen3.5:9b",
+      "mode": "independent",
+      "attempt_no": 9,
+      "seed": 20278222,
+      "temperature": 0.2,
+      "top_p": 0.95,
+      "top_k": 20,
+      "num_predict": 2048,
+      "prompt_version": "code-only-v1",
+      "dataset_version": "audited-v2",
+      "prompt_tokens": 240,
+      "completion_tokens": 170,
+      "provider_latency_ms": 2841.86,
+      "model_total_duration_ns": 2839368459,
+      "model_load_duration_ns": 988042,
+      "execution_latency_ms": 1088.64,
+      "public_execution_latency_ms": 451.48,
+      "hidden_execution_latency_ms": 636.17,
+      "public_peak_rss_kb": 18632,
+      "hidden_peak_rss_kb": 18628,
+      "candidate_valid": true,
+      "validation_error": null,
+      "public_evaluated": true,
+      "hidden_evaluated": true,
+      "public_pass": false,
+      "public_passed_count": 1,
+      "public_total_count": 4,
+      "public_failed_cases": [
+        {
+          "case_id": "public_01",
+          "status": "wrong_answer",
+          "args": [
+            [
+              1,
+              1,
+              1,
+              2,
+              2,
+              3
+            ],
+            2
+          ],
+          "expected": [
+            1,
+            2
+          ],
+          "actual": [
+            3,
+            2
+          ],
+          "error_type": null,
+          "error": null
+        },
+        {
+          "case_id": "public_03",
+          "status": "wrong_answer",
+          "args": [
+            [
+              1,
+              1,
+              2,
+              2,
+              3,
+              3
+            ],
+            2
+          ],
+          "expected": [
+            1,
+            2
+          ],
+          "actual": [
+            3,
+            2
+          ],
+          "error_type": null,
+          "error": null
+        },
+        {
+          "case_id": "public_04",
+          "status": "wrong_answer",
+          "args": [
+            [
+              9,
+              9,
+              9,
+              1
+            ],
+            1
+          ],
+          "expected": [
+            9
+          ],
+          "actual": [
+            1
+          ],
+          "error_type": null,
+          "error": null
+        }
+      ],
+      "hidden_pass": false,
+      "hidden_passed_count": 6,
+      "hidden_total_count": 8,
+      "hidden_failed_case_ids": [
+        "hidden_01",
+        "hidden_06"
+      ],
+      "hidden_status": "evaluated",
+      "api_cost_usd": 0,
+      "raw_response": "from collections import Counter\nimport heapq\n\ndef top_k_frequent(nums, k):\n    if not nums or k <= 0:\n        return []\n    \n    count = Counter(nums)\n    unique_elements = len(count)\n    \n    if k >= unique_elements:\n        # Отсортируем по частоте (убывание), затем по значению (возрастание)\n        return sorted(count.keys(), key=lambda x: (-count[x], x))\n    \n    # Используем кучу для нахождения k наиболее частых элементов\n    # Ключ сортировки: (-частота, значение)\n    # heapq.nlargest вернёт k элементов с наибольшими ключами\n    return heapq.nlargest(k, count.keys(), key=lambda x: (-count[x], x))",
+      "candidate_code": "from collections import Counter\nimport heapq\n\ndef top_k_frequent(nums, k):\n    if not nums or k <= 0:\n        return []\n    \n    count = Counter(nums)\n    unique_elements = len(count)\n    \n    if k >= unique_elements:\n        # Отсортируем по частоте (убывание), затем по значению (возрастание)\n        return sorted(count.keys(), key=lambda x: (-count[x], x))\n    \n    # Используем кучу для нахождения k наиболее частых элементов\n    # Ключ сортировки: (-частота, значение)\n    # heapq.nlargest вернёт k элементов с наибольшими ключами\n    return heapq.nlargest(k, count.keys(), key=lambda x: (-count[x], x))\n"
+    },
+    {
+      "run_id": "20261213_172550_9eef20",
+      "at": "2026-12-13T14:33:51.943032+00:00",
+      "task_id": "T19",
+      "split": "development",
+      "difficulty": "medium",
+      "provider": "ollama",
+      "model": "qwen3.5:9b",
+      "mode": "independent",
+      "attempt_no": 10,
+      "seed": 20278223,
+      "temperature": 0.2,
+      "top_p": 0.95,
+      "top_k": 20,
+      "num_predict": 2048,
+      "prompt_version": "code-only-v1",
+      "dataset_version": "audited-v2",
+      "prompt_tokens": 240,
+      "completion_tokens": 214,
+      "provider_latency_ms": 3543.57,
+      "model_total_duration_ns": 3540885250,
+      "model_load_duration_ns": 1129125,
+      "execution_latency_ms": 1090.16,
+      "public_execution_latency_ms": 447.71,
+      "hidden_execution_latency_ms": 640.81,
+      "public_peak_rss_kb": 18632,
+      "hidden_peak_rss_kb": 18632,
+      "candidate_valid": true,
+      "validation_error": null,
+      "public_evaluated": true,
+      "hidden_evaluated": true,
+      "public_pass": false,
+      "public_passed_count": 1,
+      "public_total_count": 4,
+      "public_failed_cases": [
+        {
+          "case_id": "public_01",
+          "status": "wrong_answer",
+          "args": [
+            [
+              1,
+              1,
+              1,
+              2,
+              2,
+              3
+            ],
+            2
+          ],
+          "expected": [
+            1,
+            2
+          ],
+          "actual": [
+            3,
+            2
+          ],
+          "error_type": null,
+          "error": null
+        },
+        {
+          "case_id": "public_03",
+          "status": "wrong_answer",
+          "args": [
+            [
+              1,
+              1,
+              2,
+              2,
+              3,
+              3
+            ],
+            2
+          ],
+          "expected": [
+            1,
+            2
+          ],
+          "actual": [
+            3,
+            2
+          ],
+          "error_type": null,
+          "error": null
+        },
+        {
+          "case_id": "public_04",
+          "status": "wrong_answer",
+          "args": [
+            [
+              9,
+              9,
+              9,
+              1
+            ],
+            1
+          ],
+          "expected": [
+            9
+          ],
+          "actual": [
+            1
+          ],
+          "error_type": null,
+          "error": null
+        }
+      ],
+      "hidden_pass": false,
+      "hidden_passed_count": 5,
+      "hidden_total_count": 8,
+      "hidden_failed_case_ids": [
+        "hidden_01",
+        "hidden_04",
+        "hidden_06"
+      ],
+      "hidden_status": "evaluated",
+      "api_cost_usd": 0,
+      "raw_response": "from collections import Counter\nimport heapq\n\ndef top_k_frequent(nums, k):\n    if not nums or k <= 0:\n        return []\n    \n    count = Counter(nums)\n    unique_elements = len(count)\n    \n    if k >= unique_elements:\n        return sorted(count.keys())\n    \n    # Используем кучу для нахождения k наиболее частых элементов\n    # При равной частоте меньший элемент должен быть раньше, поэтому сортируем по (-частота, значение)\n    # Но так как нам нужно вернуть k элементов, а не все, используем heapq.nlargest\n    # nlargest с ключом (-частота, значение) даст нам элементы с наибольшей частотой,\n    # а при равной частоте - с меньшим значением (так как сортировка по второму элементу ключа)\n    return [x for x, _ in heapq.nlargest(k, count.items(), key=lambda item: (-item[1], item[0]))]",
+      "candidate_code": "from collections import Counter\nimport heapq\n\ndef top_k_frequent(nums, k):\n    if not nums or k <= 0:\n        return []\n    \n    count = Counter(nums)\n    unique_elements = len(count)\n    \n    if k >= unique_elements:\n        return sorted(count.keys())\n    \n    # Используем кучу для нахождения k наиболее частых элементов\n    # При равной частоте меньший элемент должен быть раньше, поэтому сортируем по (-частота, значение)\n    # Но так как нам нужно вернуть k элементов, а не все, используем heapq.nlargest\n    # nlargest с ключом (-частота, значение) даст нам элементы с наибольшей частотой,\n    # а при равной частоте - с меньшим значением (так как сортировка по второму элементу ключа)\n    return [x for x, _ in heapq.nlargest(k, count.items(), key=lambda item: (-item[1], item[0]))]\n"
+    }
+  ],
+  "feedback_history": [],
+  "messages": [],
+  "created_at": "2026-12-13T14:32:44.828799+00:00"
+}

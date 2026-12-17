@@ -1,0 +1,56 @@
+[
+  {
+    "blind_trace": "00000000000000000000000000000001",
+    "source_trace_id": "7d1e214fd40a6116783e36af3c59fb7d",
+    "task_id": "T44",
+    "split": "heldout",
+    "mode": "independent",
+    "repeat_no": 1,
+    "solve_at_10": true
+  },
+  {
+    "blind_trace": "00000000000000000000000000000002",
+    "source_trace_id": "72e32010f9b501b9814a1e1268169648",
+    "task_id": "T24",
+    "split": "development",
+    "mode": "feedback",
+    "repeat_no": 2,
+    "solve_at_10": true
+  },
+  {
+    "blind_trace": "00000000000000000000000000000003",
+    "source_trace_id": "69145815a9b8fac118b4e1e1781881e3",
+    "task_id": "T40",
+    "split": "heldout",
+    "mode": "independent",
+    "repeat_no": 2,
+    "solve_at_10": true
+  },
+  {
+    "blind_trace": "00000000000000000000000000000004",
+    "source_trace_id": "eb2cc3588173a7169ca41819017a7010",
+    "task_id": "T15",
+    "split": "development",
+    "mode": "independent",
+    "repeat_no": 1,
+    "solve_at_10": false
+  },
+  {
+    "blind_trace": "00000000000000000000000000000005",
+    "source_trace_id": "f66ec7fc9c954a5246c695961ff6ef8c",
+    "task_id": "T15",
+    "split": "development",
+    "mode": "independent",
+    "repeat_no": 3,
+    "solve_at_10": false
+  },
+  {
+    "blind_trace": "00000000000000000000000000000006",
+    "source_trace_id": "d981ef47cc04433b43448c50537d2553",
+    "task_id": "T25",
+    "split": "development",
+    "mode": "independent",
+    "repeat_no": 2,
+    "solve_at_10": false
+  }
+]

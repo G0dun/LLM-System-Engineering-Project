@@ -1,0 +1,76 @@
+{
+  "task_id": "T21",
+  "mode": "feedback",
+  "config_hash": "27ebb44887605b96979d72141e924263bb246a5f96cf2e236b37d4c20856249b",
+  "dataset_hash": "69fd48b5a1fefa9813bfecff006c7aa6ff72c190db4e0483f9af73a296fac76b",
+  "attempts": [
+    {
+      "run_id": "20261213_172550_9eef20",
+      "at": "2026-12-13T14:45:53.384633+00:00",
+      "task_id": "T21",
+      "split": "development",
+      "difficulty": "hard",
+      "provider": "ollama",
+      "model": "qwen3.5:9b",
+      "mode": "feedback",
+      "attempt_no": 1,
+      "seed": 20280214,
+      "temperature": 0.2,
+      "top_p": 0.95,
+      "top_k": 20,
+      "num_predict": 2048,
+      "prompt_version": "code-only-v1",
+      "dataset_version": "audited-v2",
+      "prompt_tokens": 220,
+      "completion_tokens": 280,
+      "provider_latency_ms": 3993.45,
+      "model_total_duration_ns": 3990615958,
+      "model_load_duration_ns": 885833,
+      "execution_latency_ms": 1312.33,
+      "public_execution_latency_ms": 454.29,
+      "hidden_execution_latency_ms": 856.55,
+      "public_peak_rss_kb": 18768,
+      "hidden_peak_rss_kb": 18684,
+      "candidate_valid": true,
+      "validation_error": null,
+      "public_evaluated": true,
+      "hidden_evaluated": true,
+      "public_pass": true,
+      "public_passed_count": 4,
+      "public_total_count": 4,
+      "public_failed_cases": [],
+      "hidden_pass": true,
+      "hidden_passed_count": 12,
+      "hidden_total_count": 12,
+      "hidden_failed_case_ids": [],
+      "hidden_status": "evaluated",
+      "api_cost_usd": 0,
+      "raw_response": "def spiral_order(matrix):\n    if not matrix or not matrix[0]:\n        return []\n    \n    result = []\n    top, bottom = 0, len(matrix) - 1\n    left, right = 0, len(matrix[0]) - 1\n    \n    while top <= bottom and left <= right:\n        # Traverse from left to right along the top row\n        for col in range(left, right + 1):\n            result.append(matrix[top][col])\n        top += 1\n        \n        # Traverse from top to bottom along the right column\n        for row in range(top, bottom + 1):\n            result.append(matrix[row][right])\n        right -= 1\n        \n        # Check if there's still a valid row to traverse\n        if top <= bottom:\n            # Traverse from right to left along the bottom row\n            for col in range(right, left - 1, -1):\n                result.append(matrix[bottom][col])\n            bottom -= 1\n        \n        # Check if there's still a valid column to traverse\n        if left <= right:\n            # Traverse from bottom to top along the left column\n            for row in range(bottom, top - 1, -1):\n                result.append(matrix[row][left])\n            left += 1\n    \n    return result",
+      "candidate_code": "def spiral_order(matrix):\n    if not matrix or not matrix[0]:\n        return []\n    \n    result = []\n    top, bottom = 0, len(matrix) - 1\n    left, right = 0, len(matrix[0]) - 1\n    \n    while top <= bottom and left <= right:\n        # Traverse from left to right along the top row\n        for col in range(left, right + 1):\n            result.append(matrix[top][col])\n        top += 1\n        \n        # Traverse from top to bottom along the right column\n        for row in range(top, bottom + 1):\n            result.append(matrix[row][right])\n        right -= 1\n        \n        # Check if there's still a valid row to traverse\n        if top <= bottom:\n            # Traverse from right to left along the bottom row\n            for col in range(right, left - 1, -1):\n                result.append(matrix[bottom][col])\n            bottom -= 1\n        \n        # Check if there's still a valid column to traverse\n        if left <= right:\n            # Traverse from bottom to top along the left column\n            for row in range(bottom, top - 1, -1):\n                result.append(matrix[row][left])\n            left += 1\n    \n    return result\n"
+    }
+  ],
+  "feedback_history": [
+    "Попытка 1: все публичные тесты пройдены. Результаты скрытых тестов не раскрываются. Публичная проверка завершена успешно."
+  ],
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are an expert Python 3.12 programmer participating in a code-generation evaluation.\nReturn only a complete Python implementation of the requested function.\nDo not return Markdown fences, explanations, tests, sample calls, or a main block.\nUse exactly the function name and arguments required by the task.\nFollow every stated input constraint and edge case. Do not read stdin or files.\nYou may use Python standard-library imports when needed."
+    },
+    {
+      "role": "user",
+      "content": "Реализуйте функцию Python 3.12 spiral_order(matrix). Верните элементы прямоугольной матрицы в порядке обхода по часовой спирали, начиная с верхнего левого угла. Для пустой матрицы верните []. Ограничения: Прямоугольная матрица; 0≤m,n≤500; mn≤100000; пустое измерение даёт []. Формат результата: Список в порядке обхода по часовой спирали. Верните только код функции без тестов и пояснений."
+    },
+    {
+      "role": "assistant",
+      "content": "def spiral_order(matrix):\n    if not matrix or not matrix[0]:\n        return []\n    \n    result = []\n    top, bottom = 0, len(matrix) - 1\n    left, right = 0, len(matrix[0]) - 1\n    \n    while top <= bottom and left <= right:\n        # Traverse from left to right along the top row\n        for col in range(left, right + 1):\n            result.append(matrix[top][col])\n        top += 1\n        \n        # Traverse from top to bottom along the right column\n        for row in range(top, bottom + 1):\n            result.append(matrix[row][right])\n        right -= 1\n        \n        # Check if there's still a valid row to traverse\n        if top <= bottom:\n            # Traverse from right to left along the bottom row\n            for col in range(right, left - 1, -1):\n                result.append(matrix[bottom][col])\n            bottom -= 1\n        \n        # Check if there's still a valid column to traverse\n        if left <= right:\n            # Traverse from bottom to top along the left column\n            for row in range(bottom, top - 1, -1):\n                result.append(matrix[row][left])\n            left += 1\n    \n    return result"
+    },
+    {
+      "role": "user",
+      "content": "Попытка 1: все публичные тесты пройдены. Результаты скрытых тестов не раскрываются. Публичная проверка завершена успешно."
+    }
+  ],
+  "created_at": "2026-12-13T14:45:48.076661+00:00",
+  "stopped_early": true,
+  "stop_reason": "public_tests_passed"
+}
