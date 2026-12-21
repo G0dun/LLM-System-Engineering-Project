@@ -1,0 +1,76 @@
+{
+  "task_id": "T01",
+  "mode": "feedback",
+  "config_hash": "27ebb44887605b96979d72141e924263bb246a5f96cf2e236b37d4c20856249b",
+  "dataset_hash": "69fd48b5a1fefa9813bfecff006c7aa6ff72c190db4e0483f9af73a296fac76b",
+  "attempts": [
+    {
+      "run_id": "20261213_172550_9eef20",
+      "at": "2026-12-13T14:42:58.489526+00:00",
+      "task_id": "T01",
+      "split": "development",
+      "difficulty": "easy",
+      "provider": "ollama",
+      "model": "qwen3.5:9b",
+      "mode": "feedback",
+      "attempt_no": 1,
+      "seed": 20261214,
+      "temperature": 0.2,
+      "top_p": 0.95,
+      "top_k": 20,
+      "num_predict": 2048,
+      "prompt_version": "code-only-v1",
+      "dataset_version": "audited-v2",
+      "prompt_tokens": 201,
+      "completion_tokens": 23,
+      "provider_latency_ms": 571.67,
+      "model_total_duration_ns": 568940875,
+      "model_load_duration_ns": 1524792,
+      "execution_latency_ms": 1015.16,
+      "public_execution_latency_ms": 467.4,
+      "hidden_execution_latency_ms": 546.77,
+      "public_peak_rss_kb": 18676,
+      "hidden_peak_rss_kb": 18676,
+      "candidate_valid": true,
+      "validation_error": null,
+      "public_evaluated": true,
+      "hidden_evaluated": true,
+      "public_pass": true,
+      "public_passed_count": 4,
+      "public_total_count": 4,
+      "public_failed_cases": [],
+      "hidden_pass": true,
+      "hidden_passed_count": 6,
+      "hidden_total_count": 6,
+      "hidden_failed_case_ids": [],
+      "hidden_status": "evaluated",
+      "api_cost_usd": 0,
+      "raw_response": "def sum_even(nums):\n    return sum(x for x in nums if x % 2 == 0)",
+      "candidate_code": "def sum_even(nums):\n    return sum(x for x in nums if x % 2 == 0)\n"
+    }
+  ],
+  "feedback_history": [
+    "Попытка 1: все публичные тесты пройдены. Результаты скрытых тестов не раскрываются. Публичная проверка завершена успешно."
+  ],
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are an expert Python 3.12 programmer participating in a code-generation evaluation.\nReturn only a complete Python implementation of the requested function.\nDo not return Markdown fences, explanations, tests, sample calls, or a main block.\nUse exactly the function name and arguments required by the task.\nFollow every stated input constraint and edge case. Do not read stdin or files.\nYou may use Python standard-library imports when needed."
+    },
+    {
+      "role": "user",
+      "content": "Реализуйте функцию Python 3.12 sum_even(nums). Напишите функцию, возвращающую сумму всех чётных целых чисел списка. Для пустого списка верните 0. Ограничения: 0≤n≤100000; элементы — целые [-10^9,10^9]. Формат результата: Целое число. Верните только код функции без тестов и пояснений."
+    },
+    {
+      "role": "assistant",
+      "content": "def sum_even(nums):\n    return sum(x for x in nums if x % 2 == 0)"
+    },
+    {
+      "role": "user",
+      "content": "Попытка 1: все публичные тесты пройдены. Результаты скрытых тестов не раскрываются. Публичная проверка завершена успешно."
+    }
+  ],
+  "created_at": "2026-12-13T14:42:56.901972+00:00",
+  "stopped_early": true,
+  "stop_reason": "public_tests_passed"
+}

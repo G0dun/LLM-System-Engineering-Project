@@ -1,0 +1,76 @@
+{
+  "task_id": "T18",
+  "mode": "feedback",
+  "config_hash": "27ebb44887605b96979d72141e924263bb246a5f96cf2e236b37d4c20856249b",
+  "dataset_hash": "69fd48b5a1fefa9813bfecff006c7aa6ff72c190db4e0483f9af73a296fac76b",
+  "attempts": [
+    {
+      "run_id": "20261213_172550_9eef20",
+      "at": "2026-12-13T14:45:39.482543+00:00",
+      "task_id": "T18",
+      "split": "development",
+      "difficulty": "medium",
+      "provider": "ollama",
+      "model": "qwen3.5:9b",
+      "mode": "feedback",
+      "attempt_no": 1,
+      "seed": 20277214,
+      "temperature": 0.2,
+      "top_p": 0.95,
+      "top_k": 20,
+      "num_predict": 2048,
+      "prompt_version": "code-only-v1",
+      "dataset_version": "audited-v2",
+      "prompt_tokens": 243,
+      "completion_tokens": 184,
+      "provider_latency_ms": 2775.53,
+      "model_total_duration_ns": 2773394458,
+      "model_load_duration_ns": 593333,
+      "execution_latency_ms": 1051.48,
+      "public_execution_latency_ms": 425.46,
+      "hidden_execution_latency_ms": 625.27,
+      "public_peak_rss_kb": 18616,
+      "hidden_peak_rss_kb": 18632,
+      "candidate_valid": true,
+      "validation_error": null,
+      "public_evaluated": true,
+      "hidden_evaluated": true,
+      "public_pass": true,
+      "public_passed_count": 4,
+      "public_total_count": 4,
+      "public_failed_cases": [],
+      "hidden_pass": true,
+      "hidden_passed_count": 8,
+      "hidden_total_count": 8,
+      "hidden_failed_case_ids": [],
+      "hidden_status": "evaluated",
+      "api_cost_usd": 0,
+      "raw_response": "def merge_intervals(intervals: list[list[int]]) -> list[list[int]]:\n    if not intervals:\n        return []\n    \n    # Сортируем интервалы по началу\n    intervals.sort(key=lambda x: x[0])\n    \n    merged = [intervals[0]]\n    \n    for current_start, current_end in intervals[1:]:\n        last_start, last_end = merged[-1]\n        \n        # Если текущий интервал пересекается или соприкасается с последним\n        if current_start <= last_end:\n            # Объединяем: новый конец — максимум из концов\n            merged[-1] = [last_start, max(last_end, current_end)]\n        else:\n            # Нет пересечения, добавляем новый интервал\n            merged.append([current_start, current_end])\n    \n    return merged",
+      "candidate_code": "def merge_intervals(intervals: list[list[int]]) -> list[list[int]]:\n    if not intervals:\n        return []\n    \n    # Сортируем интервалы по началу\n    intervals.sort(key=lambda x: x[0])\n    \n    merged = [intervals[0]]\n    \n    for current_start, current_end in intervals[1:]:\n        last_start, last_end = merged[-1]\n        \n        # Если текущий интервал пересекается или соприкасается с последним\n        if current_start <= last_end:\n            # Объединяем: новый конец — максимум из концов\n            merged[-1] = [last_start, max(last_end, current_end)]\n        else:\n            # Нет пересечения, добавляем новый интервал\n            merged.append([current_start, current_end])\n    \n    return merged\n"
+    }
+  ],
+  "feedback_history": [
+    "Попытка 1: все публичные тесты пройдены. Результаты скрытых тестов не раскрываются. Публичная проверка завершена успешно."
+  ],
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are an expert Python 3.12 programmer participating in a code-generation evaluation.\nReturn only a complete Python implementation of the requested function.\nDo not return Markdown fences, explanations, tests, sample calls, or a main block.\nUse exactly the function name and arguments required by the task.\nFollow every stated input constraint and edge case. Do not read stdin or files.\nYou may use Python standard-library imports when needed."
+    },
+    {
+      "role": "user",
+      "content": "Реализуйте функцию Python 3.12 merge_intervals(intervals). Объедините пересекающиеся или соприкасающиеся интервалы [start, end]. Вход — список пар целых чисел. Верните интервалы по возрастанию начала. Ограничения: ≤100000 интервалов; целые концы [-10^9,10^9]; start≤end; интервалы замкнутые, [a,b] и [b,c] объединяются. Формат результата: Список объединённых интервалов по start. Верните только код функции без тестов и пояснений."
+    },
+    {
+      "role": "assistant",
+      "content": "def merge_intervals(intervals: list[list[int]]) -> list[list[int]]:\n    if not intervals:\n        return []\n    \n    # Сортируем интервалы по началу\n    intervals.sort(key=lambda x: x[0])\n    \n    merged = [intervals[0]]\n    \n    for current_start, current_end in intervals[1:]:\n        last_start, last_end = merged[-1]\n        \n        # Если текущий интервал пересекается или соприкасается с последним\n        if current_start <= last_end:\n            # Объединяем: новый конец — максимум из концов\n            merged[-1] = [last_start, max(last_end, current_end)]\n        else:\n            # Нет пересечения, добавляем новый интервал\n            merged.append([current_start, current_end])\n    \n    return merged"
+    },
+    {
+      "role": "user",
+      "content": "Попытка 1: все публичные тесты пройдены. Результаты скрытых тестов не раскрываются. Публичная проверка завершена успешно."
+    }
+  ],
+  "created_at": "2026-12-13T14:45:35.654846+00:00",
+  "stopped_early": true,
+  "stop_reason": "public_tests_passed"
+}

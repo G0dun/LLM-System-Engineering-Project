@@ -1,0 +1,76 @@
+{
+  "task_id": "T20",
+  "mode": "feedback",
+  "config_hash": "27ebb44887605b96979d72141e924263bb246a5f96cf2e236b37d4c20856249b",
+  "dataset_hash": "69fd48b5a1fefa9813bfecff006c7aa6ff72c190db4e0483f9af73a296fac76b",
+  "attempts": [
+    {
+      "run_id": "20261213_172550_9eef20",
+      "at": "2026-12-13T14:45:48.074624+00:00",
+      "task_id": "T20",
+      "split": "development",
+      "difficulty": "medium",
+      "provider": "ollama",
+      "model": "qwen3.5:9b",
+      "mode": "feedback",
+      "attempt_no": 1,
+      "seed": 20279214,
+      "temperature": 0.2,
+      "top_p": 0.95,
+      "top_k": 20,
+      "num_predict": 2048,
+      "prompt_version": "code-only-v1",
+      "dataset_version": "audited-v2",
+      "prompt_tokens": 229,
+      "completion_tokens": 84,
+      "provider_latency_ms": 1390.64,
+      "model_total_duration_ns": 1387726917,
+      "model_load_duration_ns": 884959,
+      "execution_latency_ms": 1095.52,
+      "public_execution_latency_ms": 456.6,
+      "hidden_execution_latency_ms": 637.65,
+      "public_peak_rss_kb": 18632,
+      "hidden_peak_rss_kb": 18632,
+      "candidate_valid": true,
+      "validation_error": null,
+      "public_evaluated": true,
+      "hidden_evaluated": true,
+      "public_pass": true,
+      "public_passed_count": 4,
+      "public_total_count": 4,
+      "public_failed_cases": [],
+      "hidden_pass": true,
+      "hidden_passed_count": 8,
+      "hidden_total_count": 8,
+      "hidden_failed_case_ids": [],
+      "hidden_status": "evaluated",
+      "api_cost_usd": 0,
+      "raw_response": "def transpose_matrix(matrix):\n    if not matrix or not matrix[0]:\n        return []\n    \n    num_cols = len(matrix[0])\n    transposed = []\n    \n    for col_idx in range(num_cols):\n        new_row = []\n        for row in matrix:\n            new_row.append(row[col_idx])\n        transposed.append(new_row)\n    \n    return transposed",
+      "candidate_code": "def transpose_matrix(matrix):\n    if not matrix or not matrix[0]:\n        return []\n    \n    num_cols = len(matrix[0])\n    transposed = []\n    \n    for col_idx in range(num_cols):\n        new_row = []\n        for row in matrix:\n            new_row.append(row[col_idx])\n        transposed.append(new_row)\n    \n    return transposed\n"
+    }
+  ],
+  "feedback_history": [
+    "Попытка 1: все публичные тесты пройдены. Результаты скрытых тестов не раскрываются. Публичная проверка завершена успешно."
+  ],
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are an expert Python 3.12 programmer participating in a code-generation evaluation.\nReturn only a complete Python implementation of the requested function.\nDo not return Markdown fences, explanations, tests, sample calls, or a main block.\nUse exactly the function name and arguments required by the task.\nFollow every stated input constraint and edge case. Do not read stdin or files.\nYou may use Python standard-library imports when needed."
+    },
+    {
+      "role": "user",
+      "content": "Реализуйте функцию Python 3.12 transpose_matrix(matrix). Верните транспонированную прямоугольную матрицу. Пустая матрица даёт []. Предполагается, что строки одинаковой длины. Ограничения: Прямоугольная матрица; строки/столбцы ≤500, ячеек ≤100000; [] и матрица с нулём столбцов дают []. Формат результата: Новая транспонированная матрица; вход не изменять. Верните только код функции без тестов и пояснений."
+    },
+    {
+      "role": "assistant",
+      "content": "def transpose_matrix(matrix):\n    if not matrix or not matrix[0]:\n        return []\n    \n    num_cols = len(matrix[0])\n    transposed = []\n    \n    for col_idx in range(num_cols):\n        new_row = []\n        for row in matrix:\n            new_row.append(row[col_idx])\n        transposed.append(new_row)\n    \n    return transposed"
+    },
+    {
+      "role": "user",
+      "content": "Попытка 1: все публичные тесты пройдены. Результаты скрытых тестов не раскрываются. Публичная проверка завершена успешно."
+    }
+  ],
+  "created_at": "2026-12-13T14:45:45.586536+00:00",
+  "stopped_early": true,
+  "stop_reason": "public_tests_passed"
+}

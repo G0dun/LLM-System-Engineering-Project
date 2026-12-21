@@ -1,0 +1,129 @@
+{
+  "tasks_completed": 4,
+  "by_mode": {
+    "feedback": {
+      "tasks": 2,
+      "by_difficulty": {
+        "easy": {
+          "tasks": 2,
+          "solve@1_rate": 1.0,
+          "solve@2_rate": 1.0
+        }
+      },
+      "solve@1_rate": 1.0,
+      "public_solve@1_rate": 1.0,
+      "solve@2_rate": 1.0,
+      "public_solve@2_rate": 1.0
+    },
+    "independent": {
+      "tasks": 2,
+      "by_difficulty": {
+        "easy": {
+          "tasks": 2,
+          "solve@1_rate": 1.0,
+          "solve@2_rate": 1.0
+        }
+      },
+      "solve@1_rate": 1.0,
+      "public_solve@1_rate": 1.0,
+      "solve@2_rate": 1.0,
+      "public_solve@2_rate": 1.0
+    }
+  },
+  "by_split": {
+    "development": {
+      "tasks": 4,
+      "by_difficulty": {
+        "easy": {
+          "tasks": 4,
+          "solve@1_rate": 1.0,
+          "solve@2_rate": 1.0
+        }
+      },
+      "solve@1_rate": 1.0,
+      "public_solve@1_rate": 1.0,
+      "solve@2_rate": 1.0,
+      "public_solve@2_rate": 1.0
+    }
+  },
+  "by_repeat": {
+    "1": {
+      "tasks": 4,
+      "by_difficulty": {
+        "easy": {
+          "tasks": 4,
+          "solve@1_rate": 1.0,
+          "solve@2_rate": 1.0
+        }
+      },
+      "solve@1_rate": 1.0,
+      "public_solve@1_rate": 1.0,
+      "solve@2_rate": 1.0,
+      "public_solve@2_rate": 1.0
+    }
+  },
+  "by_mode_and_split": {
+    "feedback/development": {
+      "tasks": 2,
+      "by_difficulty": {
+        "easy": {
+          "tasks": 2,
+          "solve@1_rate": 1.0,
+          "solve@2_rate": 1.0
+        }
+      },
+      "solve@1_rate": 1.0,
+      "public_solve@1_rate": 1.0,
+      "solve@2_rate": 1.0,
+      "public_solve@2_rate": 1.0
+    },
+    "independent/development": {
+      "tasks": 2,
+      "by_difficulty": {
+        "easy": {
+          "tasks": 2,
+          "solve@1_rate": 1.0,
+          "solve@2_rate": 1.0
+        }
+      },
+      "solve@1_rate": 1.0,
+      "public_solve@1_rate": 1.0,
+      "solve@2_rate": 1.0,
+      "public_solve@2_rate": 1.0
+    }
+  },
+  "by_mode_split_repeat": {
+    "feedback/development": {
+      "1": {
+        "tasks": 2,
+        "by_difficulty": {
+          "easy": {
+            "tasks": 2,
+            "solve@1_rate": 1.0,
+            "solve@2_rate": 1.0
+          }
+        },
+        "solve@1_rate": 1.0,
+        "public_solve@1_rate": 1.0,
+        "solve@2_rate": 1.0,
+        "public_solve@2_rate": 1.0
+      }
+    },
+    "independent/development": {
+      "1": {
+        "tasks": 2,
+        "by_difficulty": {
+          "easy": {
+            "tasks": 2,
+            "solve@1_rate": 1.0,
+            "solve@2_rate": 1.0
+          }
+        },
+        "solve@1_rate": 1.0,
+        "public_solve@1_rate": 1.0,
+        "solve@2_rate": 1.0,
+        "public_solve@2_rate": 1.0
+      }
+    }
+  }
+}

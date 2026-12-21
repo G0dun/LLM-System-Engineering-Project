@@ -1,0 +1,219 @@
+{
+  "run_id": "20261214_172258_a1ddcb",
+  "generated_from": [
+    "telemetry.jsonl",
+    "attempts.jsonl",
+    "results.jsonl"
+  ],
+  "metric_sources": {
+    "ttft": "llm.generate span attribute llm.ttft_ms",
+    "e2e": "task_execution span duration_ms",
+    "cost": "llm.generate span attribute llm.cost_usd",
+    "tool_error_rate": "evaluator.* span status",
+    "steps": "task_execution span attribute task.step_count",
+    "failure_rate": "results.jsonl hidden solve outcome"
+  },
+  "overall": {
+    "counts": {
+      "attempts": 8,
+      "completed_task_executions": 4,
+      "solved_tasks": 4,
+      "failed_tasks": 0,
+      "evaluator_calls": 16,
+      "evaluator_errors": 0
+    },
+    "latency_ms": {
+      "ttft_p50": 204.951,
+      "ttft_p95": 2905.033,
+      "e2e_p50": 3805.412,
+      "e2e_p95": 6637.24
+    },
+    "cost_usd": {
+      "api_cost_total": 0.0,
+      "api_cost_per_attempt": 0.0,
+      "api_cost_per_solved_task": 0.0,
+      "hardware_cost": null
+    },
+    "rates": {
+      "failure_rate": 0.0,
+      "tool_error_rate": 0.0,
+      "escalation_rate": null,
+      "escalation_rate_note": "N/A: no escalation mechanism is implemented."
+    },
+    "steps_per_task": {
+      "average": 2.0,
+      "p95": 2.0
+    }
+  },
+  "by_mode": {
+    "feedback": {
+      "counts": {
+        "attempts": 4,
+        "completed_task_executions": 2,
+        "solved_tasks": 2,
+        "failed_tasks": 0,
+        "evaluator_calls": 8,
+        "evaluator_errors": 0
+      },
+      "latency_ms": {
+        "ttft_p50": 204.951,
+        "ttft_p95": 340.212,
+        "e2e_p50": 3331.211,
+        "e2e_p95": 3717.798
+      },
+      "cost_usd": {
+        "api_cost_total": 0.0,
+        "api_cost_per_attempt": 0.0,
+        "api_cost_per_solved_task": 0.0,
+        "hardware_cost": null
+      },
+      "rates": {
+        "failure_rate": 0.0,
+        "tool_error_rate": 0.0,
+        "escalation_rate": null,
+        "escalation_rate_note": "N/A: no escalation mechanism is implemented."
+      },
+      "steps_per_task": {
+        "average": 2.0,
+        "p95": 2.0
+      }
+    },
+    "independent": {
+      "counts": {
+        "attempts": 4,
+        "completed_task_executions": 2,
+        "solved_tasks": 2,
+        "failed_tasks": 0,
+        "evaluator_calls": 8,
+        "evaluator_errors": 0
+      },
+      "latency_ms": {
+        "ttft_p50": 353.47,
+        "ttft_p95": 3615.412,
+        "e2e_p50": 5489.582,
+        "e2e_p95": 6965.142
+      },
+      "cost_usd": {
+        "api_cost_total": 0.0,
+        "api_cost_per_attempt": 0.0,
+        "api_cost_per_solved_task": 0.0,
+        "hardware_cost": null
+      },
+      "rates": {
+        "failure_rate": 0.0,
+        "tool_error_rate": 0.0,
+        "escalation_rate": null,
+        "escalation_rate_note": "N/A: no escalation mechanism is implemented."
+      },
+      "steps_per_task": {
+        "average": 2.0,
+        "p95": 2.0
+      }
+    }
+  },
+  "by_split": {
+    "development": {
+      "counts": {
+        "attempts": 8,
+        "completed_task_executions": 4,
+        "solved_tasks": 4,
+        "failed_tasks": 0,
+        "evaluator_calls": 0,
+        "evaluator_errors": 0
+      },
+      "latency_ms": {
+        "ttft_p50": null,
+        "ttft_p95": null,
+        "e2e_p50": 3805.412,
+        "e2e_p95": 6637.24
+      },
+      "cost_usd": {
+        "api_cost_total": 0.0,
+        "api_cost_per_attempt": 0.0,
+        "api_cost_per_solved_task": 0.0,
+        "hardware_cost": null
+      },
+      "rates": {
+        "failure_rate": 0.0,
+        "tool_error_rate": null,
+        "escalation_rate": null,
+        "escalation_rate_note": "N/A: no escalation mechanism is implemented."
+      },
+      "steps_per_task": {
+        "average": 2.0,
+        "p95": 2.0
+      }
+    }
+  },
+  "by_mode_and_split": {
+    "feedback/development": {
+      "counts": {
+        "attempts": 4,
+        "completed_task_executions": 2,
+        "solved_tasks": 2,
+        "failed_tasks": 0,
+        "evaluator_calls": 0,
+        "evaluator_errors": 0
+      },
+      "latency_ms": {
+        "ttft_p50": null,
+        "ttft_p95": null,
+        "e2e_p50": 3331.211,
+        "e2e_p95": 3717.798
+      },
+      "cost_usd": {
+        "api_cost_total": 0.0,
+        "api_cost_per_attempt": 0.0,
+        "api_cost_per_solved_task": 0.0,
+        "hardware_cost": null
+      },
+      "rates": {
+        "failure_rate": 0.0,
+        "tool_error_rate": null,
+        "escalation_rate": null,
+        "escalation_rate_note": "N/A: no escalation mechanism is implemented."
+      },
+      "steps_per_task": {
+        "average": 2.0,
+        "p95": 2.0
+      }
+    },
+    "independent/development": {
+      "counts": {
+        "attempts": 4,
+        "completed_task_executions": 2,
+        "solved_tasks": 2,
+        "failed_tasks": 0,
+        "evaluator_calls": 0,
+        "evaluator_errors": 0
+      },
+      "latency_ms": {
+        "ttft_p50": null,
+        "ttft_p95": null,
+        "e2e_p50": 5489.582,
+        "e2e_p95": 6965.142
+      },
+      "cost_usd": {
+        "api_cost_total": 0.0,
+        "api_cost_per_attempt": 0.0,
+        "api_cost_per_solved_task": 0.0,
+        "hardware_cost": null
+      },
+      "rates": {
+        "failure_rate": 0.0,
+        "tool_error_rate": null,
+        "escalation_rate": null,
+        "escalation_rate_note": "N/A: no escalation mechanism is implemented."
+      },
+      "steps_per_task": {
+        "average": 2.0,
+        "p95": 2.0
+      }
+    }
+  },
+  "notes": {
+    "api_cost": "Local Ollama inference has no API billing; measured electricity and hardware amortization are not included.",
+    "escalation_rate": "Not measured because operator/model escalation is not implemented.",
+    "e2e_latency": "Computed from task_execution span durations recorded in telemetry.jsonl."
+  }
+}

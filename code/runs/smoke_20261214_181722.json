@@ -1,0 +1,508 @@
+{
+  "created_at": "2026-12-14T15:16:32.220421+00:00",
+  "model": "reference_solution",
+  "split": "all",
+  "tasks": [
+    {
+      "task_id": "T01",
+      "split": "development",
+      "public_pass": true,
+      "public_passed_count": 4,
+      "public_total_count": 4,
+      "hidden_pass": true,
+      "hidden_passed_count": 6,
+      "hidden_total_count": 6
+    },
+    {
+      "task_id": "T02",
+      "split": "development",
+      "public_pass": true,
+      "public_passed_count": 4,
+      "public_total_count": 4,
+      "hidden_pass": true,
+      "hidden_passed_count": 6,
+      "hidden_total_count": 6
+    },
+    {
+      "task_id": "T03",
+      "split": "development",
+      "public_pass": true,
+      "public_passed_count": 4,
+      "public_total_count": 4,
+      "hidden_pass": true,
+      "hidden_passed_count": 6,
+      "hidden_total_count": 6
+    },
+    {
+      "task_id": "T04",
+      "split": "development",
+      "public_pass": true,
+      "public_passed_count": 4,
+      "public_total_count": 4,
+      "hidden_pass": true,
+      "hidden_passed_count": 6,
+      "hidden_total_count": 6
+    },
+    {
+      "task_id": "T05",
+      "split": "development",
+      "public_pass": true,
+      "public_passed_count": 4,
+      "public_total_count": 4,
+      "hidden_pass": true,
+      "hidden_passed_count": 6,
+      "hidden_total_count": 6
+    },
+    {
+      "task_id": "T06",
+      "split": "development",
+      "public_pass": true,
+      "public_passed_count": 4,
+      "public_total_count": 4,
+      "hidden_pass": true,
+      "hidden_passed_count": 6,
+      "hidden_total_count": 6
+    },
+    {
+      "task_id": "T07",
+      "split": "development",
+      "public_pass": true,
+      "public_passed_count": 4,
+      "public_total_count": 4,
+      "hidden_pass": true,
+      "hidden_passed_count": 6,
+      "hidden_total_count": 6
+    },
+    {
+      "task_id": "T08",
+      "split": "development",
+      "public_pass": true,
+      "public_passed_count": 4,
+      "public_total_count": 4,
+      "hidden_pass": true,
+      "hidden_passed_count": 6,
+      "hidden_total_count": 6
+    },
+    {
+      "task_id": "T09",
+      "split": "development",
+      "public_pass": true,
+      "public_passed_count": 4,
+      "public_total_count": 4,
+      "hidden_pass": true,
+      "hidden_passed_count": 6,
+      "hidden_total_count": 6
+    },
+    {
+      "task_id": "T10",
+      "split": "development",
+      "public_pass": true,
+      "public_passed_count": 4,
+      "public_total_count": 4,
+      "hidden_pass": true,
+      "hidden_passed_count": 6,
+      "hidden_total_count": 6
+    },
+    {
+      "task_id": "T11",
+      "split": "development",
+      "public_pass": true,
+      "public_passed_count": 4,
+      "public_total_count": 4,
+      "hidden_pass": true,
+      "hidden_passed_count": 8,
+      "hidden_total_count": 8
+    },
+    {
+      "task_id": "T12",
+      "split": "development",
+      "public_pass": true,
+      "public_passed_count": 4,
+      "public_total_count": 4,
+      "hidden_pass": true,
+      "hidden_passed_count": 8,
+      "hidden_total_count": 8
+    },
+    {
+      "task_id": "T13",
+      "split": "development",
+      "public_pass": true,
+      "public_passed_count": 4,
+      "public_total_count": 4,
+      "hidden_pass": true,
+      "hidden_passed_count": 8,
+      "hidden_total_count": 8
+    },
+    {
+      "task_id": "T14",
+      "split": "development",
+      "public_pass": true,
+      "public_passed_count": 4,
+      "public_total_count": 4,
+      "hidden_pass": true,
+      "hidden_passed_count": 8,
+      "hidden_total_count": 8
+    },
+    {
+      "task_id": "T15",
+      "split": "development",
+      "public_pass": true,
+      "public_passed_count": 4,
+      "public_total_count": 4,
+      "hidden_pass": true,
+      "hidden_passed_count": 8,
+      "hidden_total_count": 8
+    },
+    {
+      "task_id": "T16",
+      "split": "development",
+      "public_pass": true,
+      "public_passed_count": 4,
+      "public_total_count": 4,
+      "hidden_pass": true,
+      "hidden_passed_count": 8,
+      "hidden_total_count": 8
+    },
+    {
+      "task_id": "T18",
+      "split": "development",
+      "public_pass": true,
+      "public_passed_count": 4,
+      "public_total_count": 4,
+      "hidden_pass": true,
+      "hidden_passed_count": 8,
+      "hidden_total_count": 8
+    },
+    {
+      "task_id": "T19",
+      "split": "development",
+      "public_pass": true,
+      "public_passed_count": 4,
+      "public_total_count": 4,
+      "hidden_pass": true,
+      "hidden_passed_count": 8,
+      "hidden_total_count": 8
+    },
+    {
+      "task_id": "T20",
+      "split": "development",
+      "public_pass": true,
+      "public_passed_count": 4,
+      "public_total_count": 4,
+      "hidden_pass": true,
+      "hidden_passed_count": 8,
+      "hidden_total_count": 8
+    },
+    {
+      "task_id": "T21",
+      "split": "development",
+      "public_pass": true,
+      "public_passed_count": 4,
+      "public_total_count": 4,
+      "hidden_pass": true,
+      "hidden_passed_count": 12,
+      "hidden_total_count": 12
+    },
+    {
+      "task_id": "T22",
+      "split": "development",
+      "public_pass": true,
+      "public_passed_count": 4,
+      "public_total_count": 4,
+      "hidden_pass": true,
+      "hidden_passed_count": 8,
+      "hidden_total_count": 8
+    },
+    {
+      "task_id": "T23",
+      "split": "development",
+      "public_pass": true,
+      "public_passed_count": 4,
+      "public_total_count": 4,
+      "hidden_pass": true,
+      "hidden_passed_count": 8,
+      "hidden_total_count": 8
+    },
+    {
+      "task_id": "T24",
+      "split": "development",
+      "public_pass": true,
+      "public_passed_count": 4,
+      "public_total_count": 4,
+      "hidden_pass": true,
+      "hidden_passed_count": 12,
+      "hidden_total_count": 12
+    },
+    {
+      "task_id": "T25",
+      "split": "development",
+      "public_pass": true,
+      "public_passed_count": 4,
+      "public_total_count": 4,
+      "hidden_pass": true,
+      "hidden_passed_count": 8,
+      "hidden_total_count": 8
+    },
+    {
+      "task_id": "T26",
+      "split": "development",
+      "public_pass": true,
+      "public_passed_count": 4,
+      "public_total_count": 4,
+      "hidden_pass": true,
+      "hidden_passed_count": 8,
+      "hidden_total_count": 8
+    },
+    {
+      "task_id": "T32",
+      "split": "development",
+      "public_pass": true,
+      "public_passed_count": 4,
+      "public_total_count": 4,
+      "hidden_pass": true,
+      "hidden_passed_count": 8,
+      "hidden_total_count": 8
+    },
+    {
+      "task_id": "T35",
+      "split": "development",
+      "public_pass": true,
+      "public_passed_count": 4,
+      "public_total_count": 4,
+      "hidden_pass": true,
+      "hidden_passed_count": 12,
+      "hidden_total_count": 12
+    },
+    {
+      "task_id": "T37",
+      "split": "development",
+      "public_pass": true,
+      "public_passed_count": 4,
+      "public_total_count": 4,
+      "hidden_pass": true,
+      "hidden_passed_count": 12,
+      "hidden_total_count": 12
+    },
+    {
+      "task_id": "T38",
+      "split": "development",
+      "public_pass": true,
+      "public_passed_count": 4,
+      "public_total_count": 4,
+      "hidden_pass": true,
+      "hidden_passed_count": 12,
+      "hidden_total_count": 12
+    },
+    {
+      "task_id": "T45",
+      "split": "development",
+      "public_pass": true,
+      "public_passed_count": 4,
+      "public_total_count": 4,
+      "hidden_pass": true,
+      "hidden_passed_count": 12,
+      "hidden_total_count": 12
+    },
+    {
+      "task_id": "T17",
+      "split": "heldout",
+      "public_pass": true,
+      "public_passed_count": 4,
+      "public_total_count": 4,
+      "hidden_pass": true,
+      "hidden_passed_count": 8,
+      "hidden_total_count": 8
+    },
+    {
+      "task_id": "T27",
+      "split": "heldout",
+      "public_pass": true,
+      "public_passed_count": 4,
+      "public_total_count": 4,
+      "hidden_pass": true,
+      "hidden_passed_count": 8,
+      "hidden_total_count": 8
+    },
+    {
+      "task_id": "T28",
+      "split": "heldout",
+      "public_pass": true,
+      "public_passed_count": 4,
+      "public_total_count": 4,
+      "hidden_pass": true,
+      "hidden_passed_count": 8,
+      "hidden_total_count": 8
+    },
+    {
+      "task_id": "T29",
+      "split": "heldout",
+      "public_pass": true,
+      "public_passed_count": 4,
+      "public_total_count": 4,
+      "hidden_pass": true,
+      "hidden_passed_count": 6,
+      "hidden_total_count": 6
+    },
+    {
+      "task_id": "T30",
+      "split": "heldout",
+      "public_pass": true,
+      "public_passed_count": 4,
+      "public_total_count": 4,
+      "hidden_pass": true,
+      "hidden_passed_count": 6,
+      "hidden_total_count": 6
+    },
+    {
+      "task_id": "T31",
+      "split": "heldout",
+      "public_pass": true,
+      "public_passed_count": 4,
+      "public_total_count": 4,
+      "hidden_pass": true,
+      "hidden_passed_count": 6,
+      "hidden_total_count": 6
+    },
+    {
+      "task_id": "T33",
+      "split": "heldout",
+      "public_pass": true,
+      "public_passed_count": 4,
+      "public_total_count": 4,
+      "hidden_pass": true,
+      "hidden_passed_count": 8,
+      "hidden_total_count": 8
+    },
+    {
+      "task_id": "T34",
+      "split": "heldout",
+      "public_pass": true,
+      "public_passed_count": 4,
+      "public_total_count": 4,
+      "hidden_pass": true,
+      "hidden_passed_count": 8,
+      "hidden_total_count": 8
+    },
+    {
+      "task_id": "T36",
+      "split": "heldout",
+      "public_pass": true,
+      "public_passed_count": 4,
+      "public_total_count": 4,
+      "hidden_pass": true,
+      "hidden_passed_count": 8,
+      "hidden_total_count": 8
+    },
+    {
+      "task_id": "T39",
+      "split": "heldout",
+      "public_pass": true,
+      "public_passed_count": 4,
+      "public_total_count": 4,
+      "hidden_pass": true,
+      "hidden_passed_count": 6,
+      "hidden_total_count": 6
+    },
+    {
+      "task_id": "T40",
+      "split": "heldout",
+      "public_pass": true,
+      "public_passed_count": 4,
+      "public_total_count": 4,
+      "hidden_pass": true,
+      "hidden_passed_count": 8,
+      "hidden_total_count": 8
+    },
+    {
+      "task_id": "T41",
+      "split": "heldout",
+      "public_pass": true,
+      "public_passed_count": 4,
+      "public_total_count": 4,
+      "hidden_pass": true,
+      "hidden_passed_count": 6,
+      "hidden_total_count": 6
+    },
+    {
+      "task_id": "T42",
+      "split": "heldout",
+      "public_pass": true,
+      "public_passed_count": 4,
+      "public_total_count": 4,
+      "hidden_pass": true,
+      "hidden_passed_count": 8,
+      "hidden_total_count": 8
+    },
+    {
+      "task_id": "T43",
+      "split": "heldout",
+      "public_pass": true,
+      "public_passed_count": 4,
+      "public_total_count": 4,
+      "hidden_pass": true,
+      "hidden_passed_count": 6,
+      "hidden_total_count": 6
+    },
+    {
+      "task_id": "T44",
+      "split": "heldout",
+      "public_pass": true,
+      "public_passed_count": 4,
+      "public_total_count": 4,
+      "hidden_pass": true,
+      "hidden_passed_count": 8,
+      "hidden_total_count": 8
+    },
+    {
+      "task_id": "T46",
+      "split": "heldout",
+      "public_pass": true,
+      "public_passed_count": 4,
+      "public_total_count": 4,
+      "hidden_pass": true,
+      "hidden_passed_count": 12,
+      "hidden_total_count": 12
+    },
+    {
+      "task_id": "T47",
+      "split": "heldout",
+      "public_pass": true,
+      "public_passed_count": 4,
+      "public_total_count": 4,
+      "hidden_pass": true,
+      "hidden_passed_count": 8,
+      "hidden_total_count": 8
+    },
+    {
+      "task_id": "T48",
+      "split": "heldout",
+      "public_pass": true,
+      "public_passed_count": 4,
+      "public_total_count": 4,
+      "hidden_pass": true,
+      "hidden_passed_count": 12,
+      "hidden_total_count": 12
+    },
+    {
+      "task_id": "T49",
+      "split": "heldout",
+      "public_pass": true,
+      "public_passed_count": 4,
+      "public_total_count": 4,
+      "hidden_pass": true,
+      "hidden_passed_count": 12,
+      "hidden_total_count": 12
+    },
+    {
+      "task_id": "T50",
+      "split": "heldout",
+      "public_pass": true,
+      "public_passed_count": 4,
+      "public_total_count": 4,
+      "hidden_pass": true,
+      "hidden_passed_count": 12,
+      "hidden_total_count": 12
+    }
+  ],
+  "all_reference_tests_pass": true
+}

@@ -1,0 +1,76 @@
+{
+  "task_id": "T14",
+  "mode": "feedback",
+  "config_hash": "27ebb44887605b96979d72141e924263bb246a5f96cf2e236b37d4c20856249b",
+  "dataset_hash": "69fd48b5a1fefa9813bfecff006c7aa6ff72c190db4e0483f9af73a296fac76b",
+  "attempts": [
+    {
+      "run_id": "20261213_172550_9eef20",
+      "at": "2026-12-13T14:45:09.001810+00:00",
+      "task_id": "T14",
+      "split": "development",
+      "difficulty": "medium",
+      "provider": "ollama",
+      "model": "qwen3.5:9b",
+      "mode": "feedback",
+      "attempt_no": 1,
+      "seed": 20274214,
+      "temperature": 0.2,
+      "top_p": 0.95,
+      "top_k": 20,
+      "num_predict": 2048,
+      "prompt_version": "code-only-v1",
+      "dataset_version": "audited-v2",
+      "prompt_tokens": 191,
+      "completion_tokens": 132,
+      "provider_latency_ms": 1969.94,
+      "model_total_duration_ns": 1967533833,
+      "model_load_duration_ns": 725917,
+      "execution_latency_ms": 1076.59,
+      "public_execution_latency_ms": 443.52,
+      "hidden_execution_latency_ms": 631.74,
+      "public_peak_rss_kb": 18788,
+      "hidden_peak_rss_kb": 18784,
+      "candidate_valid": true,
+      "validation_error": null,
+      "public_evaluated": true,
+      "hidden_evaluated": true,
+      "public_pass": true,
+      "public_passed_count": 4,
+      "public_total_count": 4,
+      "public_failed_cases": [],
+      "hidden_pass": true,
+      "hidden_passed_count": 8,
+      "hidden_total_count": 8,
+      "hidden_failed_case_ids": [],
+      "hidden_status": "evaluated",
+      "api_cost_usd": 0,
+      "raw_response": "def length_longest_unique_substring(s: str) -> int:\n    if not s:\n        return 0\n\n    char_index_map = {}\n    max_length = 0\n    start_index = 0\n\n    for end_index, char in enumerate(s):\n        if char in char_index_map and char_index_map[char] >= start_index:\n            start_index = char_index_map[char] + 1\n        \n        char_index_map[char] = end_index\n        current_length = end_index - start_index + 1\n        if current_length > max_length:\n            max_length = current_length\n\n    return max_length",
+      "candidate_code": "def length_longest_unique_substring(s: str) -> int:\n    if not s:\n        return 0\n\n    char_index_map = {}\n    max_length = 0\n    start_index = 0\n\n    for end_index, char in enumerate(s):\n        if char in char_index_map and char_index_map[char] >= start_index:\n            start_index = char_index_map[char] + 1\n        \n        char_index_map[char] = end_index\n        current_length = end_index - start_index + 1\n        if current_length > max_length:\n            max_length = current_length\n\n    return max_length\n"
+    }
+  ],
+  "feedback_history": [
+    "Попытка 1: все публичные тесты пройдены. Результаты скрытых тестов не раскрываются. Публичная проверка завершена успешно."
+  ],
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are an expert Python 3.12 programmer participating in a code-generation evaluation.\nReturn only a complete Python implementation of the requested function.\nDo not return Markdown fences, explanations, tests, sample calls, or a main block.\nUse exactly the function name and arguments required by the task.\nFollow every stated input constraint and edge case. Do not read stdin or files.\nYou may use Python standard-library imports when needed."
+    },
+    {
+      "role": "user",
+      "content": "Реализуйте функцию Python 3.12 length_longest_unique_substring(s). Верните длину самой длинной подстроки без повторяющихся символов. Ограничения: 0≤|s|≤200000; символы — Unicode code points. Формат результата: Целая длина подстроки. Верните только код функции без тестов и пояснений."
+    },
+    {
+      "role": "assistant",
+      "content": "def length_longest_unique_substring(s: str) -> int:\n    if not s:\n        return 0\n\n    char_index_map = {}\n    max_length = 0\n    start_index = 0\n\n    for end_index, char in enumerate(s):\n        if char in char_index_map and char_index_map[char] >= start_index:\n            start_index = char_index_map[char] + 1\n        \n        char_index_map[char] = end_index\n        current_length = end_index - start_index + 1\n        if current_length > max_length:\n            max_length = current_length\n\n    return max_length"
+    },
+    {
+      "role": "user",
+      "content": "Попытка 1: все публичные тесты пройдены. Результаты скрытых тестов не раскрываются. Публичная проверка завершена успешно."
+    }
+  ],
+  "created_at": "2026-12-13T14:45:05.953186+00:00",
+  "stopped_early": true,
+  "stop_reason": "public_tests_passed"
+}
